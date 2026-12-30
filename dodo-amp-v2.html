@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مضخم صوت وميكروفون مباشر</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0d0e12;
+      color: #f4f5f7;
+      margin: 0;
+      padding: 20px;
+    }
+    .card {
+      max-width: 460px;
+      margin: 0 auto;
+      background: #181a20;
+      border: 1px solid #2a2e39;
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.45);
+    }
+    h2 { margin: 0 0 6px; font-size: 20px; }
+    .sub { color: #9aa2b2; font-size: 13px; margin-bottom: 18px; }
+    .warn {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fcd34d;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+    .row { display: flex; gap: 10px; margin-bottom: 14px; }
+    button {
+      flex: 1;
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-start { background: #22c55e; color: #07130b; }
+    .btn-stop { background: #ef4444; color: #fff; }
+    .btn-mute { background: #2b303c; color: #fff; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .status {
+      font-size: 13px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #121419;
+      border: 1px solid #262a34;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .meter-wrap {
+      height: 10px;
+      background: #121419;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid #262a34;
+      margin-bottom: 18px;
+    }
+    .meter {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #22c55e, #eab308, #ef4444);
+      transition: width 60ms linear;
+    }
+    .ctrl { margin-bottom: 14px; }
+    .ctrl-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      margin-bottom: 6px;
+    }
+    input[type="range"] { width: 100%; accent-color: #3b82f6; }
+    hr { border: 0; border-top: 1px solid #262a34; margin: 18px 0; }
+    .file-box { font-size: 13px; color: #cbd5e1; }
+    input[type="file"] { width: 100%; margin-top: 8px; }
+    audio { width: 100%; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>مضخم صوت وميكروفون مباشر</h2>
+    <div class="sub">تحدث في الميكروفون واسمع صوتك فوراً مع معادل وضاغط حماية</div>
+
+    <div class="warn">
+      <strong>تنبيه مهم:</strong> استخدم سماعة رأس أو أذن لتجنب الصفير والصدى (Feedback). المتصفح يطلب <strong>HTTPS</strong> أو <code>localhost</code> لتشغيل الميكروفون.
+    </div>
+
+    <div class="status">
+      <span id="statusText">الحالة: متوقف</span>
+      <span id="latencyText">تأخير تقديري: --</span>
+    </div>
+
+    <div class="meter-wrap"><div class="meter" id="meter"></div></div>
+
+    <div class="row">
+      <button class="btn-start" id="startBtn">تشغيل الميكروفون</button>
+      <button class="btn-mute" id="monitorBtn" disabled>سماع صوتي: مفعل</button>
+      <button class="btn-stop" id="stopBtn" disabled>إيقاف</button>
+    </div>
+
+    <div class="ctrl">
+      <div class="ctrl-head"><span>تضخيم الصوت (Gain)</span><span id="gainVal">1.6x</span></div>
+      <input id="gain" type="range" min="0.2" max="4.0" step="0.1" value="1.6" />
+    </div>
+
+    <div class="ctrl">
+      <div class="ctrl-head"><span>الجهير (Bass 120Hz)</span><span id="bassVal">+4 dB</span></div>
+      <input id="bass" type="range" min="-12" max="15" step="1" value="4" />
+    </div>
+
+    <div class="ctrl">
+      <div class="ctrl-head"><span>الوضوح (Treble 3.2kHz)</span><span id="trebleVal">+2 dB</span></div>
+      <input id="treble" type="range" min="-12" max="12" step="1" value="2" />
+    </div>
+
+    <div class="ctrl">
+      <div class="ctrl-head"><span>الصدى (Echo / Delay)</span><span id="delayVal">0.00s</span></div>
+      <input id="delay" type="range" min="0" max="0.45" step="0.02" value="0" />
+    </div>
+
+    <hr />
+
+    <div class="file-box">
+      <div>تشغيل ملف صوتي مع التضخيم (اختياري):</div>
+      <input type="file" id="audioFile" accept="audio/*" />
+      <audio id="player" controls></audio>
+    </div>
+  </div>
+
+  <script>
+    const startBtn = document.getElementById('startBtn');
+    const stopBtn = document.getElementById('stopBtn');
+    const monitorBtn = document.getElementById('monitorBtn');
+    const statusText = document.getElementById('statusText');
+    const latencyText = document.getElementById('latencyText');
+    const meter = document.getElementById('meter');
+
+    const gainEl = document.getElementById('gain');
+    const bassEl = document.getElementById('bass');
+    const trebleEl = document.getElementById('treble');
+    const delayEl = document.getElementById('delay');
+
+    const gainVal = document.getElementById('gainVal');
+    const bassVal = document.getElementById('bassVal');
+    const trebleVal = document.getElementById('trebleVal');
+    const delayVal = document.getElementById('delayVal');
+
+    const audioFile = document.getElementById('audioFile');
+    const player = document.getElementById('player');
+
+    let ctx, stream, micSource, gainNode, bassNode, trebleNode, delayNode, feedbackNode, wetGain, monitorGain, analyser, rafId;
+    let monitorEnabled = true;
+
+    function updateLabels() {
+      gainVal.textContent = Number(gainEl.value).toFixed(1) + 'x';
+      const b = Number(bassEl.value);
+      bassVal.textContent = (b >= 0 ? '+' : '') + b + ' dB';
+      const t = Number(trebleEl.value);
+      trebleVal.textContent = (t >= 0 ? '+' : '') + t + ' dB';
+      delayVal.textContent = Number(delayEl.value).toFixed(2) + 's';
+    }
+
+    function applyParams() {
+      updateLabels();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      gainNode.gain.setTargetAtTime(Number(gainEl.value), now, 0.02);
+      bassNode.gain.setTargetAtTime(Number(bassEl.value), now, 0.02);
+      trebleNode.gain.setTargetAtTime(Number(trebleEl.value), now, 0.02);
+      const d = Number(delayEl.value);
+      delayNode.delayTime.setTargetAtTime(d, now, 0.02);
+      wetGain.gain.setTargetAtTime(d > 0 ? 0.35 : 0, now, 0.03);
+      monitorGain.gain.setTargetAtTime(monitorEnabled ? 1 : 0, now, 0.02);
+    }
+
+    function drawMeter() {
+      if (!analyser) return;
+      const data = new Uint8Array(analyser.frequencyBinCount);
+      analyser.getByteTimeDomainData(data);
+      let peak = 0;
+      for (let i = 0; i < data.length; i++) {
+        const v = Math.abs(data[i] - 128) / 128;
+        if (v > peak) peak = v;
+      }
+      meter.style.width = Math.min(100, Math.round(peak * 180)) + '%';
+      rafId = requestAnimationFrame(drawMeter);
+    }
+
+    async function startMic() {
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          audio: {
+            echoCancellation: true,
+            noiseSuppression: true,
+            autoGainControl: false
+          }
+        });
+
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        ctx = new AudioCtx({ latencyHint: 'interactive' });
+
+        micSource = ctx.createMediaStreamSource(stream);
+        bassNode = ctx.createBiquadFilter();
+        bassNode.type = 'lowshelf';
+        bassNode.frequency.value = 120;
+
+        trebleNode = ctx.createBiquadFilter();
+        trebleNode.type = 'highshelf';
+        trebleNode.frequency.value = 3200;
+
+        gainNode = ctx.createGain();
+
+        // صراحة: صدى خفيف قابل للتحكم
+        delayNode = ctx.createDelay(1.0);
+        feedbackNode = ctx.createGain();
+        feedbackNode.gain.value = 0.25;
+        wetGain = ctx.createGain();
+
+        const limiter = ctx.createDynamicsCompressor();
+        limiter.threshold.value = -6;
+        limiter.knee.value = 12;
+        limiter.ratio.value = 8;
+        limiter.attack.value = 0.003;
+        limiter.release.value = 0.15;
+
+        monitorGain = ctx.createGain();
+        analyser = ctx.createAnalyser();
+        analyser.fftSize = 512;
+
+        // المسار المباشر
+        micSource.connect(bassNode);
+        bassNode.connect(trebleNode);
+        trebleNode.connect(gainNode);
+        gainNode.connect(analyser);
+
+        // مسار الصدى
+        gainNode.connect(delayNode);
+        delayNode.connect(feedbackNode);
+        feedbackNode.connect(delayNode);
+        delayNode.connect(wetGain);
+
+        // الدمج والحماية ثم السماعة
+        gainNode.connect(limiter);
+        wetGain.connect(limiter);
+        limiter.connect(monitorGain);
+        monitorGain.connect(ctx.destination);
+
+        applyParams();
+        drawMeter();
+
+        const baseMs = Math.round(((ctx.baseLatency || 0) + (ctx.outputLatency || 0)) * 1000);
+        latencyText.textContent = 'تأخير تقديري: ' + (baseMs ? baseMs + ' ms' : 'تفاعلي');
+        statusText.textContent = 'الحالة: يعمل (مباشر)';
+        startBtn.disabled = true;
+        stopBtn.disabled = false;
+        monitorBtn.disabled = false;
+      } catch (err) {
+        statusText.textContent = 'تعذر الوصول للميكروفون';
+        alert('تأكد من السماح بصلاحية الميكروفون وفتح الصفحة عبر HTTPS أو localhost.');
+      }
+    }
+
+    function stopMic() {
+      if (rafId) cancelAnimationFrame(rafId);
+      meter.style.width = '0%';
+      if (stream) stream.getTracks().forEach(t => t.stop());
+      if (ctx) ctx.close();
+      ctx = null;
+      statusText.textContent = 'الحالة: متوقف';
+      latencyText.textContent = 'تأخير تقديري: --';
+      startBtn.disabled = false;
+      stopBtn.disabled = true;
+      monitorBtn.disabled = true;
+    }
+
+    monitorBtn.onclick = () => {
+      monitorEnabled = !monitorEnabled;
+      monitorBtn.textContent = 'سماع صوتي: ' + (monitorEnabled ? 'مفعل' : 'مكتوم');
+      applyParams();
+    };
+
+    audioFile.onchange = () => {
+      if (!audioFile.files[0]) return;
+      player.src = URL.createObjectURL(audioFile.files[0]);
+    };
+
+    [gainEl, bassEl, trebleEl, delayEl].forEach(el => el.oninput = applyParams);
+    startBtn.onclick = startMic;
+    stopBtn.onclick = stopMic;
+    updateLabels();
+  </script>
+</body>
+</html>
