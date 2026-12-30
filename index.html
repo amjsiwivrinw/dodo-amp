@@ -3,168 +3,60 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dodo Amp — Ultra Menu</title>
+  <title>Dodo Amp — Ultra 10000x</title>
   <style>
-    * { box-sizing: border-box; }
-    body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #07090f;
-      color: #f8fafc;
-      margin: 0;
-      padding: 18px;
-    }
-    .card {
-      max-width: 450px;
-      margin: 0 auto;
-      background: #111622;
-      border: 1px solid #2d3a52;
-      border-radius: 18px;
-      padding: 18px;
-      box-shadow: 0 18px 40px rgba(0,0,0,.45);
-    }
-    .top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    h2 { margin: 0; font-size: 19px; }
-    .badge {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: rgba(249,115,22,.16);
-      color: #fdba74;
-      border: 1px solid rgba(249,115,22,.4);
-    }
-    .warn {
-      background: #281217;
-      border: 1px solid #7f1d1d;
-      color: #fecaca;
-      padding: 9px 12px;
-      border-radius: 12px;
-      font-size: 12px;
-      margin-bottom: 14px;
-      text-align: right;
-    }
-    .actions {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    button {
-      font-size: 14px;
-      padding: 11px 12px;
-      border-radius: 12px;
-      border: 0;
-      cursor: pointer;
-      font-weight: 700;
-    }
+    body { font-family: system-ui, sans-serif; background: #07090f; color: #f8fafc; text-align: center; padding: 20px; }
+    .card { max-width: 440px; margin: 0 auto; background: #121724; border: 1px solid #475569; border-radius: 16px; padding: 20px; }
+    button { font-size: 14px; padding: 11px 14px; border-radius: 12px; border: 0; margin: 4px; cursor: pointer; font-weight: 700; }
     #startBtn { background: #22c55e; color: #051108; }
     #stopBtn { background: #ef4444; color: #fff; }
     #pingBtn { background: #38bdf8; color: #06131c; }
     #crushBtn { background: #f97316; color: #140800; }
-    #crushBtn.on { outline: 2px solid #fed7aa; }
-    button:disabled { opacity: .45; cursor: not-allowed; }
-    .menu {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .row {
-      background: #0b0f19;
-      border: 1px solid #1e293b;
-      border-radius: 13px;
-      padding: 11px 13px;
-    }
-    .row-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 7px;
-      font-size: 13.5px;
-    }
-    .val {
-      font-variant-numeric: tabular-nums;
-      background: #172033;
-      color: #93c5fd;
-      padding: 2px 8px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-    input[type="range"] {
-      width: 100%;
-      accent-color: #38bdf8;
-      margin: 0;
-    }
-    .meter-wrap {
-      height: 12px;
-      background: #080c13;
-      border-radius: 999px;
-      overflow: hidden;
-      border: 1px solid #263349;
-      margin-top: 14px;
-    }
-    .meter {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #22c55e, #f59e0b, #ef4444);
-      transition: width 60ms linear;
-    }
-    #status {
-      margin-top: 11px;
-      color: #7dd3fc;
-      font-weight: 600;
-      font-size: 13.5px;
-      text-align: center;
-      word-break: break-word;
-    }
+    #crushBtn.on { outline: 3px solid #fed7aa; }
+    .box { margin: 13px 0; text-align: right; }
+    label { display: block; margin-bottom: 6px; font-size: 14px; }
+    input[type="range"] { width: 100%; }
+    .meter-wrap { height: 14px; background: #090d14; border-radius: 999px; overflow: hidden; border: 1px solid #334155; margin-top: 10px; }
+    .meter { height: 100%; width: 0%; background: linear-gradient(90deg, #22c55e, #f59e0b, #ef4444); transition: width 60ms linear; }
+    .warn { background: #2c1116; border: 1px solid #991b1b; color: #fecaca; padding: 10px; border-radius: 10px; font-size: 12.5px; margin-bottom: 12px; }
+    #status { margin-top: 12px; color: #7dd3fc; font-weight: 600; font-size: 14px; word-break: break-word; }
   </style>
 </head>
 <body>
   <div class="card">
-    <div class="top">
-      <h2>Dodo Amp — قائمة التحكم</h2>
-      <span class="badge">ULTRA 10000x</span>
-    </div>
-    <div class="warn">طاقة قصوى وتشبع حاد. استخدم سماعة رأس وابدأ منخفضاً.</div>
+    <h2>مضخم + صدى — ULTRA</h2>
+    <div class="warn">طاقة قصوى جداً وتشبع حاد. استخدم سماعة رأس وابدأ منخفضاً.</div>
 
-    <div class="actions">
+    <div>
       <button id="startBtn">تشغيل</button>
       <button id="stopBtn" disabled>إيقاف</button>
       <button id="pingBtn" type="button">نبضة اختبار</button>
       <button id="crushBtn" class="on" type="button">Crush: مفعل</button>
     </div>
 
-    <div class="menu">
-      <div class="row">
-        <div class="row-head"><span>قوة المايك (Mic Power)</span><span class="val" id="mVal">5000x</span></div>
-        <input id="micPower" type="range" min="1" max="10000" step="10" value="5000" />
-      </div>
+    <div class="box">
+      <label>قوة المايك (Mic Power): <span id="mVal">5000x</span></label>
+      <input id="micPower" type="range" min="1" max="10000" step="10" value="5000" />
+    </div>
 
-      <div class="row">
-        <div class="row-head"><span>التضخيم (Gain)</span><span class="val" id="gVal">10000x</span></div>
-        <input id="gain" type="range" min="1" max="10000" step="10" value="10000" />
-      </div>
+    <div class="box">
+      <label>التضخيم (Gain): <span id="gVal">10000x</span></label>
+      <input id="gain" type="range" min="1" max="10000" step="10" value="10000" />
+    </div>
 
-      <div class="row">
-        <div class="row-head"><span>زمن الصدى (Delay)</span><span class="val" id="dVal">480 ms</span></div>
-        <input id="delay" type="range" min="50" max="1400" step="10" value="480" />
-      </div>
+    <div class="box">
+      <label>زمن الصدى (Delay): <span id="dVal">480 ms</span></label>
+      <input id="delay" type="range" min="50" max="1400" step="10" value="480" />
+    </div>
 
-      <div class="row">
-        <div class="row-head"><span>تكرار الصدى (Feedback)</span><span class="val" id="fVal">90%</span></div>
-        <input id="feedback" type="range" min="0" max="96" step="1" value="90" />
-      </div>
+    <div class="box">
+      <label>تكرار الصدى (Feedback): <span id="fVal">90%</span></label>
+      <input id="feedback" type="range" min="0" max="96" step="1" value="90" />
+    </div>
 
-      <div class="row">
-        <div class="row-head"><span>قوة الصدى (Echo Wet)</span><span class="val" id="wVal">10000x</span></div>
-        <input id="wet" type="range" min="0" max="10000" step="10" value="10000" />
-      </div>
+    <div class="box">
+      <label>قوة الصدى (Echo Wet): <span id="wVal">10000x</span></label>
+      <input id="wet" type="range" min="0" max="10000" step="10" value="10000" />
     </div>
 
     <div class="meter-wrap"><div id="meter" class="meter"></div></div>
