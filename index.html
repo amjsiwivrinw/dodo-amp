@@ -3,66 +3,126 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dodo Amp — Max Mic Control</title>
+  <title>Dodo Amp — Fallback Mic</title>
   <style>
-    body { font-family: system-ui, sans-serif; background: #090b10; color: #f8fafc; text-align: center; padding: 20px; }
-    .card { max-width: 430px; margin: 0 auto; background: #131824; border: 1px solid #2b354b; border-radius: 16px; padding: 20px; }
-    button { font-size: 15px; padding: 12px 16px; border-radius: 12px; border: 0; margin: 5px; cursor: pointer; font-weight: 700; }
+    body { font-family: system-ui, sans-serif; background: #0b0d12; color: #f8fafc; text-align: center; padding: 22px; }
+    .card { max-width: 420px; margin: 0 auto; background: #141923; border: 1px solid #334155; border-radius: 16px; padding: 20px; }
+    button { font-size: 16px; padding: 12px 18px; border-radius: 12px; border: 0; margin: 5px; cursor: pointer; font-weight: 700; }
     #startBtn { background: #22c55e; color: #051108; }
     #stopBtn { background: #ef4444; color: #fff; }
-    #rawBtn { background: #38bdf8; color: #06131c; }
-    #rawBtn.on { outline: 3px solid #bae6fd; }
     .box { margin: 14px 0; text-align: right; }
-    label { display: block; margin-bottom: 6px; font-size: 14px; }
-    input[type="range"], select { width: 100%; padding: 8px; border-radius: 10px; background: #0c1018; color: #fff; border: 1px solid #334155; }
-    .meter-wrap { height: 14px; background: #0b0f17; border-radius: 999px; overflow: hidden; border: 1px solid #334155; margin-top: 10px; }
-    .meter { height: 100%; width: 0%; background: linear-gradient(90deg, #22c55e, #f59e0b, #ef4444); transition: width 70ms linear; }
-    .warn { background: #281316; border: 1px solid #7f1d1d; color: #fecaca; padding: 10px; border-radius: 10px; font-size: 12.5px; margin-bottom: 14px; }
-    #status { margin-top: 12px; color: #7dd3fc; font-weight: 600; font-size: 14px; }
+    input[type="range"] { width: 100%; }
+    #status { margin-top: 12px; color: #7dd3fc; font-weight: 600; word-break: break-word; }
+    .meter-wrap { height: 12px; background: #0b0f17; border-radius: 999px; overflow: hidden; border: 1px solid #334155; margin-top: 10px; }
+    .meter { height: 100%; width: 0%; background: #22c55e; transition: width 70ms linear; }
   </style>
 </head>
 <body>
   <div class="card">
-    <h2>تحكم قوة الميكروفون — أقصى صوت</h2>
-    <div class="warn">قوة الميكروفون تصل إلى 40x. استخدم سماعة رأس أو مخرج المكسر بحذر لتفادي الصفير.</div>
-
+    <h2>مضخم الصوت — كود بديل</h2>
     <div>
       <button id="startBtn">تشغيل</button>
       <button id="stopBtn" disabled>إيقاف</button>
-      <button id="rawBtn" class="on" type="button">خام (بدون معالجة): مفعل</button>
     </div>
 
     <div class="box">
-      <label for="deviceSelect">مدخل الصوت (إن ظهر):</label>
-      <select id="deviceSelect">
-        <option value="">المدخل الافتراضي للنظام</option>
-      </select>
-    </div>
-
-    <div class="box">
-      <label>قوة الميكروفون (Mic Boost): <span id="micVal">18.0x</span></label>
-      <input id="micBoost" type="range" min="1" max="40" step="0.5" value="18" />
-    </div>
-
-    <div class="box">
-      <label>تضخيم الإخراج (Output Gain): <span id="outVal">2.0x</span></label>
-      <input id="outGain" type="range" min="0.2" max="5" step="0.1" value="2" />
-    </div>
-
-    <div class="box">
-      <label>حدّة ووضوح (Presence): <span id="preVal">+14 dB</span></label>
-      <input id="presence" type="range" min="0" max="24" step="1" value="14" />
+      <label>قوة الصوت: <span id="gVal">10x</span></label>
+      <input id="gain" type="range" min="1" max="30" step="0.5" value="10" />
     </div>
 
     <div class="meter-wrap"><div id="meter" class="meter"></div></div>
     <div id="status">متوقف</div>
+    <audio id="fallbackAudio" autoplay playsinline></audio>
   </div>
 
   <script>
-    let ctx, stream, micGainNode, outGainNode, presenceNode, limiter, analyser, rafId;
-    let rawAudio = true;
-
+    let ctx, stream, gainNode, analyser, rafId;
     const statusEl = document.getElementById('status');
-    const micEl = document.getElementById('micBoost');
-    const outEl = document.getElementById('outGain');
-    const preEl = document.getElementById('
+    const gainEl = document.getElementById('gain');
+    const gVal = document.getElementById('gVal');
+    const startBtn = document.getElementById('startBtn');
+    const stopBtn = document.getElementById('stopBtn');
+    const meterEl = document.getElementById('meter');
+    const audioEl = document.getElementById('fallbackAudio');
+
+    gainEl.oninput = () => {
+      gVal.textContent = gainEl.value + 'x';
+      if (gainNode) gainNode.gain.value = Number(gainEl.value);
+    };
+
+    function drawMeter() {
+      if (!analyser) return;
+      const arr = new Uint8Array(analyser.frequencyBinCount);
+      analyser.getByteTimeDomainData(arr);
+      let peak = 0;
+      for (let i = 0; i < arr.length; i++) {
+        const d = Math.abs(arr[i] - 128) / 128;
+        if (d > peak) peak = d;
+      }
+      meterEl.style.width = Math.min(100, Math.round(peak * 150)) + '%';
+      rafId = requestAnimationFrame(drawMeter);
+    }
+
+    startBtn.onclick = async () => {
+      statusEl.textContent = 'جاري طلب الميكروفون...';
+      try {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          throw new Error('المتصفح لا يدعم getUserMedia');
+        }
+
+        stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        ctx = new AudioCtx();
+        if (ctx.state === 'suspended') await ctx.resume();
+
+        const src = ctx.createMediaStreamSource(stream);
+        gainNode = ctx.createGain();
+        gainNode.gain.value = Number(gainEl.value);
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'highshelf';
+        filter.frequency.value = 3200;
+        filter.gain.value = 12;
+
+        analyser = ctx.createAnalyser();
+        analyser.fftSize = 512;
+
+        src.connect(filter);
+        filter.connect(gainNode);
+        gainNode.connect(analyser);
+        analyser.connect(ctx.destination);
+
+        startBtn.disabled = true;
+        stopBtn.disabled = false;
+        statusEl.textContent = 'يعمل — حالة الصوت: ' + ctx.state;
+        drawMeter();
+      } catch (err) {
+        try {
+          if (stream) {
+            audioEl.srcObject = stream;
+            await audioEl.play();
+            startBtn.disabled = true;
+            stopBtn.disabled = false;
+            statusEl.textContent = 'يعمل عبر مسار الصوت المباشر (بدون تضخيم إضافي)';
+            return;
+          }
+        } catch (_) {}
+        statusEl.textContent = 'فشل: ' + (err.name || '') + ' - ' + (err.message || err);
+      }
+    };
+
+    stopBtn.onclick = () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      if (stream) stream.getTracks().forEach(t => t.stop());
+      if (ctx) ctx.close();
+      audioEl.srcObject = null;
+      analyser = null;
+      meterEl.style.width = '0%';
+      startBtn.disabled = false;
+      stopBtn.disabled = true;
+      statusEl.textContent = 'متوقف';
+    };
+  </script>
+</body>
+</html>
