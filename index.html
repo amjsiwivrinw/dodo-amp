@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dodo Amp</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #111; color: #fff; text-align: center; padding: 30px; }
+    button { font-size: 18px; padding: 14px 24px; border-radius: 12px; border: 0; margin: 8px; cursor: pointer; }
+    #startBtn { background: #22c55e; color: #000; font-weight: bold; }
+    #stopBtn { background: #ef4444; color: #fff; font-weight: bold; }
+    .box { margin: 18px auto; max-width: 360px; }
+    input { width: 100%; }
+    #status { margin-top: 14px; color: #38bdf8; }
+  </style>
+</head>
+<body>
+  <h2>مضخم الصوت المباشر</h2>
+  <button id="startBtn">تشغيل الميكروفون</button>
+  <button id="stopBtn" disabled>إيقاف</button>
+  <div class="box">
+    <label>التضخيم: <span id="gVal">1.5</span></label>
+    <input id="gain" type="range" min="0.5" max="4" step="0.1" value="1.5" />
+  </div>
+  <div id="status">متوقف</div>
+
+  <script>
+    let ctx, stream, gainNode;
+    const statusEl = document.getElementById('status');
+    const gainEl = document.getElementById('gain');
+    const gVal = document.getElementById('gVal');
+    const startBtn = document.getElementById('startBtn');
+    const stopBtn = document.getElementById('stopBtn');
+
+    gainEl.oninput = () => {
+      gVal.textContent = gainEl.value;
+      if (gainNode) gainNode.gain.value = Number(gainEl.value);
+    };
+
+    startBtn.onclick = async () => {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        ctx = new AC();
+        if (ctx.state === 'suspended') await ctx.resume();
+
+        stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const src = ctx.createMediaStreamSource(stream);
+        gainNode = ctx.createGain();
+        gainNode.gain.value = Number(gainEl.value);
+
+        src.connect(gainNode);
+        gainNode.connect(ctx.destination);
+
+        startBtn.disabled = true;
+        stopBtn.disabled = false;
+        statusEl.textContent = 'يعمل الآن';
+      } catch (e) {
+        statusEl.textContent = 'خطأ: ' + (e.name || e.message || e);
+      }
+    };
+
+    stopBtn.onclick = () => {
+      if (stream) stream.getTracks().forEach(t => t.stop());
+      if (ctx) ctx.close();
+      startBtn.disabled = false;
+      stopBtn.disabled = true;
+      statusEl.textContent = 'متوقف';
+    };
+  </script>
+</body>
+</html>
