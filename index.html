@@ -135,3 +135,230 @@
 
     <div class="actions">
       <button id="startBtn">تشغيل</button>
+      <button id="stopBtn" disabled>إيقاف</button>
+      <button id="pingBtn" type="button">نبضة اختبار</button>
+      <button id="crushBtn" class="on" type="button">Crush: مفعل</button>
+    </div>
+
+    <div class="menu">
+      <div class="row">
+        <div class="row-head"><span>قوة المايك (Mic Power)</span><span class="val" id="mVal">5000x</span></div>
+        <input id="micPower" type="range" min="1" max="10000" step="10" value="5000" />
+      </div>
+
+      <div class="row">
+        <div class="row-head"><span>التضخيم (Gain)</span><span class="val" id="gVal">10000x</span></div>
+        <input id="gain" type="range" min="1" max="10000" step="10" value="10000" />
+      </div>
+
+      <div class="row">
+        <div class="row-head"><span>زمن الصدى (Delay)</span><span class="val" id="dVal">480 ms</span></div>
+        <input id="delay" type="range" min="50" max="1400" step="10" value="480" />
+      </div>
+
+      <div class="row">
+        <div class="row-head"><span>تكرار الصدى (Feedback)</span><span class="val" id="fVal">90%</span></div>
+        <input id="feedback" type="range" min="0" max="96" step="1" value="90" />
+      </div>
+
+      <div class="row">
+        <div class="row-head"><span>قوة الصدى (Echo Wet)</span><span class="val" id="wVal">10000x</span></div>
+        <input id="wet" type="range" min="0" max="10000" step="10" value="10000" />
+      </div>
+    </div>
+
+    <div class="meter-wrap"><div id="meter" class="meter"></div></div>
+    <div id="status">متوقف</div>
+  </div>
+
+  <script>
+    let ctx, stream, micNode, gainNode, shaper, echoShaper, delayNode, fbNode, wetGain, dryGain, limiter, analyser, rafId, echoBus;
+    let crushOn = true;
+
+    const statusEl = document.getElementById('status');
+    const micEl = document.getElementById('micPower');
+    const gainEl = document.getElementById('gain');
+    const delayEl = document.getElementById('delay');
+    const fbEl = document.getElementById('feedback');
+    const wetEl = document.getElementById('wet');
+    const startBtn = document.getElementById('startBtn');
+    const stopBtn = document.getElementById('stopBtn');
+    const pingBtn = document.getElementById('pingBtn');
+    const crushBtn = document.getElementById('crushBtn');
+    const meterEl = document.getElementById('meter');
+
+    function makeHardCurve(drive = 120, ceiling = 0.99) {
+      const n = 44100;
+      const curve = new Float32Array(n);
+      for (let i = 0; i < n; i++) {
+        const x = (i * 2) / n - 1;
+        const shaped = Math.tanh(x * drive);
+        curve[i] = Math.max(-ceiling, Math.min(ceiling, shaped * 1.25));
+      }
+      return curve;
+    }
+
+    function syncParams() {
+      const m = Number(micEl.value);
+      const g = Number(gainEl.value);
+      const d = Number(delayEl.value) / 1000;
+      const f = Number(fbEl.value) / 100;
+      const w = Number(wetEl.value);
+
+      document.getElementById('mVal').textContent = m + 'x';
+      document.getElementById('gVal').textContent = g + 'x';
+      document.getElementById('dVal').textContent = Math.round(d * 1000) + ' ms';
+      document.getElementById('fVal').textContent = Math.round(f * 100) + '%';
+      document.getElementById('wVal').textContent = w + 'x';
+
+      const mNorm = Math.pow(m / 10000, 0.65);
+      const gNorm = Math.pow(g / 10000, 0.65);
+      const wNorm = Math.pow(w / 10000, 0.65);
+
+      if (micNode) micNode.gain.value = 1 + mNorm * 79;
+      if (gainNode) gainNode.gain.value = 1 + gNorm * 49;
+      if (delayNode) delayNode.delayTime.value = d;
+      if (fbNode) fbNode.gain.value = f;
+      if (wetGain) wetGain.gain.value = 0.4 + wNorm * 9.6;
+      if (dryGain) dryGain.gain.value = crushOn ? 1.1 : 0.7;
+
+      if (shaper) shaper.curve = makeHardCurve(crushOn ? 180 : 12, 0.99);
+      if (echoShaper) echoShaper.curve = makeHardCurve(crushOn ? 90 : 4, 0.97);
+    }
+
+    function drawMeter() {
+      if (!analyser) return;
+      const arr = new Uint8Array(analyser.frequencyBinCount);
+      analyser.getByteTimeDomainData(arr);
+      let peak = 0;
+      for (let i = 0; i < arr.length; i++) {
+        const v = Math.abs(arr[i] - 128) / 128;
+        if (v > peak) peak = v;
+      }
+      meterEl.style.width = Math.min(100, Math.round(peak * 180)) + '%';
+      rafId = requestAnimationFrame(drawMeter);
+    }
+
+    [micEl, gainEl, delayEl, fbEl, wetEl].forEach(el => el.oninput = syncParams);
+
+    crushBtn.onclick = () => {
+      crushOn = !crushOn;
+      crushBtn.textContent = crushOn ? 'Crush: مفعل' : 'Crush: مطفأ';
+      crushBtn.classList.toggle('on', crushOn);
+      syncParams();
+    };
+
+    pingBtn.onclick = async () => {
+      if (!ctx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        ctx = new AudioCtx();
+        setupGraph(null);
+      }
+      if (ctx.state === 'suspended') await ctx.resume();
+
+      const osc = ctx.createOscillator();
+      const env = ctx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.value = 780;
+      env.gain.setValueAtTime(0.6, ctx.currentTime);
+      env.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.14);
+      osc.connect(env);
+      env.connect(echoBus);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.15);
+      statusEl.textContent = 'نبضة اختبار — ULTRA';
+    };
+
+    function setupGraph(mediaStream) {
+      echoBus = ctx.createGain();
+      micNode = ctx.createGain();
+      gainNode = ctx.createGain();
+      dryGain = ctx.createGain();
+      wetGain = ctx.createGain();
+      delayNode = ctx.createDelay(1.6);
+      fbNode = ctx.createGain();
+
+      shaper = ctx.createWaveShaper();
+      shaper.oversample = '4x';
+
+      echoShaper = ctx.createWaveShaper();
+      echoShaper.oversample = '4x';
+
+      const silverFilter = ctx.createBiquadFilter();
+      silverFilter.type = 'highshelf';
+      silverFilter.frequency.value = 3400;
+      silverFilter.gain.value = 20;
+
+      limiter = ctx.createDynamicsCompressor();
+      limiter.threshold.value = -0.2;
+      limiter.knee.value = 0;
+      limiter.ratio.value = 20;
+      limiter.attack.value = 0.001;
+      limiter.release.value = 0.03;
+
+      analyser = ctx.createAnalyser();
+      analyser.fftSize = 512;
+
+      syncParams();
+
+      if (mediaStream) {
+        const src = ctx.createMediaStreamSource(mediaStream);
+        src.connect(micNode);
+        micNode.connect(silverFilter);
+        silverFilter.connect(gainNode);
+        gainNode.connect(shaper);
+        shaper.connect(echoBus);
+      }
+
+      echoBus.connect(dryGain);
+      dryGain.connect(limiter);
+
+      echoBus.connect(delayNode);
+      delayNode.connect(echoShaper);
+      echoShaper.connect(fbNode);
+      fbNode.connect(delayNode);
+      echoShaper.connect(wetGain);
+      wetGain.connect(limiter);
+
+      limiter.connect(analyser);
+      analyser.connect(ctx.destination);
+    }
+
+    startBtn.onclick = async () => {
+      statusEl.textContent = 'جاري التشغيل...';
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
+          video: false
+        });
+
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (ctx) await ctx.close();
+        ctx = new AudioCtx();
+        if (ctx.state === 'suspended') await ctx.resume();
+
+        setupGraph(stream);
+
+        startBtn.disabled = true;
+        stopBtn.disabled = false;
+        statusEl.textContent = 'يعمل — ULTRA 10000x';
+        drawMeter();
+      } catch (e) {
+        statusEl.textContent = 'خطأ: ' + (e.name || '') + ' - ' + (e.message || e);
+      }
+    };
+
+    stopBtn.onclick = () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      if (stream) stream.getTracks().forEach(t => t.stop());
+      if (ctx) ctx.close();
+      ctx = null;
+      analyser = null;
+      meterEl.style.width = '0%';
+      startBtn.disabled = false;
+      stopBtn.disabled = true;
+      statusEl.textContent = 'متوقف';
+    };
+  </script>
+</body>
+</html>
