@@ -3,23 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dodo Amp — rjj</title>
+  <title>Dodo Amp — Silver Console ULTRA</title>
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
       padding: 14px;
-      background: #08080a;
-      color: #f8fafc;
+      background: radial-gradient(circle at top, #131c31 0%, #060911 70%);
+      color: #f1f5f9;
       font-family: -apple-system, BlinkMacSystemFont, sans-serif;
     }
     .shell {
       max-width: 840px;
       margin: 0 auto;
-      background: #110b0d;
-      border: 2px solid #dc2626;
-      border-radius: 18px;
-      padding: 16px;
+      background: #0d1322;
+      border: 1px solid #2b3a55;
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 24px 60px rgba(0,0,0,.55);
     }
     .top {
       display: flex;
@@ -27,20 +28,22 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      margin-bottom: 12px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid #450a0a;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #1e293b;
     }
     h1 {
       margin: 0;
       font-size: 19px;
-      color: #fca5a5;
+      background: linear-gradient(90deg, #f8fafc, #94a3b8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
     .pill {
       font-size: 12px;
-      color: #fecaca;
-      background: #24090d;
-      border: 1px solid #991b1b;
+      color: #cbd5e1;
+      background: #172238;
+      border: 1px solid #334155;
       padding: 5px 11px;
       border-radius: 999px;
     }
@@ -48,27 +51,29 @@
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
     button {
       padding: 11px 8px;
       border: 0;
-      border-radius: 11px;
+      border-radius: 12px;
       font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
+      transition: transform .12s ease, opacity .12s ease;
     }
-    #startBtn { background: #dc2626; color: #fff; }
-    #stopBtn { background: #18181b; color: #fca5a5; border: 1px solid #7f1d1d; }
-    #crushBtn { background: #991b1b; color: #fff; }
-    #crushBtn.on { outline: 2px solid #fca5a5; }
-    #pingBtn { background: #ef4444; color: #09090b; }
-    #resetBtn { background: #27272a; color: #f4f4f5; border: 1px solid #71717a; }
-    button:disabled { opacity: .45; cursor: not-allowed; }
+    button:active { transform: scale(.98); }
+    #startBtn { background: #10b981; color: #04130d; }
+    #stopBtn { background: #f43f5e; color: #fff; }
+    #crushBtn { background: #fb923c; color: #1b0a00; }
+    #crushBtn.on { outline: 2px solid #fed7aa; }
+    #pingBtn { background: #38bdf8; color: #051622; }
+    #resetBtn { background: #cbd5e1; color: #0f172a; }
+    button:disabled { opacity: .4; cursor: not-allowed; }
     .grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      gap: 14px;
     }
     @media (max-width: 700px) {
       .grid { grid-template-columns: 1fr; }
@@ -76,24 +81,26 @@
       #crushBtn { grid-column: span 2; }
     }
     .col {
-      background: #0a0809;
-      border: 1px solid #7f1d1d;
-      border-radius: 14px;
-      padding: 12px;
+      background: #0a0f1c;
+      border: 1px solid #22304a;
+      border-radius: 16px;
+      padding: 14px;
     }
+    .col-amp { border-top: 3px solid #94a3b8; }
+    .col-echo { border-top: 3px solid #38bdf8; }
     .col-title {
       font-size: 15px;
       font-weight: 800;
-      margin: 0 0 10px;
-      padding-bottom: 7px;
-      border-bottom: 1px solid #3f0d12;
-      color: #fecaca;
+      margin: 0 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #1a253a;
+      color: #e2e8f0;
     }
     .box {
-      background: #160b0e;
-      border: 1px solid #450a0a;
-      border-radius: 11px;
-      padding: 10px 12px;
+      background: #121b2e;
+      border: 1px solid #22324f;
+      border-radius: 12px;
+      padding: 11px 13px;
       margin-bottom: 10px;
     }
     .box:last-child { margin-bottom: 0; }
@@ -102,57 +109,61 @@
       justify-content: space-between;
       align-items: center;
       font-size: 13.5px;
-      margin-bottom: 6px;
-      color: #f4f4f5;
+      margin-bottom: 7px;
+      color: #cbd5e1;
     }
     .row strong {
-      color: #fecaca;
-      background: #3b0a10;
+      color: #f8fafc;
+      background: #1e2d4a;
       padding: 2px 8px;
-      border-radius: 7px;
-      font-size: 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
     }
     select, input[type="range"] { width: 100%; }
     select {
-      background: #090708;
-      color: #fff;
-      border: 1px solid #991b1b;
-      border-radius: 9px;
-      padding: 8px 10px;
+      background: #080d17;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 9px 11px;
       font-size: 13.5px;
     }
-    input[type="range"] { height: 26px; accent-color: #ef4444; }
+    input[type="range"] {
+      height: 26px;
+      accent-color: #94a3b8;
+    }
+    .col-echo input[type="range"] { accent-color: #38bdf8; }
     .meter-wrap {
       height: 11px;
-      background: #070607;
+      background: #070b13;
       border-radius: 999px;
       overflow: hidden;
-      border: 1px solid #7f1d1d;
-      margin-top: 12px;
+      border: 1px solid #23324d;
+      margin-top: 14px;
     }
     .meter {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #7f1d1d, #dc2626, #fca5a5);
+      background: linear-gradient(90deg, #10b981, #fbbf24, #f43f5e);
       transition: width 60ms linear;
     }
     #status {
-      margin-top: 10px;
-      padding: 10px;
-      border-radius: 10px;
-      background: #160b0e;
-      border: 1px solid #450a0a;
-      color: #fca5a5;
+      margin-top: 11px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #11192b;
+      border: 1px solid #22324f;
+      color: #7dd3fc;
       font-size: 13px;
       text-align: center;
       word-break: break-word;
     }
     .rights {
-      margin-top: 10px;
+      margin-top: 12px;
       text-align: center;
-      font-size: 13px;
-      font-weight: 700;
-      color: #ef4444;
+      font-size: 12px;
+      color: #64748b;
+      letter-spacing: .3px;
     }
   </style>
 </head>
@@ -172,8 +183,10 @@
     </div>
 
     <div class="grid">
-      <div class="col">
+      <!-- اليسار: المضخم وأنواعه وقوته -->
+      <div class="col col-amp">
         <h2 class="col-title">المضخم (يسار)</h2>
+
         <div class="box">
           <div class="row"><span>نوع المضخم</span></div>
           <select id="ampType">
@@ -183,22 +196,27 @@
             <option value="raw_boost">تضخيم خام (Raw Boost)</option>
           </select>
         </div>
+
         <div class="box">
           <div class="row"><span>قوة المايك</span><strong id="mVal">5000x</strong></div>
           <input id="micPower" type="range" min="1" max="10000" step="10" value="5000" />
         </div>
+
         <div class="box">
           <div class="row"><span>قوة المضخم</span><strong id="gVal">10000x</strong></div>
           <input id="ampPower" type="range" min="1" max="10000" step="10" value="10000" />
         </div>
+
         <div class="box">
           <div class="row"><span>حدة الكرت الفضي</span><strong id="sVal">90%</strong></div>
           <input id="silverEdge" type="range" min="0" max="100" step="1" value="90" />
         </div>
       </div>
 
-      <div class="col">
+      <!-- اليمين: الصدى وأنواعه وقوته -->
+      <div class="col col-echo">
         <h2 class="col-title">الصدى (يمين)</h2>
+
         <div class="box">
           <div class="row"><span>نوع الصدى</span></div>
           <select id="echoType">
@@ -208,14 +226,17 @@
             <option value="dub_tail">ذيل طويل (Dub Tail)</option>
           </select>
         </div>
+
         <div class="box">
           <div class="row"><span>قوة الصدى</span><strong id="wVal">10000x</strong></div>
           <input id="echoPower" type="range" min="0" max="10000" step="10" value="10000" />
         </div>
+
         <div class="box">
           <div class="row"><span>زمن الصدى</span><strong id="dVal">480 ms</strong></div>
           <input id="delayTime" type="range" min="60" max="1400" step="10" value="480" />
         </div>
+
         <div class="box">
           <div class="row"><span>تكرار الصدى</span><strong id="fVal">85%</strong></div>
           <input id="feedback" type="range" min="0" max="92" step="1" value="85" />
@@ -259,12 +280,19 @@
       const d = Number($('delayTime').value) / 1000;
       const f = Math.min(0.92, Number($('feedback').value) / 100);
 
-      $('mVal').textContent = m + 'x';$('gVal').textContent = g + 'x';
-      $('sVal').textContent = Math.round(edge * 100) + '\%';$('wVal').textContent = w + 'x';
-      $('dVal').textContent = Math.round(d * 1000) + ' ms';$('fVal').textContent = Math.round(f * 100) + '%';
+      $('mVal').textContent = m + 'x';
+      $('gVal').textContent = g + 'x';
+      $('sVal').textContent = Math.round(edge * 100) + '%';
+      $('wVal').textContent = w + 'x';
+      $('dVal').textContent = Math.round(d * 1000) + ' ms';
+      $('fVal').textContent = Math.round(f * 100) + '%';
 
-      if (micNode) micNode.gain.value = 1 + Math.pow(m / 10000, 0.62) * 75;
-      if (ampNode) ampNode.gain.value = 1 + Math.pow(g / 10000, 0.62) * 48;
+      const mGain = 1 + Math.pow(m / 10000, 0.62) * 75;
+      const gGain = 1 + Math.pow(g / 10000, 0.62) * 48;
+      const wGain = 0.5 + Math.pow(w / 10000, 0.6) * 9.5;
+
+      if (micNode) micNode.gain.value = mGain;
+      if (ampNode) ampNode.gain.value = gGain;
       if (crushShaper) crushShaper.curve = crushOn ? crushCurve : cleanCurve;
 
       if (ampFilter && ampLowpass) {
@@ -317,7 +345,7 @@
           fbL.gain.value = f * 0.96;
           fbR.gain.value = f * 0.96;
         }
-        wetGain.gain.value = 0.5 + Math.pow(w / 10000, 0.6) * 9.5;
+        wetGain.gain.value = wGain;
         dryGain.gain.value = crushOn ? 1.1 : 0.75;
       }
     }
@@ -343,11 +371,13 @@
       $('crushBtn').textContent = crushOn ? 'Crush: مفعل' : 'Crush: مطفأ';
       $('crushBtn').classList.toggle('on', crushOn);
       syncParams();
-      statusEl.textContent = crushOn ? 'Crush مفعل' : 'Crush مطفأ';
+      statusEl.textContent = crushOn ? 'Crush مفعل — تشبع الكرت الفضي' : 'Crush مطفأ';
     });
 
-    $('resetBtn').addEventListener('click', () => {$('ampType').value = 'silver_card';
-      $('echoType').value = 'silver_slap';$('micPower').value = 5000;
+    $('resetBtn').addEventListener('click', () => {
+      $('ampType').value = 'silver_card';
+      $('echoType').value = 'silver_slap';
+      $('micPower').value = 5000;
       $('ampPower').value = 10000;
       $('silverEdge').value = 90;
       $('echoPower').value = 10000;
@@ -357,7 +387,7 @@
       $('crushBtn').textContent = 'Crush: مفعل';
       $('crushBtn').classList.add('on');
       syncParams();
-      statusEl.textContent = 'تمت إعادة الضبط';
+      statusEl.textContent = 'تمت إعادة الضبط إلى ULTRA';
     });
 
     function buildGraph(mediaStream) {
@@ -400,4 +430,90 @@
         src.connect(micNode);
         micNode.connect(ampFilter);
         ampFilter.connect(ampNode);
-        ampNode.connect(
+        ampNode.connect(crushShaper);
+        crushShaper.connect(ampLowpass);
+        ampLowpass.connect(echoBus);
+      }
+
+      echoBus.connect(dryGain);
+      dryGain.connect(limiter);
+
+      echoBus.connect(echoTone);
+      echoTone.connect(delayL);
+      echoTone.connect(delayR);
+
+      delayL.connect(fbL);
+      fbL.connect(delayR);
+      delayR.connect(fbR);
+      fbR.connect(delayL);
+
+      delayL.connect(merger, 0, 0);
+      delayR.connect(merger, 0, 1);
+      merger.connect(wetGain);
+      wetGain.connect(limiter);
+
+      limiter.connect(analyser);
+      analyser.connect(ctx.destination);
+    }
+
+    $('pingBtn').addEventListener('click', async () => {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!ctx) { ctx = new AudioCtx(); buildGraph(null); }
+        if (ctx.state === 'suspended') await ctx.resume();
+
+        const osc = ctx.createOscillator();
+        const env = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.value = 780;
+        env.gain.setValueAtTime(0.55, ctx.currentTime);
+        env.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.14);
+        osc.connect(env);
+        env.connect(echoBus);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.15);
+        statusEl.textContent = 'نبضة اختبار ULTRA';
+      } catch (e) {
+        statusEl.textContent = 'خطأ النبضة: ' + (e.message || e);
+      }
+    });
+
+    $('startBtn').addEventListener('click', async () => {
+      statusEl.textContent = 'جاري طلب الميكروفون...';
+      try {
+        if (rafId) cancelAnimationFrame(rafId);
+        if (stream) stream.getTracks().forEach(t => t.stop());
+        if (ctx) await ctx.close();
+
+        stream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
+          video: false
+        });
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        ctx = new AudioCtx();
+        if (ctx.state === 'suspended') await ctx.resume();
+
+        buildGraph(stream);
+        $('startBtn').disabled = true;
+        $('stopBtn').disabled = false;
+        statusEl.textContent = 'يعمل — ULTRA 10000x';
+        drawMeter();
+      } catch (e) {
+        statusEl.textContent = 'خطأ: ' + (e.name || '') + ' - ' + (e.message || e);
+      }
+    });
+
+    $('stopBtn').addEventListener('click', () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      if (stream) stream.getTracks().forEach(t => t.stop());
+      if (ctx) ctx.close();
+      ctx = null;
+      analyser = null;
+      meterEl.style.width = '0%';
+      $('startBtn').disabled = false;
+      $('stopBtn').disabled = true;
+      statusEl.textContent = 'متوقف';
+    });
+  </script>
+</body>
+</html>
