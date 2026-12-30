@@ -3,166 +3,66 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dodo Amp — Silver Card</title>
+  <title>Dodo Amp — Max Mic Control</title>
   <style>
-    body { font-family: system-ui, sans-serif; background: #0b0d12; color: #f8fafc; text-align: center; padding: 24px; }
-    .card { max-width: 410px; margin: 0 auto; background: #141822; border: 1px solid #334155; border-radius: 16px; padding: 20px; }
-    button { font-size: 16px; padding: 12px 18px; border-radius: 12px; border: 0; margin: 5px; cursor: pointer; font-weight: 700; }
+    body { font-family: system-ui, sans-serif; background: #090b10; color: #f8fafc; text-align: center; padding: 20px; }
+    .card { max-width: 430px; margin: 0 auto; background: #131824; border: 1px solid #2b354b; border-radius: 16px; padding: 20px; }
+    button { font-size: 15px; padding: 12px 16px; border-radius: 12px; border: 0; margin: 5px; cursor: pointer; font-weight: 700; }
     #startBtn { background: #22c55e; color: #051108; }
     #stopBtn { background: #ef4444; color: #fff; }
-    #silverBtn { background: #cbd5e1; color: #0f172a; }
-    #silverBtn.on { outline: 3px solid #f8fafc; box-shadow: 0 0 18px rgba(226,232,240,.45); }
-    .box { margin: 15px 0; text-align: right; }
-    label { display: block; margin-bottom: 6px; font-size: 15px; }
-    input[type="range"] { width: 100%; }
-    .warn { background: #241518; border: 1px solid #7f1d1d; color: #fecaca; padding: 10px; border-radius: 10px; font-size: 13px; margin-bottom: 14px; }
-    #status { margin-top: 12px; color: #7dd3fc; font-weight: 600; }
+    #rawBtn { background: #38bdf8; color: #06131c; }
+    #rawBtn.on { outline: 3px solid #bae6fd; }
+    .box { margin: 14px 0; text-align: right; }
+    label { display: block; margin-bottom: 6px; font-size: 14px; }
+    input[type="range"], select { width: 100%; padding: 8px; border-radius: 10px; background: #0c1018; color: #fff; border: 1px solid #334155; }
+    .meter-wrap { height: 14px; background: #0b0f17; border-radius: 999px; overflow: hidden; border: 1px solid #334155; margin-top: 10px; }
+    .meter { height: 100%; width: 0%; background: linear-gradient(90deg, #22c55e, #f59e0b, #ef4444); transition: width 70ms linear; }
+    .warn { background: #281316; border: 1px solid #7f1d1d; color: #fecaca; padding: 10px; border-radius: 10px; font-size: 12.5px; margin-bottom: 14px; }
+    #status { margin-top: 12px; color: #7dd3fc; font-weight: 600; font-size: 14px; }
   </style>
 </head>
 <body>
   <div class="card">
-    <h2>مضخم الصوت — Silver Card</h2>
-    <div class="warn">صوت عالٍ جداً وحاد. ابدأ منخفضاً مع سماعة أذن أو رأس لتجنب الصفير.</div>
+    <h2>تحكم قوة الميكروفون — أقصى صوت</h2>
+    <div class="warn">قوة الميكروفون تصل إلى 40x. استخدم سماعة رأس أو مخرج المكسر بحذر لتفادي الصفير.</div>
 
     <div>
       <button id="startBtn">تشغيل</button>
       <button id="stopBtn" disabled>إيقاف</button>
-      <button id="silverBtn" class="on" type="button">Silver: مفعل</button>
+      <button id="rawBtn" class="on" type="button">خام (بدون معالجة): مفعل</button>
     </div>
 
     <div class="box">
-      <label>التضخيم (Gain): <span id="gVal">12.0x</span></label>
-      <input id="gain" type="range" min="1" max="30" step="0.5" value="12" />
+      <label for="deviceSelect">مدخل الصوت (إن ظهر):</label>
+      <select id="deviceSelect">
+        <option value="">المدخل الافتراضي للنظام</option>
+      </select>
     </div>
 
     <div class="box">
-      <label>وضوح الكرت الفضي (Presence): <span id="pVal">+16 dB</span></label>
-      <input id="presence" type="range" min="0" max="24" step="1" value="16" />
+      <label>قوة الميكروفون (Mic Boost): <span id="micVal">18.0x</span></label>
+      <input id="micBoost" type="range" min="1" max="40" step="0.5" value="18" />
     </div>
 
     <div class="box">
-      <label>الجهير (Bass): <span id="bVal">+8 dB</span></label>
-      <input id="bass" type="range" min="-6" max="20" step="1" value="8" />
+      <label>تضخيم الإخراج (Output Gain): <span id="outVal">2.0x</span></label>
+      <input id="outGain" type="range" min="0.2" max="5" step="0.1" value="2" />
     </div>
 
+    <div class="box">
+      <label>حدّة ووضوح (Presence): <span id="preVal">+14 dB</span></label>
+      <input id="presence" type="range" min="0" max="24" step="1" value="14" />
+    </div>
+
+    <div class="meter-wrap"><div id="meter" class="meter"></div></div>
     <div id="status">متوقف</div>
   </div>
 
   <script>
-    let ctx, stream, gainNode, bassNode, presenceNode, airNode, clipper, limiter;
-    let silverOn = true;
+    let ctx, stream, micGainNode, outGainNode, presenceNode, limiter, analyser, rafId;
+    let rawAudio = true;
 
     const statusEl = document.getElementById('status');
-    const gainEl = document.getElementById('gain');
-    const presenceEl = document.getElementById('presence');
-    const bassEl = document.getElementById('bass');
-    const startBtn = document.getElementById('startBtn');
-    const stopBtn = document.getElementById('stopBtn');
-    const silverBtn = document.getElementById('silverBtn');
-
-    function makeHardClipCurve(ceiling = 0.92) {
-      const n = 44100;
-      const curve = new Float32Array(n);
-      for (let i = 0; i < n; i++) {
-        const x = (i * 2) / n - 1;
-        curve[i] = Math.max(-ceiling, Math.min(ceiling, x * 1.35));
-      }
-      return curve;
-    }
-
-    function syncParams() {
-      const g = Number(gainEl.value);
-      const p = Number(presenceEl.value);
-      const b = Number(bassEl.value);
-
-      document.getElementById('gVal').textContent = g.toFixed(1) + 'x';
-      document.getElementById('pVal').textContent = '+' + p + ' dB';
-      document.getElementById('bVal').textContent = (b >= 0 ? '+' : '') + b + ' dB';
-
-      if (gainNode) gainNode.gain.value = g;
-      if (bassNode) bassNode.gain.value = b;
-      if (presenceNode) presenceNode.gain.value = silverOn ? p : Math.max(0, p * 0.25);
-      if (airNode) airNode.gain.value = silverOn ? 10 : 0;
-    }
-
-    gainEl.oninput = syncParams;
-    presenceEl.oninput = syncParams;
-    bassEl.oninput = syncParams;
-
-    silverBtn.onclick = () => {
-      silverOn = !silverOn;
-      silverBtn.textContent = silverOn ? 'Silver: مفعل' : 'Silver: مطفأ';
-      silverBtn.classList.toggle('on', silverOn);
-      syncParams();
-    };
-
-    startBtn.onclick = async () => {
-      try {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        ctx = new AC();
-        if (ctx.state === 'suspended') await ctx.resume();
-
-        stream = await navigator.mediaDevices.getUserMedia({
-          audio: {
-            echoCancellation: false,
-            noiseSuppression: false,
-            autoGainControl: false
-          }
-        });
-
-        const src = ctx.createMediaStreamSource(stream);
-
-        bassNode = ctx.createBiquadFilter();
-        bassNode.type = 'lowshelf';
-        bassNode.frequency.value = 140;
-
-        presenceNode = ctx.createBiquadFilter();
-        presenceNode.type = 'peaking';
-        presenceNode.frequency.value = 3800;
-        presenceNode.Q.value = 1.1;
-
-        airNode = ctx.createBiquadFilter();
-        airNode.type = 'highshelf';
-        airNode.frequency.value = 7200;
-
-        gainNode = ctx.createGain();
-
-        clipper = ctx.createWaveShaper();
-        clipper.curve = makeHardClipCurve(0.95);
-        clipper.oversample = '4x';
-
-        limiter = ctx.createDynamicsCompressor();
-        limiter.threshold.value = -1.5;
-        limiter.knee.value = 0;
-        limiter.ratio.value = 20;
-        limiter.attack.value = 0.001;
-        limiter.release.value = 0.05;
-
-        syncParams();
-
-        src.connect(bassNode);
-        bassNode.connect(presenceNode);
-        presenceNode.connect(airNode);
-        airNode.connect(gainNode);
-        gainNode.connect(clipper);
-        clipper.connect(limiter);
-        limiter.connect(ctx.destination);
-
-        startBtn.disabled = true;
-        stopBtn.disabled = false;
-        statusEl.textContent = 'يعمل — Silver Card';
-      } catch (e) {
-        statusEl.textContent = 'خطأ: ' + (e.name || e.message || e);
-      }
-    };
-
-    stopBtn.onclick = () => {
-      if (stream) stream.getTracks().forEach(t => t.stop());
-      if (ctx) ctx.close();
-      startBtn.disabled = false;
-      stopBtn.disabled = true;
-      statusEl.textContent = 'متوقف';
-    };
-  </script>
-</body>
-</html>
+    const micEl = document.getElementById('micBoost');
+    const outEl = document.getElementById('outGain');
+    const preEl = document.getElementById('
