@@ -3,52 +3,92 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dodo Amp — Fallback Mic</title>
+  <title>Dodo Amp — Echo + Silver Amp</title>
   <style>
-    body { font-family: system-ui, sans-serif; background: #0b0d12; color: #f8fafc; text-align: center; padding: 22px; }
-    .card { max-width: 420px; margin: 0 auto; background: #141923; border: 1px solid #334155; border-radius: 16px; padding: 20px; }
-    button { font-size: 16px; padding: 12px 18px; border-radius: 12px; border: 0; margin: 5px; cursor: pointer; font-weight: 700; }
+    body { font-family: system-ui, sans-serif; background: #090c12; color: #f8fafc; text-align: center; padding: 20px; }
+    .card { max-width: 430px; margin: 0 auto; background: #131926; border: 1px solid #334155; border-radius: 16px; padding: 20px; }
+    button { font-size: 15px; padding: 12px 16px; border-radius: 12px; border: 0; margin: 5px; cursor: pointer; font-weight: 700; }
     #startBtn { background: #22c55e; color: #051108; }
     #stopBtn { background: #ef4444; color: #fff; }
+    #silverBtn { background: #cbd5e1; color: #0f172a; }
+    #silverBtn.on { outline: 3px solid #f8fafc; }
     .box { margin: 14px 0; text-align: right; }
+    label { display: block; margin-bottom: 6px; font-size: 14px; }
     input[type="range"] { width: 100%; }
-    #status { margin-top: 12px; color: #7dd3fc; font-weight: 600; word-break: break-word; }
-    .meter-wrap { height: 12px; background: #0b0f17; border-radius: 999px; overflow: hidden; border: 1px solid #334155; margin-top: 10px; }
-    .meter { height: 100%; width: 0%; background: #22c55e; transition: width 70ms linear; }
+    .meter-wrap { height: 13px; background: #0b0f17; border-radius: 999px; overflow: hidden; border: 1px solid #334155; margin-top: 10px; }
+    .meter { height: 100%; width: 0%; background: linear-gradient(90deg, #22c55e, #f59e0b, #ef4444); transition: width 70ms linear; }
+    .warn { background: #281316; border: 1px solid #7f1d1d; color: #fecaca; padding: 10px; border-radius: 10px; font-size: 12.5px; margin-bottom: 14px; }
+    #status { margin-top: 12px; color: #7dd3fc; font-weight: 600; font-size: 14px; word-break: break-word; }
   </style>
 </head>
 <body>
   <div class="card">
-    <h2>مضخم الصوت — كود بديل</h2>
+    <h2>مضخم + صدى قوي</h2>
+    <div class="warn">صدى قوي وتضخيم عالٍ. استخدم سماعة رأس وابدأ منخفضاً لتفادي الصفير.</div>
+
     <div>
       <button id="startBtn">تشغيل</button>
       <button id="stopBtn" disabled>إيقاف</button>
+      <button id="silverBtn" class="on" type="button">Silver: مفعل</button>
     </div>
 
     <div class="box">
-      <label>قوة الصوت: <span id="gVal">10x</span></label>
-      <input id="gain" type="range" min="1" max="30" step="0.5" value="10" />
+      <label>التضخيم (Gain): <span id="gVal">14.0x</span></label>
+      <input id="gain" type="range" min="1" max="35" step="0.5" value="14" />
+    </div>
+
+    <div class="box">
+      <label>زمن الصدى (Delay): <span id="dVal">280 ms</span></label>
+      <input id="delay" type="range" min="60" max="800" step="10" value="280" />
+    </div>
+
+    <div class="box">
+      <label>تكرار الصدى (Feedback): <span id="fVal">60%</span></label>
+      <input id="feedback" type="range" min="0" max="85" step="1" value="60" />
+    </div>
+
+    <div class="box">
+      <label>مزج الصدى (Wet Mix): <span id="wVal">75%</span></label>
+      <input id="wet" type="range" min="0" max="100" step="1" value="75" />
     </div>
 
     <div class="meter-wrap"><div id="meter" class="meter"></div></div>
     <div id="status">متوقف</div>
-    <audio id="fallbackAudio" autoplay playsinline></audio>
   </div>
 
   <script>
-    let ctx, stream, gainNode, analyser, rafId;
+    let ctx, stream, gainNode, presenceNode, airNode, delayNode, fbNode, wetGain, dryGain, limiter, analyser, rafId;
+    let silverOn = true;
+
     const statusEl = document.getElementById('status');
     const gainEl = document.getElementById('gain');
-    const gVal = document.getElementById('gVal');
+    const delayEl = document.getElementById('delay');
+    const fbEl = document.getElementById('feedback');
+    const wetEl = document.getElementById('wet');
     const startBtn = document.getElementById('startBtn');
     const stopBtn = document.getElementById('stopBtn');
+    const silverBtn = document.getElementById('silverBtn');
     const meterEl = document.getElementById('meter');
-    const audioEl = document.getElementById('fallbackAudio');
 
-    gainEl.oninput = () => {
-      gVal.textContent = gainEl.value + 'x';
-      if (gainNode) gainNode.gain.value = Number(gainEl.value);
-    };
+    function syncParams() {
+      const g = Number(gainEl.value);
+      const d = Number(delayEl.value) / 1000;
+      const f = Number(fbEl.value) / 100;
+      const w = Number(wetEl.value) / 100;
+
+      document.getElementById('gVal').textContent = g.toFixed(1) + 'x';
+      document.getElementById('dVal').textContent = Math.round(d * 1000) + ' ms';
+      document.getElementById('fVal').textContent = Math.round(f * 100) + '%';
+      document.getElementById('wVal').textContent = Math.round(w * 100) + '%';
+
+      if (gainNode) gainNode.gain.value = g;
+      if (presenceNode) presenceNode.gain.value = silverOn ? 16 : 0;
+      if (airNode) airNode.gain.value = silverOn ? 10 : 0;
+      if (delayNode) delayNode.delayTime.value = d;
+      if (fbNode) fbNode.gain.value = f;
+      if (wetGain) wetGain.gain.value = w;
+      if (dryGain) dryGain.gain.value = 1 - w * 0.35;
+    }
 
     function drawMeter() {
       if (!analyser) return;
@@ -56,59 +96,91 @@
       analyser.getByteTimeDomainData(arr);
       let peak = 0;
       for (let i = 0; i < arr.length; i++) {
-        const d = Math.abs(arr[i] - 128) / 128;
-        if (d > peak) peak = d;
+        const v = Math.abs(arr[i] - 128) / 128;
+        if (v > peak) peak = v;
       }
       meterEl.style.width = Math.min(100, Math.round(peak * 150)) + '%';
       rafId = requestAnimationFrame(drawMeter);
     }
 
-    startBtn.onclick = async () => {
-      statusEl.textContent = 'جاري طلب الميكروفون...';
-      try {
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-          throw new Error('المتصفح لا يدعم getUserMedia');
-        }
+    [gainEl, delayEl, fbEl, wetEl].forEach(el => el.oninput = syncParams);
 
-        stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+    silverBtn.onclick = () => {
+      silverOn = !silverOn;
+      silverBtn.textContent = silverOn ? 'Silver: مفعل' : 'Silver: مطفأ';
+      silverBtn.classList.toggle('on', silverOn);
+      syncParams();
+    };
+
+    startBtn.onclick = async () => {
+      statusEl.textContent = 'جاري التشغيل...';
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
+          video: false
+        });
 
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         ctx = new AudioCtx();
         if (ctx.state === 'suspended') await ctx.resume();
 
         const src = ctx.createMediaStreamSource(stream);
-        gainNode = ctx.createGain();
-        gainNode.gain.value = Number(gainEl.value);
 
-        const filter = ctx.createBiquadFilter();
-        filter.type = 'highshelf';
-        filter.frequency.value = 3200;
-        filter.gain.value = 12;
+        presenceNode = ctx.createBiquadFilter();
+        presenceNode.type = 'peaking';
+        presenceNode.frequency.value = 3800;
+        presenceNode.Q.value = 1.1;
+
+        airNode = ctx.createBiquadFilter();
+        airNode.type = 'highshelf';
+        airNode.frequency.value = 7200;
+
+        gainNode = ctx.createGain();
+        dryGain = ctx.createGain();
+        wetGain = ctx.createGain();
+
+        delayNode = ctx.createDelay(1.5);
+        fbNode = ctx.createGain();
+
+        const echoFilter = ctx.createBiquadFilter();
+        echoFilter.type = 'lowpass';
+        echoFilter.frequency.value = 4500;
+
+        limiter = ctx.createDynamicsCompressor();
+        limiter.threshold.value = -2;
+        limiter.knee.value = 0;
+        limiter.ratio.value = 20;
+        limiter.attack.value = 0.001;
+        limiter.release.value = 0.06;
 
         analyser = ctx.createAnalyser();
         analyser.fftSize = 512;
 
-        src.connect(filter);
-        filter.connect(gainNode);
-        gainNode.connect(analyser);
+        syncParams();
+
+        src.connect(presenceNode);
+        presenceNode.connect(airNode);
+        airNode.connect(gainNode);
+
+        gainNode.connect(dryGain);
+        dryGain.connect(limiter);
+
+        gainNode.connect(delayNode);
+        delayNode.connect(echoFilter);
+        echoFilter.connect(fbNode);
+        fbNode.connect(delayNode);
+        echoFilter.connect(wetGain);
+        wetGain.connect(limiter);
+
+        limiter.connect(analyser);
         analyser.connect(ctx.destination);
 
         startBtn.disabled = true;
         stopBtn.disabled = false;
-        statusEl.textContent = 'يعمل — حالة الصوت: ' + ctx.state;
+        statusEl.textContent = 'يعمل — صدى + مضخم';
         drawMeter();
-      } catch (err) {
-        try {
-          if (stream) {
-            audioEl.srcObject = stream;
-            await audioEl.play();
-            startBtn.disabled = true;
-            stopBtn.disabled = false;
-            statusEl.textContent = 'يعمل عبر مسار الصوت المباشر (بدون تضخيم إضافي)';
-            return;
-          }
-        } catch (_) {}
-        statusEl.textContent = 'فشل: ' + (err.name || '') + ' - ' + (err.message || err);
+      } catch (e) {
+        statusEl.textContent = 'خطأ: ' + (e.name || '') + ' - ' + (e.message || e);
       }
     };
 
@@ -116,7 +188,6 @@
       if (rafId) cancelAnimationFrame(rafId);
       if (stream) stream.getTracks().forEach(t => t.stop());
       if (ctx) ctx.close();
-      audioEl.srcObject = null;
       analyser = null;
       meterEl.style.width = '0%';
       startBtn.disabled = false;
