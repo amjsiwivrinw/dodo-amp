@@ -250,7 +250,7 @@
   </div>
 
   <script>
-    let ctx, stream, micNode, ampNode, crushShaper, ampFilter, ampLowpass, echoBus;
+    let ctx, stream, srcNode, micNode, ampNode, crushShaper, ampFilter, ampLowpass, echoBus;
     let delayL, delayR, fbL, fbR, echoTone, wetGain, dryGain, limiter, analyser, rafId;
     let crushOn = true;
 
@@ -426,13 +426,15 @@
       syncParams();
 
       if (mediaStream) {
-        const src = ctx.createMediaStreamSource(mediaStream);
-        src.connect(micNode);
+        mediaStream.getAudioTracks().forEach(t => { t.enabled = true; });
+        srcNode = ctx.createMediaStreamSource(mediaStream);
+        // مسار مضخم متسلسل دون تغذية عكسية داخلية على ampNode
+        srcNode.connect(micNode);
         micNode.connect(ampFilter);
-        ampFilter.connect(ampNode);
-        ampNode.connect(crushShaper);
-        crushShaper.connect(ampLowpass);
-        ampLowpass.connect(echoBus);
+        ampFilter.connect(ampLowpass);
+        ampLowpass.connect(crushShaper);
+        crushShaper.connect(ampNode);
+        ampNode.connect(echoBus);
       }
 
       echoBus.connect(dryGain);
@@ -454,6 +456,23 @@
 
       limiter.connect(analyser);
       analyser.connect(ctx.destination);
+    }
+
+    async function requestMicStream() {
+      const strictConstraints = {
+        audio: {
+          echoCancellation: { ideal: false },
+          noiseSuppression: { ideal: false },
+          autoGainControl: { ideal: false },
+          channelCount: { ideal: 1 }
+        },
+        video: false
+      };
+      try {
+        return await navigator.mediaDevices.getUserMedia(strictConstraints);
+      } catch (_) {
+        return await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+      }
     }
 
     $('pingBtn').addEventListener('click', async () => {
@@ -485,26 +504,30 @@
         if (stream) stream.getTracks().forEach(t => t.stop());
         if (ctx) await ctx.close();
 
-        stream = await navigator.mediaDevices.getUserMedia({
-          audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
-          video: false
-        });
+        stream = await requestMicStream();
+
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         ctx = new AudioCtx();
         if (ctx.state === 'suspended') await ctx.resume();
 
         buildGraph(stream);
+        if (ctx.state === 'suspended') await ctx.resume();
+
+        const track = stream.getAudioTracks()[0];
+        const label = track && track.label ? ` (${track.label})` : '';
+
         $('startBtn').disabled = true;
         $('stopBtn').disabled = false;
-        statusEl.textContent = 'يعمل — ULTRA 10000x';
+        statusEl.textContent = `يعمل — ULTRA 10000x${label}`;
         drawMeter();
       } catch (e) {
-        statusEl.textContent = 'خطأ: ' + (e.name || '') + ' - ' + (e.message || e);
+        statusEl.textContent = 'خطأ المايك: ' + (e.name || '') + ' - ' + (e.message || e);
       }
     });
 
     $('stopBtn').addEventListener('click', () => {
       if (rafId) cancelAnimationFrame(rafId);
+      if (srcNode) { try { srcNode.disconnect(); } catch (_) {} srcNode = null; }
       if (stream) stream.getTracks().forEach(t => t.stop());
       if (ctx) ctx.close();
       ctx = null;
