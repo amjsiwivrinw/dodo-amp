@@ -9,18 +9,18 @@
     body {
       margin: 0;
       padding: 14px;
-      background: radial-gradient(circle at top, #131c31 0%, #060911 70%);
-      color: #f1f5f9;
+      background: radial-gradient(circle at top, #24080c 0%, #050507 72%);
+      color: #f8fafc;
       font-family: -apple-system, BlinkMacSystemFont, sans-serif;
     }
     .shell {
       max-width: 840px;
       margin: 0 auto;
-      background: #0d1322;
-      border: 1px solid #2b3a55;
+      background: #0a0a0d;
+      border: 1px solid #450a0a;
       border-radius: 20px;
       padding: 18px;
-      box-shadow: 0 24px 60px rgba(0,0,0,.55);
+      box-shadow: 0 24px 60px rgba(0,0,0,.75);
     }
     .top {
       display: flex;
@@ -30,20 +30,20 @@
       gap: 10px;
       margin-bottom: 14px;
       padding-bottom: 12px;
-      border-bottom: 1px solid #1e293b;
+      border-bottom: 1px solid #2a0a0e;
     }
     h1 {
       margin: 0;
       font-size: 19px;
-      background: linear-gradient(90deg, #f8fafc, #94a3b8);
+      background: linear-gradient(90deg, #fca5a5, #ef4444);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
     .pill {
       font-size: 12px;
-      color: #cbd5e1;
-      background: #172238;
-      border: 1px solid #334155;
+      color: #fecaca;
+      background: #1b070a;
+      border: 1px solid #7f1d1d;
       padding: 5px 11px;
       border-radius: 999px;
     }
@@ -63,12 +63,12 @@
       transition: transform .12s ease, opacity .12s ease;
     }
     button:active { transform: scale(.98); }
-    #startBtn { background: #10b981; color: #04130d; }
-    #stopBtn { background: #f43f5e; color: #fff; }
-    #crushBtn { background: #fb923c; color: #1b0a00; }
-    #crushBtn.on { outline: 2px solid #fed7aa; }
-    #pingBtn { background: #38bdf8; color: #051622; }
-    #resetBtn { background: #cbd5e1; color: #0f172a; }
+    #startBtn { background: #dc2626; color: #fff; }
+    #stopBtn { background: #18181b; color: #fca5a5; border: 1px solid #7f1d1d; }
+    #crushBtn { background: #991b1b; color: #fef2f2; }
+    #crushBtn.on { outline: 2px solid #f87171; }
+    #pingBtn { background: #ef4444; color: #09090b; }
+    #resetBtn { background: #27272a; color: #f4f4f5; border: 1px solid #52525b; }
     button:disabled { opacity: .4; cursor: not-allowed; }
     .grid {
       display: grid;
@@ -81,5 +81,35 @@
       #crushBtn { grid-column: span 2; }
     }
     .col {
-      background: #0a0f1c;
-      border: 1px solid #22
+      background: #070709;
+      border: 1px solid #3f0d12;
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .col-amp { border-top: 3px solid #ef4444; }
+    .col-echo { border-top: 3px solid #991b1b; }
+    .col-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 0 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #260a0d;
+      color: #fecaca;
+    }
+    .box {
+      background: #11090c;
+      border: 1px solid #330c11;
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin-bottom: 10px;
+    }
+    .box:last-child { margin-bottom: 0; }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13.5px;
+      margin-bottom: 7px;
+      color: #e4e4e7;
+    }
+    .row
