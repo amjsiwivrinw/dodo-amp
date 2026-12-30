@@ -3,24 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dodo Amp — Silver Console + Crush</title>
+  <title>Dodo Amp — Silver Console ULTRA</title>
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
       padding: 14px;
-      background: #070b12;
-      color: #f8fafc;
+      background: radial-gradient(circle at top, #131c31 0%, #060911 70%);
+      color: #f1f5f9;
       font-family: -apple-system, BlinkMacSystemFont, sans-serif;
     }
     .shell {
       max-width: 840px;
       margin: 0 auto;
-      background: #101726;
-      border: 1px solid #334155;
-      border-radius: 18px;
-      padding: 16px;
-      box-shadow: 0 20px 45px rgba(0,0,0,.45);
+      background: #0d1322;
+      border: 1px solid #2b3a55;
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 24px 60px rgba(0,0,0,.55);
     }
     .top {
       display: flex;
@@ -28,34 +28,52 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #1e293b;
     }
-    h1 { margin: 0; font-size: 18px; }
+    h1 {
+      margin: 0;
+      font-size: 19px;
+      background: linear-gradient(90deg, #f8fafc, #94a3b8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .pill {
+      font-size: 12px;
+      color: #cbd5e1;
+      background: #172238;
+      border: 1px solid #334155;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
     .btns {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
     button {
       padding: 11px 8px;
       border: 0;
-      border-radius: 11px;
+      border-radius: 12px;
       font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
+      transition: transform .12s ease, opacity .12s ease;
     }
-    #startBtn { background: #22c55e; color: #051108; }
-    #stopBtn { background: #ef4444; color: #fff; }
-    #crushBtn { background: #f97316; color: #160800; }
+    button:active { transform: scale(.98); }
+    #startBtn { background: #10b981; color: #04130d; }
+    #stopBtn { background: #f43f5e; color: #fff; }
+    #crushBtn { background: #fb923c; color: #1b0a00; }
     #crushBtn.on { outline: 2px solid #fed7aa; }
-    #pingBtn { background: #38bdf8; color: #06131c; }
-    #resetBtn { background: #f59e0b; color: #181000; }
-    button:disabled { opacity: .45; cursor: not-allowed; }
+    #pingBtn { background: #38bdf8; color: #051622; }
+    #resetBtn { background: #cbd5e1; color: #0f172a; }
+    button:disabled { opacity: .4; cursor: not-allowed; }
     .grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      gap: 14px;
     }
     @media (max-width: 700px) {
       .grid { grid-template-columns: 1fr; }
@@ -63,180 +81,5 @@
       #crushBtn { grid-column: span 2; }
     }
     .col {
-      background: #0b111d;
-      border: 1px solid #24324a;
-      border-radius: 15px;
-      padding: 13px;
-    }
-    .col-title {
-      font-size: 15px;
-      font-weight: 800;
-      margin: 0 0 10px;
-      padding-bottom: 7px;
-      border-bottom: 1px solid #1e293b;
-      color: #e2e8f0;
-    }
-    .box {
-      background: #11192a;
-      border: 1px solid #1f2d46;
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-bottom: 10px;
-    }
-    .row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 13.5px;
-      margin-bottom: 6px;
-    }
-    select, input[type="range"] { width: 100%; }
-    select {
-      background: #090e18;
-      color: #f8fafc;
-      border: 1px solid #334155;
-      border-radius: 9px;
-      padding: 8px 10px;
-      font-size: 13.5px;
-    }
-    input[type="range"] { height: 26px; }
-    .meter-wrap {
-      height: 11px;
-      background: #080c14;
-      border-radius: 999px;
-      overflow: hidden;
-      border: 1px solid #263349;
-      margin-top: 12px;
-    }
-    .meter {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #22c55e, #f59e0b, #ef4444);
-      transition: width 60ms linear;
-    }
-    #status {
-      margin-top: 10px;
-      padding: 10px;
-      border-radius: 11px;
-      background: #0b111d;
-      color: #7dd3fc;
-      font-size: 13px;
-      text-align: center;
-      word-break: break-word;
-    }
-  </style>
-</head>
-<body>
-  <div class="shell">
-    <div class="top">
-      <h1>Dodo Amp — الكرت الفضي المزدوج</h1>
-      <span style="font-size:12px;color:#94a3b8;">يسار: المضخم | يمين: الصدى</span>
-    </div>
-
-    <div class="btns">
-      <button id="startBtn" type="button">تشغيل</button>
-      <button id="stopBtn" type="button" disabled>إيقاف</button>
-      <button id="crushBtn" class="on" type="button">Crush: مفعل</button>
-      <button id="pingBtn" type="button">نبضة اختبار</button>
-      <button id="resetBtn" type="button">إعادة ضبط</button>
-    </div>
-
-    <div class="grid">
-      <!-- اليسار: المضخم وأنواعه وقوته -->
-      <div class="col">
-        <h2 class="col-title">المضخم (يسار)</h2>
-
-        <div class="box">
-          <div class="row"><span>نوع المضخم</span></div>
-          <select id="ampType">
-            <option value="silver_card" selected>كرت فضي (Silver Card — حاد)</option>
-            <option value="warm_tube">دافئ (Warm Tube)</option>
-            <option value="radio_cut">إذاعي (Radio Cut)</option>
-            <option value="raw_boost">تضخيم خام (Raw Boost)</option>
-          </select>
-        </div>
-
-        <div class="box">
-          <div class="row"><span>قوة المايك</span><strong id="mVal">1500x</strong></div>
-          <input id="micPower" type="range" min="1" max="10000" step="10" value="1500" />
-        </div>
-
-        <div class="box">
-          <div class="row"><span>قوة المضخم</span><strong id="gVal">2800x</strong></div>
-          <input id="ampPower" type="range" min="1" max="10000" step="10" value="2800" />
-        </div>
-
-        <div class="box">
-          <div class="row"><span>حدة الكرت الفضي</span><strong id="sVal">75%</strong></div>
-          <input id="silverEdge" type="range" min="0" max="100" step="1" value="75" />
-        </div>
-      </div>
-
-      <!-- اليمين: الصدى وأنواعه وقوته -->
-      <div class="col">
-        <h2 class="col-title">الصدى (يمين)</h2>
-
-        <div class="box">
-          <div class="row"><span>نوع الصدى</span></div>
-          <select id="echoType">
-            <option value="silver_slap" selected>صدى الكرت الفضي (قوي ومعدني)</option>
-            <option value="hall_deep">قاعة عميقة (Deep Hall)</option>
-            <option value="ping_pong">ارتداد متناوب (Stereo Bounce)</option>
-            <option value="dub_tail">ذيل طويل (Dub Tail)</option>
-          </select>
-        </div>
-
-        <div class="box">
-          <div class="row"><span>قوة الصدى</span><strong id="wVal">5200x</strong></div>
-          <input id="echoPower" type="range" min="0" max="10000" step="10" value="5200" />
-        </div>
-
-        <div class="box">
-          <div class="row"><span>زمن الصدى</span><strong id="dVal">360 ms</strong></div>
-          <input id="delayTime" type="range" min="60" max="1100" step="10" value="360" />
-        </div>
-
-        <div class="box">
-          <div class="row"><span>تكرار الصدى (آمن)</span><strong id="fVal">62%</strong></div>
-          <input id="feedback" type="range" min="0" max="70" step="1" value="62" />
-        </div>
-      </div>
-    </div>
-
-    <div class="meter-wrap"><div id="meter" class="meter"></div></div>
-    <div id="status">جاهز — اضغط تشغيل لتفعيل المايك</div>
-  </div>
-
-  <script>
-    let ctx, stream, micNode, ampNode, crushShaper, ampFilter, ampLowpass, echoBus;
-    let delayL, delayR, fbL, fbR, echoTone, wetGain, dryGain, limiter, analyser, rafId;
-    let crushOn = true;
-
-    const $ = id => document.getElementById(id);
-    const statusEl = $('status');
-    const meterEl = $('meter');
-
-    function makeCurve(drive) {
-      const n = 2048;
-      const curve = new Float32Array(n);
-      for (let i = 0; i < n; i++) {
-        const x = (i * 2) / n - 1;
-        curve[i] = Math.tanh(x * drive);
-      }
-      return curve;
-    }
-    const crushCurve = makeCurve(36);
-    const cleanCurve = makeCurve(2.2);
-
-    function syncParams() {
-      const ampType = $('ampType').value;
-      const echoType = $('echoType').value;
-      const m = Number($('micPower').value);
-      const g = Number($('ampPower').value);
-      const edge = Number($('silverEdge').value) / 100;
-      const w = Number($('echoPower').value);
-      const d = Number($('delayTime').value) / 1000;
-      const f = Math.min(0.70, Number($('feedback').value) / 100);
-
-      $('mVal').textContent = m + 'x';
-      $('gVal').textContent = g + 'x';$('sVal').textContent = Math.round(edge * 100) + '%';
-      $('wVal').textContent = w + 'x';$('dVal').textContent = Math.round(
+      background: #0a0f1c;
+      border: 1px solid #22
