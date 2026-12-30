@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dodo Amp — Fixed Menu</title>
+  <title>Dodo Amp — No Whistle</title>
   <style>
     body {
       margin: 0;
@@ -16,14 +16,14 @@
       max-width: 440px;
       margin: 0 auto;
       background: #141c2e;
-      border: 2px solid #38bdf8;
+      border: 2px solid #22c55e;
       border-radius: 16px;
       padding: 16px;
     }
     h1 {
       margin: 0 0 12px;
       font-size: 18px;
-      color: #e0f2fe;
+      color: #dcfce7;
     }
     .btns {
       display: flex;
@@ -66,7 +66,7 @@
       padding: 10px;
       border-radius: 10px;
       background: #0c1220;
-      color: #7dd3fc;
+      color: #86efac;
       font-size: 13px;
       text-align: center;
       word-break: break-word;
@@ -75,7 +75,7 @@
 </head>
 <body>
   <div class="panel">
-    <h1>Dodo Amp — القائمة</h1>
+    <h1>Dodo Amp — بدون صفير</h1>
 
     <div class="btns">
       <button id="startBtn" type="button">تشغيل</button>
@@ -85,31 +85,31 @@
     </div>
 
     <div class="item">
-      <div class="label"><span>قوة المايك</span><strong id="mVal">1500x</strong></div>
-      <input id="micPower" type="range" min="1" max="10000" step="10" value="1500" />
+      <div class="label"><span>قوة المايك</span><strong id="mVal">1200x</strong></div>
+      <input id="micPower" type="range" min="1" max="10000" step="10" value="1200" />
     </div>
 
     <div class="item">
-      <div class="label"><span>التضخيم</span><strong id="gVal">2500x</strong></div>
-      <input id="gain" type="range" min="1" max="10000" step="10" value="2500" />
+      <div class="label"><span>التضخيم</span><strong id="gVal">1800x</strong></div>
+      <input id="gain" type="range" min="1" max="10000" step="10" value="1800" />
     </div>
 
     <div class="item">
-      <div class="label"><span>زمن الصدى</span><strong id="dVal">420 ms</strong></div>
-      <input id="delay" type="range" min="80" max="1200" step="10" value="420" />
+      <div class="label"><span>زمن الصدى</span><strong id="dVal">380 ms</strong></div>
+      <input id="delay" type="range" min="80" max="1200" step="10" value="380" />
     </div>
 
     <div class="item">
-      <div class="label"><span>تكرار الصدى</span><strong id="fVal">72%</strong></div>
-      <input id="feedback" type="range" min="0" max="85" step="1" value="72" />
+      <div class="label"><span>تكرار الصدى</span><strong id="fVal">55%</strong></div>
+      <input id="feedback" type="range" min="0" max="68" step="1" value="55" />
     </div>
 
     <div class="item">
-      <div class="label"><span>قوة الصدى</span><strong id="wVal">2500x</strong></div>
-      <input id="wet" type="range" min="0" max="10000" step="10" value="2500" />
+      <div class="label"><span>قوة الصدى</span><strong id="wVal">1600x</strong></div>
+      <input id="wet" type="range" min="0" max="10000" step="10" value="1600" />
     </div>
 
-    <div id="status">جاهز — القائمة ظاهرة</div>
+    <div id="status">جاهز — حماية الصفير مفعّلة</div>
   </div>
 
   <script>
@@ -130,7 +130,7 @@
       const m = Number(micEl.value);
       const g = Number(gainEl.value);
       const d = Number(delayEl.value) / 1000;
-      const f = Number(fbEl.value) / 100;
+      const f = Math.min(0.68, Number(fbEl.value) / 100);
       const w = Number(wetEl.value);
 
       document.getElementById('mVal').textContent = m + 'x';
@@ -139,24 +139,25 @@
       document.getElementById('fVal').textContent = Math.round(f * 100) + '%';
       document.getElementById('wVal').textContent = w + 'x';
 
-      if (micNode) micNode.gain.value = 1 + Math.pow(m / 10000, 0.6) * 45;
-      if (gainNode) gainNode.gain.value = 1 + Math.pow(g / 10000, 0.6) * 35;
+      // منحنى مضغوط لمنع انفجار الحلقة وتوليد الصفير
+      if (micNode) micNode.gain.value = 0.8 + Math.pow(m / 10000, 0.45) * 8;
+      if (gainNode) gainNode.gain.value = 0.8 + Math.pow(g / 10000, 0.45) * 7;
       if (delayNode) delayNode.delayTime.value = d;
       if (fbNode) fbNode.gain.value = f;
-      if (wetGain) wetGain.gain.value = 0.4 + Math.pow(w / 10000, 0.6) * 6;
-      if (dryGain) dryGain.gain.value = 0.85;
+      if (wetGain) wetGain.gain.value = 0.2 + Math.pow(w / 10000, 0.45) * 2.2;
+      if (dryGain) dryGain.gain.value = 0.7;
     }
 
     [micEl, gainEl, delayEl, fbEl, wetEl].forEach(el => el.addEventListener('input', syncParams));
 
     resetBtn.addEventListener('click', () => {
-      micEl.value = 1500;
-      gainEl.value = 2500;
-      delayEl.value = 420;
-      fbEl.value = 72;
-      wetEl.value = 2500;
+      micEl.value = 1200;
+      gainEl.value = 1800;
+      delayEl.value = 380;
+      fbEl.value = 55;
+      wetEl.value = 1600;
       syncParams();
-      statusEl.textContent = 'تمت إعادة الضبط';
+      statusEl.textContent = 'تمت إعادة الضبط — بدون صفير';
     });
 
     function buildGraph(mediaStream) {
@@ -167,26 +168,51 @@
       wetGain = ctx.createGain();
       delayNode = ctx.createDelay(1.5);
       fbNode = ctx.createGain();
+
+      // قص الترددات المنخفضة والقمم الحادة المسببة للصفير
+      const hpFilter = ctx.createBiquadFilter();
+      hpFilter.type = 'highpass';
+      hpFilter.frequency.value = 140;
+
+      const lpFilter = ctx.createBiquadFilter();
+      lpFilter.type = 'lowpass';
+      lpFilter.frequency.value = 3400;
+
+      const echoHp = ctx.createBiquadFilter();
+      echoHp.type = 'highpass';
+      echoHp.frequency.value = 180;
+
+      const echoLp = ctx.createBiquadFilter();
+      echoLp.type = 'lowpass';
+      echoLp.frequency.value = 2600;
+
       limiter = ctx.createDynamicsCompressor();
-      limiter.threshold.value = -1.5;
-      limiter.ratio.value = 20;
+      limiter.threshold.value = -8;
+      limiter.knee.value = 12;
+      limiter.ratio.value = 16;
+      limiter.attack.value = 0.003;
+      limiter.release.value = 0.15;
 
       syncParams();
 
       if (mediaStream) {
         const src = ctx.createMediaStreamSource(mediaStream);
-        src.connect(micNode);
+        src.connect(hpFilter);
+        hpFilter.connect(micNode);
         micNode.connect(gainNode);
-        gainNode.connect(echoBus);
+        gainNode.connect(lpFilter);
+        lpFilter.connect(echoBus);
       }
 
       echoBus.connect(dryGain);
       dryGain.connect(limiter);
 
       echoBus.connect(delayNode);
-      delayNode.connect(fbNode);
+      delayNode.connect(echoHp);
+      echoHp.connect(echoLp);
+      echoLp.connect(fbNode);
       fbNode.connect(delayNode);
-      delayNode.connect(wetGain);
+      echoLp.connect(wetGain);
       wetGain.connect(limiter);
 
       limiter.connect(ctx.destination);
@@ -203,14 +229,15 @@
 
         const osc = ctx.createOscillator();
         const env = ctx.createGain();
-        osc.frequency.value = 660;
-        env.gain.setValueAtTime(0.3, ctx.currentTime);
+        osc.type = 'triangle';
+        osc.frequency.value = 520;
+        env.gain.setValueAtTime(0.22, ctx.currentTime);
         env.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.12);
         osc.connect(env);
         env.connect(echoBus);
         osc.start();
         osc.stop(ctx.currentTime + 0.13);
-        statusEl.textContent = 'نبضة اختبار شغالة';
+        statusEl.textContent = 'نبضة اختبار شغالة بدون صفير';
       } catch (e) {
         statusEl.textContent = 'خطأ النبضة: ' + (e.message || e);
       }
@@ -222,7 +249,10 @@
         if (stream) stream.getTracks().forEach(t => t.stop());
         if (ctx) await ctx.close();
 
-        stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+        stream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: false },
+          video: false
+        });
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         ctx = new AudioCtx();
         if (ctx.state === 'suspended') await ctx.resume();
@@ -230,7 +260,7 @@
         buildGraph(stream);
         startBtn.disabled = true;
         stopBtn.disabled = false;
-        statusEl.textContent = 'يعمل';
+        statusEl.textContent = 'يعمل — حماية الصفير نشطة';
       } catch (e) {
         statusEl.textContent = 'خطأ: ' + (e.name || '') + ' - ' + (e.message || e);
       }
