@@ -3,69 +3,117 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dodo Amp — Ultra 10000x</title>
+  <title>Dodo Amp — Fixed Menu</title>
   <style>
-    body { font-family: system-ui, sans-serif; background: #07090f; color: #f8fafc; text-align: center; padding: 20px; }
-    .card { max-width: 440px; margin: 0 auto; background: #121724; border: 1px solid #475569; border-radius: 16px; padding: 20px; }
-    button { font-size: 14px; padding: 11px 14px; border-radius: 12px; border: 0; margin: 4px; cursor: pointer; font-weight: 700; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: #090d16;
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .panel {
+      max-width: 440px;
+      margin: 0 auto;
+      background: #141c2e;
+      border: 2px solid #38bdf8;
+      border-radius: 16px;
+      padding: 16px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      color: #e0f2fe;
+    }
+    .btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    button {
+      flex: 1 1 45%;
+      padding: 12px;
+      border: 0;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
     #startBtn { background: #22c55e; color: #051108; }
     #stopBtn { background: #ef4444; color: #fff; }
     #pingBtn { background: #38bdf8; color: #06131c; }
-    #crushBtn { background: #f97316; color: #140800; }
-    #crushBtn.on { outline: 3px solid #fed7aa; }
-    .box { margin: 13px 0; text-align: right; }
-    label { display: block; margin-bottom: 6px; font-size: 14px; }
-    input[type="range"] { width: 100%; }
-    .meter-wrap { height: 14px; background: #090d14; border-radius: 999px; overflow: hidden; border: 1px solid #334155; margin-top: 10px; }
-    .meter { height: 100%; width: 0%; background: linear-gradient(90deg, #22c55e, #f59e0b, #ef4444); transition: width 60ms linear; }
-    .warn { background: #2c1116; border: 1px solid #991b1b; color: #fecaca; padding: 10px; border-radius: 10px; font-size: 12.5px; margin-bottom: 12px; }
-    #status { margin-top: 12px; color: #7dd3fc; font-weight: 600; font-size: 14px; word-break: break-word; }
+    #resetBtn { background: #f59e0b; color: #181000; }
+    .item {
+      background: #0c1220;
+      border: 1px solid #293854;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    .label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+    input[type="range"] {
+      width: 100%;
+      height: 28px;
+    }
+    #status {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 10px;
+      background: #0c1220;
+      color: #7dd3fc;
+      font-size: 13px;
+      text-align: center;
+      word-break: break-word;
+    }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h2>مضخم + صدى — ULTRA</h2>
-    <div class="warn">طاقة قصوى جداً وتشبع حاد. استخدم سماعة رأس وابدأ منخفضاً.</div>
+  <div class="panel">
+    <h1>Dodo Amp — القائمة</h1>
 
-    <div>
-      <button id="startBtn">تشغيل</button>
-      <button id="stopBtn" disabled>إيقاف</button>
+    <div class="btns">
+      <button id="startBtn" type="button">تشغيل</button>
+      <button id="stopBtn" type="button" disabled>إيقاف</button>
       <button id="pingBtn" type="button">نبضة اختبار</button>
-      <button id="crushBtn" class="on" type="button">Crush: مفعل</button>
+      <button id="resetBtn" type="button">إعادة ضبط</button>
     </div>
 
-    <div class="box">
-      <label>قوة المايك (Mic Power): <span id="mVal">5000x</span></label>
-      <input id="micPower" type="range" min="1" max="10000" step="10" value="5000" />
+    <div class="item">
+      <div class="label"><span>قوة المايك</span><strong id="mVal">1500x</strong></div>
+      <input id="micPower" type="range" min="1" max="10000" step="10" value="1500" />
     </div>
 
-    <div class="box">
-      <label>التضخيم (Gain): <span id="gVal">10000x</span></label>
-      <input id="gain" type="range" min="1" max="10000" step="10" value="10000" />
+    <div class="item">
+      <div class="label"><span>التضخيم</span><strong id="gVal">2500x</strong></div>
+      <input id="gain" type="range" min="1" max="10000" step="10" value="2500" />
     </div>
 
-    <div class="box">
-      <label>زمن الصدى (Delay): <span id="dVal">480 ms</span></label>
-      <input id="delay" type="range" min="50" max="1400" step="10" value="480" />
+    <div class="item">
+      <div class="label"><span>زمن الصدى</span><strong id="dVal">420 ms</strong></div>
+      <input id="delay" type="range" min="80" max="1200" step="10" value="420" />
     </div>
 
-    <div class="box">
-      <label>تكرار الصدى (Feedback): <span id="fVal">90%</span></label>
-      <input id="feedback" type="range" min="0" max="96" step="1" value="90" />
+    <div class="item">
+      <div class="label"><span>تكرار الصدى</span><strong id="fVal">72%</strong></div>
+      <input id="feedback" type="range" min="0" max="85" step="1" value="72" />
     </div>
 
-    <div class="box">
-      <label>قوة الصدى (Echo Wet): <span id="wVal">10000x</span></label>
-      <input id="wet" type="range" min="0" max="10000" step="10" value="10000" />
+    <div class="item">
+      <div class="label"><span>قوة الصدى</span><strong id="wVal">2500x</strong></div>
+      <input id="wet" type="range" min="0" max="10000" step="10" value="2500" />
     </div>
 
-    <div class="meter-wrap"><div id="meter" class="meter"></div></div>
-    <div id="status">متوقف</div>
+    <div id="status">جاهز — القائمة ظاهرة</div>
   </div>
 
   <script>
-    let ctx, stream, micNode, gainNode, shaper, echoShaper, delayNode, fbNode, wetGain, dryGain, limiter, analyser, rafId, echoBus;
-    let crushOn = true;
+    let ctx, stream, micNode, gainNode, delayNode, fbNode, wetGain, dryGain, limiter, echoBus;
 
     const statusEl = document.getElementById('status');
     const micEl = document.getElementById('micPower');
@@ -76,19 +124,7 @@
     const startBtn = document.getElementById('startBtn');
     const stopBtn = document.getElementById('stopBtn');
     const pingBtn = document.getElementById('pingBtn');
-    const crushBtn = document.getElementById('crushBtn');
-    const meterEl = document.getElementById('meter');
-
-    function makeHardCurve(drive = 120, ceiling = 0.99) {
-      const n = 44100;
-      const curve = new Float32Array(n);
-      for (let i = 0; i < n; i++) {
-        const x = (i * 2) / n - 1;
-        const shaped = Math.tanh(x * drive);
-        curve[i] = Math.max(-ceiling, Math.min(ceiling, shaped * 1.25));
-      }
-      return curve;
-    }
+    const resetBtn = document.getElementById('resetBtn');
 
     function syncParams() {
       const m = Number(micEl.value);
@@ -103,154 +139,111 @@
       document.getElementById('fVal').textContent = Math.round(f * 100) + '%';
       document.getElementById('wVal').textContent = w + 'x';
 
-      const mNorm = Math.pow(m / 10000, 0.65);
-      const gNorm = Math.pow(g / 10000, 0.65);
-      const wNorm = Math.pow(w / 10000, 0.65);
-
-      if (micNode) micNode.gain.value = 1 + mNorm * 79;
-      if (gainNode) gainNode.gain.value = 1 + gNorm * 49;
+      if (micNode) micNode.gain.value = 1 + Math.pow(m / 10000, 0.6) * 45;
+      if (gainNode) gainNode.gain.value = 1 + Math.pow(g / 10000, 0.6) * 35;
       if (delayNode) delayNode.delayTime.value = d;
       if (fbNode) fbNode.gain.value = f;
-      if (wetGain) wetGain.gain.value = 0.4 + wNorm * 9.6;
-      if (dryGain) dryGain.gain.value = crushOn ? 1.1 : 0.7;
-
-      if (shaper) shaper.curve = makeHardCurve(crushOn ? 180 : 12, 0.99);
-      if (echoShaper) echoShaper.curve = makeHardCurve(crushOn ? 90 : 4, 0.97);
+      if (wetGain) wetGain.gain.value = 0.4 + Math.pow(w / 10000, 0.6) * 6;
+      if (dryGain) dryGain.gain.value = 0.85;
     }
 
-    function drawMeter() {
-      if (!analyser) return;
-      const arr = new Uint8Array(analyser.frequencyBinCount);
-      analyser.getByteTimeDomainData(arr);
-      let peak = 0;
-      for (let i = 0; i < arr.length; i++) {
-        const v = Math.abs(arr[i] - 128) / 128;
-        if (v > peak) peak = v;
-      }
-      meterEl.style.width = Math.min(100, Math.round(peak * 180)) + '%';
-      rafId = requestAnimationFrame(drawMeter);
-    }
+    [micEl, gainEl, delayEl, fbEl, wetEl].forEach(el => el.addEventListener('input', syncParams));
 
-    [micEl, gainEl, delayEl, fbEl, wetEl].forEach(el => el.oninput = syncParams);
-
-    crushBtn.onclick = () => {
-      crushOn = !crushOn;
-      crushBtn.textContent = crushOn ? 'Crush: مفعل' : 'Crush: مطفأ';
-      crushBtn.classList.toggle('on', crushOn);
+    resetBtn.addEventListener('click', () => {
+      micEl.value = 1500;
+      gainEl.value = 2500;
+      delayEl.value = 420;
+      fbEl.value = 72;
+      wetEl.value = 2500;
       syncParams();
-    };
+      statusEl.textContent = 'تمت إعادة الضبط';
+    });
 
-    pingBtn.onclick = async () => {
-      if (!ctx) {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        ctx = new AudioCtx();
-        setupGraph(null);
-      }
-      if (ctx.state === 'suspended') await ctx.resume();
-
-      const osc = ctx.createOscillator();
-      const env = ctx.createGain();
-      osc.type = 'sawtooth';
-      osc.frequency.value = 780;
-      env.gain.setValueAtTime(0.6, ctx.currentTime);
-      env.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.14);
-      osc.connect(env);
-      env.connect(echoBus);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.15);
-      statusEl.textContent = 'نبضة اختبار — ULTRA';
-    };
-
-    function setupGraph(mediaStream) {
+    function buildGraph(mediaStream) {
       echoBus = ctx.createGain();
       micNode = ctx.createGain();
       gainNode = ctx.createGain();
       dryGain = ctx.createGain();
       wetGain = ctx.createGain();
-      delayNode = ctx.createDelay(1.6);
+      delayNode = ctx.createDelay(1.5);
       fbNode = ctx.createGain();
-
-      shaper = ctx.createWaveShaper();
-      shaper.oversample = '4x';
-
-      echoShaper = ctx.createWaveShaper();
-      echoShaper.oversample = '4x';
-
-      const silverFilter = ctx.createBiquadFilter();
-      silverFilter.type = 'highshelf';
-      silverFilter.frequency.value = 3400;
-      silverFilter.gain.value = 20;
-
       limiter = ctx.createDynamicsCompressor();
-      limiter.threshold.value = -0.2;
-      limiter.knee.value = 0;
+      limiter.threshold.value = -1.5;
       limiter.ratio.value = 20;
-      limiter.attack.value = 0.001;
-      limiter.release.value = 0.03;
-
-      analyser = ctx.createAnalyser();
-      analyser.fftSize = 512;
 
       syncParams();
 
       if (mediaStream) {
         const src = ctx.createMediaStreamSource(mediaStream);
         src.connect(micNode);
-        micNode.connect(silverFilter);
-        silverFilter.connect(gainNode);
-        gainNode.connect(shaper);
-        shaper.connect(echoBus);
+        micNode.connect(gainNode);
+        gainNode.connect(echoBus);
       }
 
       echoBus.connect(dryGain);
       dryGain.connect(limiter);
 
       echoBus.connect(delayNode);
-      delayNode.connect(echoShaper);
-      echoShaper.connect(fbNode);
+      delayNode.connect(fbNode);
       fbNode.connect(delayNode);
-      echoShaper.connect(wetGain);
+      delayNode.connect(wetGain);
       wetGain.connect(limiter);
 
-      limiter.connect(analyser);
-      analyser.connect(ctx.destination);
+      limiter.connect(ctx.destination);
     }
 
-    startBtn.onclick = async () => {
-      statusEl.textContent = 'جاري التشغيل...';
+    pingBtn.addEventListener('click', async () => {
       try {
-        stream = await navigator.mediaDevices.getUserMedia({
-          audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
-          video: false
-        });
-
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!ctx) {
+          ctx = new AudioCtx();
+          buildGraph(null);
+        }
+        if (ctx.state === 'suspended') await ctx.resume();
+
+        const osc = ctx.createOscillator();
+        const env = ctx.createGain();
+        osc.frequency.value = 660;
+        env.gain.setValueAtTime(0.3, ctx.currentTime);
+        env.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.12);
+        osc.connect(env);
+        env.connect(echoBus);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.13);
+        statusEl.textContent = 'نبضة اختبار شغالة';
+      } catch (e) {
+        statusEl.textContent = 'خطأ النبضة: ' + (e.message || e);
+      }
+    });
+
+    startBtn.addEventListener('click', async () => {
+      statusEl.textContent = 'جاري طلب الميكروفون...';
+      try {
+        if (stream) stream.getTracks().forEach(t => t.stop());
         if (ctx) await ctx.close();
+
+        stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
         ctx = new AudioCtx();
         if (ctx.state === 'suspended') await ctx.resume();
 
-        setupGraph(stream);
-
+        buildGraph(stream);
         startBtn.disabled = true;
         stopBtn.disabled = false;
-        statusEl.textContent = 'يعمل — ULTRA 10000x';
-        drawMeter();
+        statusEl.textContent = 'يعمل';
       } catch (e) {
         statusEl.textContent = 'خطأ: ' + (e.name || '') + ' - ' + (e.message || e);
       }
-    };
+    });
 
-    stopBtn.onclick = () => {
-      if (rafId) cancelAnimationFrame(rafId);
+    stopBtn.addEventListener('click', () => {
       if (stream) stream.getTracks().forEach(t => t.stop());
       if (ctx) ctx.close();
       ctx = null;
-      analyser = null;
-      meterEl.style.width = '0%';
       startBtn.disabled = false;
       stopBtn.disabled = true;
       statusEl.textContent = 'متوقف';
-    };
+    });
   </script>
 </body>
 </html>
