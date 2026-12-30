@@ -3,38 +3,98 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dodo Amp</title>
+  <title>Dodo Amp — Turbo Loud</title>
   <style>
-    body { font-family: system-ui, sans-serif; background: #111; color: #fff; text-align: center; padding: 30px; }
-    button { font-size: 18px; padding: 14px 24px; border-radius: 12px; border: 0; margin: 8px; cursor: pointer; }
-    #startBtn { background: #22c55e; color: #000; font-weight: bold; }
-    #stopBtn { background: #ef4444; color: #fff; font-weight: bold; }
-    .box { margin: 18px auto; max-width: 360px; }
-    input { width: 100%; }
-    #status { margin-top: 14px; color: #38bdf8; }
+    body { font-family: system-ui, sans-serif; background: #0b0b0f; color: #fff; text-align: center; padding: 24px; }
+    .card { max-width: 400px; margin: 0 auto; background: #161821; border: 1px solid #2b2f42; border-radius: 16px; padding: 20px; }
+    button { font-size: 17px; padding: 13px 20px; border-radius: 12px; border: 0; margin: 6px; cursor: pointer; font-weight: 700; }
+    #startBtn { background: #22c55e; color: #051108; }
+    #stopBtn { background: #ef4444; color: #fff; }
+    #boostBtn { background: #f59e0b; color: #160f00; }
+    #boostBtn.on { outline: 3px solid #fde047; }
+    .box { margin: 16px 0; text-align: right; }
+    label { display: block; margin-bottom: 6px; font-size: 15px; }
+    input[type="range"] { width: 100%; }
+    .warn { background: #2a1414; border: 1px solid #7f1d1d; color: #fecaca; padding: 10px; border-radius: 10px; font-size: 13px; margin-bottom: 14px; }
+    #status { margin-top: 12px; color: #38bdf8; font-weight: 600; }
   </style>
 </head>
 <body>
-  <h2>مضخم الصوت المباشر</h2>
-  <button id="startBtn">تشغيل الميكروفون</button>
-  <button id="stopBtn" disabled>إيقاف</button>
-  <div class="box">
-    <label>التضخيم: <span id="gVal">1.5</span></label>
-    <input id="gain" type="range" min="0.5" max="4" step="0.1" value="1.5" />
+  <div class="card">
+    <h2>مضخم الصوت — أقصى صخب</h2>
+    <div class="warn">ابدأ منخفضاً ثم ارفع تدريجياً. تجنب السماعات الرخيصة أو مكبر الصوت لتفادي الصفير.</div>
+
+    <div>
+      <button id="startBtn">تشغيل</button>
+      <button id="stopBtn" disabled>إيقاف</button>
+      <button id="boostBtn" type="button">تيربو: مطفأ</button>
+    </div>
+
+    <div class="box">
+      <label>التضخيم (Gain): <span id="gVal">6.0x</span></label>
+      <input id="gain" type="range" min="1" max="20" step="0.5" value="6" />
+    </div>
+
+    <div class="box">
+      <label>الجهير الصاخب (Bass): <span id="bVal">+18 dB</span></label>
+      <input id="bass" type="range" min="0" max="28" step="1" value="18" />
+    </div>
+
+    <div class="box">
+      <label>الحدّة (Treble): <span id="tVal">+12 dB</span></label>
+      <input id="treble" type="range" min="0" max="24" step="1" value="12" />
+    </div>
+
+    <div id="status">متوقف</div>
   </div>
-  <div id="status">متوقف</div>
 
   <script>
-    let ctx, stream, gainNode;
+    let ctx, stream, gainNode, bassNode, trebleNode, driveNode, compressor;
+    let boostOn = false;
+
     const statusEl = document.getElementById('status');
     const gainEl = document.getElementById('gain');
-    const gVal = document.getElementById('gVal');
+    const bassEl = document.getElementById('bass');
+    const trebleEl = document.getElementById('treble');
     const startBtn = document.getElementById('startBtn');
     const stopBtn = document.getElementById('stopBtn');
+    const boostBtn = document.getElementById('boostBtn');
 
-    gainEl.oninput = () => {
-      gVal.textContent = gainEl.value;
-      if (gainNode) gainNode.gain.value = Number(gainEl.value);
+    function makeDriveCurve(amount) {
+      const n = 44100;
+      const curve = new Float32Array(n);
+      const k = amount;
+      for (let i = 0; i < n; i++) {
+        const x = (i * 2) / n - 1;
+        curve[i] = ((3 + k) * x * 20 * (Math.PI / 180)) / (Math.PI + k * Math.abs(x));
+      }
+      return curve;
+    }
+
+    function syncParams() {
+      const g = Number(gainEl.value);
+      const b = Number(bassEl.value);
+      const t = Number(trebleEl.value);
+
+      document.getElementById('gVal').textContent = g.toFixed(1) + 'x';
+      document.getElementById('bVal').textContent = '+' + b + ' dB';
+      document.getElementById('tVal').textContent = '+' + t + ' dB';
+
+      if (gainNode) gainNode.gain.value = g;
+      if (bassNode) bassNode.gain.value = b;
+      if (trebleNode) trebleNode.gain.value = t;
+      if (driveNode) driveNode.curve = boostOn ? makeDriveCurve(160) : makeDriveCurve(0);
+    }
+
+    gainEl.oninput = syncParams;
+    bassEl.oninput = syncParams;
+    trebleEl.oninput = syncParams;
+
+    boostBtn.onclick = () => {
+      boostOn = !boostOn;
+      boostBtn.textContent = boostOn ? 'تيربو: مفعل' : 'تيربو: مطفأ';
+      boostBtn.classList.toggle('on', boostOn);
+      syncParams();
     };
 
     startBtn.onclick = async () => {
@@ -43,17 +103,48 @@
         ctx = new AC();
         if (ctx.state === 'suspended') await ctx.resume();
 
-        stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        const src = ctx.createMediaStreamSource(stream);
-        gainNode = ctx.createGain();
-        gainNode.gain.value = Number(gainEl.value);
+        stream = await navigator.mediaDevices.getUserMedia({
+          audio: {
+            echoCancellation: false,
+            noiseSuppression: false,
+            autoGainControl: false
+          }
+        });
 
-        src.connect(gainNode);
-        gainNode.connect(ctx.destination);
+        const src = ctx.createMediaStreamSource(stream);
+
+        bassNode = ctx.createBiquadFilter();
+        bassNode.type = 'lowshelf';
+        bassNode.frequency.value = 160;
+
+        trebleNode = ctx.createBiquadFilter();
+        trebleNode.type = 'highshelf';
+        trebleNode.frequency.value = 2800;
+
+        driveNode = ctx.createWaveShaper();
+        driveNode.oversample = '4x';
+
+        gainNode = ctx.createGain();
+
+        compressor = ctx.createDynamicsCompressor();
+        compressor.threshold.value = -6;
+        compressor.knee.value = 6;
+        compressor.ratio.value = 8;
+        compressor.attack.value = 0.003;
+        compressor.release.value = 0.12;
+
+        syncParams();
+
+        src.connect(bassNode);
+        bassNode.connect(trebleNode);
+        trebleNode.connect(driveNode);
+        driveNode.connect(gainNode);
+        gainNode.connect(compressor);
+        compressor.connect(ctx.destination);
 
         startBtn.disabled = true;
         stopBtn.disabled = false;
-        statusEl.textContent = 'يعمل الآن';
+        statusEl.textContent = 'يعمل بأقصى قوة';
       } catch (e) {
         statusEl.textContent = 'خطأ: ' + (e.name || e.message || e);
       }
