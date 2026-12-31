@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dodo Amp — Silver + Amp Faceplate</title>
+  <title>Dodo Amp — SB0490 Silver ULTRA</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -41,45 +41,45 @@
       padding: 5px 11px;
       border-radius: 999px;
     }
-
-    /* واجهة الكرت الفضي العلوية */
     .silver-card {
-      background: linear-gradient(135deg, #27272a 0%, #141418 45%, #2a0a0e 100%);
-      border: 1px solid #a1a1aa;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(125deg, #d4d4d8 0%, #71717a 26%, #18181b 55%, #3b0a10 82%, #991b1b 100%);
+      border: 1.5px solid #e4e4e7;
       border-radius: 16px;
-      padding: 12px 14px;
+      padding: 14px 16px;
       margin-bottom: 14px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
-    .silver-card .title {
-      font-size: 14px;
-      font-weight: 800;
-      color: #f4f4f5;
-      letter-spacing: .4px;
+    .silver-card .brand {
+      font-size: 16px;
+      font-weight: 900;
+      color: #09090b;
+      background: rgba(244,244,245,.88);
+      padding: 4px 10px;
+      border-radius: 8px;
+      display: inline-block;
+      margin-bottom: 4px;
     }
     .silver-card .sub {
-      font-size: 12px;
-      color: #fca5a5;
+      font-size: 12.5px;
+      color: #f4f4f5;
+      font-weight: 600;
     }
-    .silver-tags {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .tag {
+    .silver-specs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .spec {
       font-size: 11px;
-      font-weight: 700;
-      padding: 4px 9px;
+      font-weight: 800;
+      padding: 5px 10px;
       border-radius: 999px;
-      background: #09090b;
-      color: #e4e4e7;
-      border: 1px solid #71717a;
+      background: rgba(9,9,11,.85);
+      color: #fecaca;
+      border: 1px solid #ef4444;
     }
-
     .btns {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -101,7 +101,6 @@
     #pingBtn { background: #ef4444; color: #09090b; }
     #resetBtn { background: #27272a; color: #f4f4f5; border: 1px solid #71717a; }
     button:disabled { opacity: .45; cursor: not-allowed; }
-
     .grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -112,8 +111,6 @@
       .btns { grid-template-columns: repeat(2, 1fr); }
       #crushBtn { grid-column: span 2; }
     }
-
-    /* واجهة المضخم المستقلة (يسار) */
     .amp-faceplate {
       background: linear-gradient(180deg, #1a090c 0%, #090708 100%);
       border: 1px solid #ef4444;
@@ -121,20 +118,22 @@
       border-radius: 15px;
       padding: 13px;
     }
-    .amp-head {
+    .echo-faceplate {
+      background: linear-gradient(180deg, #18181d 0%, #09080b 100%);
+      border: 1px solid #a1a1aa;
+      border-top: 4px solid #e4e4e7;
+      border-radius: 15px;
+      padding: 13px;
+    }
+    .head {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 10px;
       padding-bottom: 7px;
-      border-bottom: 1px solid #450a0a;
+      border-bottom: 1px solid #3f3f46;
     }
-    .col-title {
-      font-size: 15px;
-      font-weight: 800;
-      margin: 0;
-      color: #fecaca;
-    }
+    .col-title { font-size: 15px; font-weight: 800; margin: 0; color: #fecaca; }
     .led {
       font-size: 11px;
       font-weight: 700;
@@ -144,24 +143,6 @@
       color: #fca5a5;
       border: 1px solid #dc2626;
     }
-
-    /* واجهة الصدى الفضي (يمين) */
-    .echo-faceplate {
-      background: linear-gradient(180deg, #16161b 0%, #09080b 100%);
-      border: 1px solid #71717a;
-      border-top: 4px solid #a1a1aa;
-      border-radius: 15px;
-      padding: 13px;
-    }
-    .echo-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-      padding-bottom: 7px;
-      border-bottom: 1px solid #3f3f46;
-    }
-
     .box {
       background: #12090c;
       border: 1px solid #450a0a;
@@ -169,10 +150,7 @@
       padding: 10px 12px;
       margin-bottom: 10px;
     }
-    .echo-faceplate .box {
-      background: #111116;
-      border-color: #3f3f46;
-    }
+    .echo-faceplate .box { background: #121217; border-color: #52525b; }
     .box:last-child { margin-bottom: 0; }
     .row {
       display: flex;
@@ -199,8 +177,7 @@
       font-size: 13.5px;
     }
     input[type="range"] { height: 26px; accent-color: #ef4444; }
-    .echo-faceplate input[type="range"] { accent-color: #d4d4d8; }
-
+    .echo-faceplate input[type="range"] { accent-color: #e4e4e7; }
     .meter-wrap {
       height: 11px;
       background: #070607;
@@ -238,20 +215,19 @@
 <body>
   <div class="shell">
     <div class="top">
-      <h1>Dodo Amp — ULTRA</h1>
-      <span class="pill">واجهة الكرت الفضي + واجهة المضخم</span>
+      <h1>Dodo Amp — SB0490 ULTRA</h1>
+      <span class="pill">محاكاة EAX الفضي + المضخم</span>
     </div>
 
-    <!-- واجهة الكرت الفضي -->
     <div class="silver-card">
       <div>
-        <div class="title">SILVER CARD FACEPLATE</div>
-        <div class="sub">صدى معدني حاد + معالجة توازن</div>
+        <div class="brand">SB0490 EAX EDITION</div>
+        <div class="sub">صدى الكرت الفضي المزدوج + ذيل قاعة معدني</div>
       </div>
-      <div class="silver-tags">
-        <span class="tag">24-BIT STYLE</span>
-        <span class="tag">SLAP / ECHO</span>
-        <span class="tag">RED &amp; BLACK</span>
+      <div class="silver-specs">
+        <span class="spec">24-BIT SILVER</span>
+        <span class="spec">EAX ECHO</span>
+        <span class="spec">ULTRA 10000x</span>
       </div>
     </div>
 
@@ -264,386 +240,43 @@
     </div>
 
     <div class="grid">
-      <!-- واجهة المضخم (يسار) -->
       <div class="amp-faceplate">
-        <div class="amp-head">
-          <h2 class="col-title">واجهة المضخم (يسار)</h2>
+        <div class="head">
+          <h2 class="col-title">المضخم (يسار)</h2>
           <span class="led" id="ampLed">AMP READY</span>
         </div>
         <div class="box">
           <div class="row"><span>نوع المضخم</span></div>
           <select id="ampType">
-            <option value="silver_card" selected>كرت فضي (Silver Card — حاد)</option>
+            <option value="silver_card" selected>كرت فضي (SB0490 — حاد)</option>
             <option value="warm_tube">دافئ (Warm Tube)</option>
             <option value="radio_cut">إذاعي (Radio Cut)</option>
             <option value="raw_boost">تضخيم خام (Raw Boost)</option>
           </select>
         </div>
         <div class="box">
-          <div class="row"><span>قوة المايك</span><strong id="mVal">3500x</strong></div>
-          <input id="micPower" type="range" min="1" max="10000" step="10" value="3500" />
+          <div class="row"><span>قوة المايك</span><strong id="mVal">3800x</strong></div>
+          <input id="micPower" type="range" min="1" max="10000" step="10" value="3800" />
         </div>
         <div class="box">
-          <div class="row"><span>قوة المضخم</span><strong id="gVal">8500x</strong></div>
-          <input id="ampPower" type="range" min="1" max="10000" step="10" value="8500" />
+          <div class="row"><span>قوة المضخم</span><strong id="gVal">8800x</strong></div>
+          <input id="ampPower" type="range" min="1" max="10000" step="10" value="8800" />
         </div>
         <div class="box">
-          <div class="row"><span>حدة الكرت الفضي</span><strong id="sVal">85%</strong></div>
-          <input id="silverEdge" type="range" min="0" max="100" step="1" value="85" />
+          <div class="row"><span>حدة الكرت الفضي</span><strong id="sVal">88%</strong></div>
+          <input id="silverEdge" type="range" min="0" max="100" step="1" value="88" />
         </div>
       </div>
 
-      <!-- واجهة الصدى الفضي (يمين) -->
       <div class="echo-faceplate">
-        <div class="echo-head">
-          <h2 class="col-title">واجهة الصدى الفضي (يمين)</h2>
-          <span class="led">ECHO BUS</span>
+        <div class="head">
+          <h2 class="col-title">الصدى الفضي (يمين)</h2>
+          <span class="led">EAX BUS</span>
         </div>
         <div class="box">
           <div class="row"><span>نوع الصدى</span></div>
           <select id="echoType">
-            <option value="silver_slap" selected>صدى الكرت الفضي (Slapback)</option>
+            <option value="sb0490_eax" selected>صدى SB0490 (EAX Hall + Slap)</option>
+            <option value="silver_slap">صدى الكرت الفضي (Slapback)</option>
             <option value="hall_deep">قاعة عميقة (Deep Hall)</option>
             <option value="ping_pong">ارتداد متناوب (Stereo Bounce)</option>
-            <option value="dub_tail">ذيل طويل (Dub Tail)</option>
-          </select>
-        </div>
-        <div class="box">
-          <div class="row"><span>قوة الصدى</span><strong id="wVal">9000x</strong></div>
-          <input id="echoPower" type="range" min="0" max="10000" step="10" value="9000" />
-        </div>
-        <div class="box">
-          <div class="row"><span>زمن الصدى</span><strong id="dVal">240 ms</strong></div>
-          <input id="delayTime" type="range" min="40" max="1400" step="10" value="240" />
-        </div>
-        <div class="box">
-          <div class="row"><span>تكرار الصدى</span><strong id="fVal">76%</strong></div>
-          <input id="feedback" type="range" min="0" max="92" step="1" value="76" />
-        </div>
-        <div class="box">
-          <div class="row"><span>قصّ البيس للصدى</span><strong id="hpVal">260 Hz</strong></div>
-          <input id="echoHp" type="range" min="80" max="600" step="10" value="260" />
-        </div>
-        <div class="box">
-          <div class="row"><span>حدة الصدى (Tone)</span><strong id="lpVal">3800 Hz</strong></div>
-          <input id="echoLp" type="range" min="1400" max="7000" step="100" value="3800" />
-        </div>
-        <div class="box">
-          <div class="row"><span>توازن الجاف/الصدى</span><strong id="mixVal">45%</strong></div>
-          <input id="dryMix" type="range" min="0" max="100" step="1" value="45" />
-        </div>
-        <div class="box">
-          <div class="row"><span>ارتداد مزدوج (Spread)</span><strong id="spVal">28 ms</strong></div>
-          <input id="spread" type="range" min="0" max="90" step="1" value="28" />
-        </div>
-      </div>
-    </div>
-
-    <div class="meter-wrap"><div id="meter" class="meter"></div></div>
-    <div id="status">جاهز — واجهة الكرت الفضي والمضخم</div>
-    <div class="rights">حقوق rjj</div>
-  </div>
-
-  <script>
-    let ctx, stream, srcNode, micNode, ampNode, crushShaper, ampFilter, ampLowpass, echoBus;
-    let delayL, delayR, fbL, fbR, echoHpNode, echoLpNode, wetGain, dryGain, limiter, analyser, rafId;
-    let crushOn = true;
-
-    const $ = id => document.getElementById(id);
-    const statusEl = $('status');
-    const meterEl = $('meter');
-
-    function makeCurve(drive) {
-      const n = 4096;
-      const curve = new Float32Array(n);
-      for (let i = 0; i < n; i++) {
-        const x = (i * 2) / n - 1;
-        curve[i] = Math.max(-0.99, Math.min(0.99, Math.tanh(x * drive) * 1.25));
-      }
-      return curve;
-    }
-    const crushCurve = makeCurve(140);
-    const cleanCurve = makeCurve(6);
-
-    function syncParams() {
-      const ampType = $('ampType').value;
-      const echoType = $('echoType').value;
-      const m = Number($('micPower').value);
-      const g = Number($('ampPower').value);
-      const edge = Number($('silverEdge').value) / 100;
-      const w = Number($('echoPower').value);
-      const d = Number($('delayTime').value) / 1000;
-      const f = Math.min(0.92, Number($('feedback').value) / 100);
-      const hp = Number($('echoHp').value);
-      const lp = Number($('echoLp').value);
-      const dryRatio = Number($('dryMix').value) / 100;
-      const spreadSec = Number($('spread').value) / 1000;
-
-      $('mVal').textContent = m + 'x';
-      $('gVal').textContent = g + 'x';
-      $('sVal').textContent = Math.round(edge * 100) + '%';
-      $('wVal').textContent = w + 'x';
-      $('dVal').textContent = Math.round(d * 1000) + ' ms';
-      $('fVal').textContent = Math.round(f * 100) + '%';
-      $('hpVal').textContent = hp + ' Hz';
-      $('lpVal').textContent = lp + ' Hz';
-      $('mixVal').textContent = Math.round(dryRatio * 100) + '%';
-      $('spVal').textContent = Math.round(spreadSec * 1000) + ' ms';
-
-      if (micNode) micNode.gain.value = 1 + Math.pow(m / 10000, 0.62) * 75;
-      if (ampNode) ampNode.gain.value = 1 + Math.pow(g / 10000, 0.62) * 48;
-      if (crushShaper) crushShaper.curve = crushOn ? crushCurve : cleanCurve;
-
-      if (ampFilter && ampLowpass) {
-        if (ampType === 'silver_card') {
-          ampFilter.type = 'highshelf';
-          ampFilter.frequency.value = 3400;
-          ampFilter.gain.value = 8 + edge * 14;
-          ampLowpass.frequency.value = 5400;
-        } else if (ampType === 'warm_tube') {
-          ampFilter.type = 'lowshelf';
-          ampFilter.frequency.value = 320;
-          ampFilter.gain.value = 6 + edge * 10;
-          ampLowpass.frequency.value = 3200;
-        } else if (ampType === 'radio_cut') {
-          ampFilter.type = 'bandpass';
-          ampFilter.frequency.value = 1750;
-          ampFilter.gain.value = 5;
-          ampLowpass.frequency.value = 3600;
-        } else {
-          ampFilter.type = 'peaking';
-          ampFilter.frequency.value = 1200;
-          ampFilter.gain.value = 4;
-          ampLowpass.frequency.value = 6500;
-        }
-      }
-
-      if (echoHpNode) echoHpNode.frequency.value = hp;
-      if (echoLpNode) echoLpNode.frequency.value = lp;
-
-      if (delayL && delayR && fbL && fbR && wetGain && dryGain) {
-        if (echoType === 'silver_slap') {
-          delayL.delayTime.value = Math.max(0.04, d);
-          delayR.delayTime.value = Math.min(1.5, d + spreadSec);
-          fbL.gain.value = f * 0.85;
-          fbR.gain.value = f * 0.9;
-        } else if (echoType === 'hall_deep') {
-          delayL.delayTime.value = Math.min(1.5, d * 1.2);
-          delayR.delayTime.value = Math.min(1.5, d * 1.35 + spreadSec);
-          fbL.gain.value = f;
-          fbR.gain.value = f * 0.96;
-        } else if (echoType === 'ping_pong') {
-          delayL.delayTime.value = Math.max(0.05, d);
-          delayR.delayTime.value = Math.min(1.5, d * 0.6 + spreadSec);
-          fbL.gain.value = 0;
-          fbR.gain.value = f * 0.92;
-        } else {
-          delayL.delayTime.value = Math.min(1.5, d * 1.3);
-          delayR.delayTime.value = Math.min(1.5, d * 1.5 + spreadSec);
-          fbL.gain.value = f * 0.96;
-          fbR.gain.value = f * 0.96;
-        }
-        wetGain.gain.value = 1.2 + Math.pow(w / 10000, 0.45) * 20;
-        dryGain.gain.value = 0.15 + dryRatio * 0.85;
-      }
-    }
-
-    function drawMeter() {
-      if (!analyser) return;
-      const arr = new Uint8Array(analyser.frequencyBinCount);
-      analyser.getByteTimeDomainData(arr);
-      let peak = 0;
-      for (let i = 0; i < arr.length; i++) {
-        const v = Math.abs(arr[i] - 128) / 128;
-        if (v > peak) peak = v;
-      }
-      meterEl.style.width = Math.min(100, Math.round(peak * 180)) + '%';
-      rafId = requestAnimationFrame(drawMeter);
-    }
-
-    ['ampType','echoType','micPower','ampPower','silverEdge','echoPower','delayTime','feedback','echoHp','echoLp','dryMix','spread']
-      .forEach(id => $(id).addEventListener('input', syncParams));
-
-    $('crushBtn').addEventListener('click', () => {
-      crushOn = !crushOn;
-      $('crushBtn').textContent = crushOn ? 'Crush: مفعل' : 'Crush: مطفأ';
-      $('crushBtn').classList.toggle('on', crushOn);
-      syncParams();
-      statusEl.textContent = crushOn ? 'Crush مفعل' : 'Crush مطفأ';
-    });
-
-    $('resetBtn').addEventListener('click', () => {
-      $('ampType').value = 'silver_card';
-      $('echoType').value = 'silver_slap';
-      $('micPower').value = 3500;
-      $('ampPower').value = 8500;
-      $('silverEdge').value = 85;
-      $('echoPower').value = 9000;
-      $('delayTime').value = 240;
-      $('feedback').value = 76;
-      $('echoHp').value = 260;
-      $('echoLp').value = 3800;
-      $('dryMix').value = 45;
-      $('spread').value = 28;
-      crushOn = true;
-      $('crushBtn').textContent = 'Crush: مفعل';
-      $('crushBtn').classList.add('on');
-      syncParams();
-      statusEl.textContent = 'تمت إعادة الضبط';
-    });
-
-    function buildGraph(mediaStream) {
-      echoBus = ctx.createGain();
-      micNode = ctx.createGain();
-      ampNode = ctx.createGain();
-      dryGain = ctx.createGain();
-      wetGain = ctx.createGain();
-
-      ampFilter = ctx.createBiquadFilter();
-      ampLowpass = ctx.createBiquadFilter();
-      ampLowpass.type = 'lowpass';
-
-      crushShaper = ctx.createWaveShaper();
-      crushShaper.oversample = '4x';
-
-      const merger = ctx.createChannelMerger(2);
-      delayL = ctx.createDelay(1.7);
-      delayR = ctx.createDelay(1.7);
-      fbL = ctx.createGain();
-      fbR = ctx.createGain();
-
-      echoHpNode = ctx.createBiquadFilter();
-      echoHpNode.type = 'highpass';
-
-      echoLpNode = ctx.createBiquadFilter();
-      echoLpNode.type = 'lowpass';
-
-      limiter = ctx.createDynamicsCompressor();
-      limiter.threshold.value = -0.2;
-      limiter.knee.value = 0;
-      limiter.ratio.value = 20;
-      limiter.attack.value = 0.001;
-      limiter.release.value = 0.08;
-
-      analyser = ctx.createAnalyser();
-      analyser.fftSize = 512;
-
-      syncParams();
-
-      if (mediaStream) {
-        mediaStream.getAudioTracks().forEach(t => { t.enabled = true; });
-        srcNode = ctx.createMediaStreamSource(mediaStream);
-        srcNode.connect(micNode);
-        micNode.connect(ampFilter);
-        ampFilter.connect(ampLowpass);
-        ampLowpass.connect(crushShaper);
-        crushShaper.connect(ampNode);
-        ampNode.connect(echoBus);
-      }
-
-      echoBus.connect(dryGain);
-      dryGain.connect(limiter);
-
-      echoBus.connect(echoHpNode);
-      echoHpNode.connect(echoLpNode);
-      echoLpNode.connect(delayL);
-      echoLpNode.connect(delayR);
-
-      delayL.connect(fbL);
-      fbL.connect(delayR);
-      delayR.connect(fbR);
-      fbR.connect(delayL);
-
-      delayL.connect(merger, 0, 0);
-      delayR.connect(merger, 0, 1);
-      merger.connect(wetGain);
-      wetGain.connect(limiter);
-
-      limiter.connect(analyser);
-      analyser.connect(ctx.destination);
-    }
-
-    async function requestMicStream() {
-      const strictConstraints = {
-        audio: {
-          echoCancellation: { ideal: false },
-          noiseSuppression: { ideal: false },
-          autoGainControl: { ideal: false },
-          channelCount: { ideal: 1 }
-        },
-        video: false
-      };
-      try {
-        return await navigator.mediaDevices.getUserMedia(strictConstraints);
-      } catch (_) {
-        return await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
-      }
-    }
-
-    $('pingBtn').addEventListener('click', async () => {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!ctx) { ctx = new AudioCtx(); buildGraph(null); }
-        if (ctx.state === 'suspended') await ctx.resume();
-
-        const osc = ctx.createOscillator();
-        const env = ctx.createGain();
-        osc.type = 'sawtooth';
-        osc.frequency.value = 780;
-        env.gain.setValueAtTime(0.55, ctx.currentTime);
-        env.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.14);
-        osc.connect(env);
-        env.connect(echoBus);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.15);
-        statusEl.textContent = 'نبضة اختبار ULTRA';
-      } catch (e) {
-        statusEl.textContent = 'خطأ النبضة: ' + (e.message || e);
-      }
-    });
-
-    $('startBtn').addEventListener('click', async () => {
-      statusEl.textContent = 'جاري طلب الميكروفون...';
-      try {
-        if (rafId) cancelAnimationFrame(rafId);
-        if (stream) stream.getTracks().forEach(t => t.stop());
-        if (ctx) await ctx.close();
-
-        stream = await requestMicStream();
-
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        ctx = new AudioCtx();
-        if (ctx.state === 'suspended') await ctx.resume();
-
-        buildGraph(stream);
-        if (ctx.state === 'suspended') await ctx.resume();
-
-        const track = stream.getAudioTracks()[0];
-        const label = track && track.label ? ` (${track.label})` : '';
-
-        $('startBtn').disabled = true;
-        $('stopBtn').disabled = false;
-        $('ampLed').textContent = 'AMP LIVE';
-        statusEl.textContent = `يعمل — ULTRA 10000x${label}`;
-        drawMeter();
-      } catch (e) {
-        statusEl.textContent = 'خطأ المايك: ' + (e.name || '') + ' - ' + (e.message || e);
-      }
-    });
-
-    $('stopBtn').addEventListener('click', () => {
-      if (rafId) cancelAnimationFrame(rafId);
-      if (srcNode) { try { srcNode.disconnect(); } catch (_) {} srcNode = null; }
-      if (stream) stream.getTracks().forEach(t => t.stop());
-      if (ctx) ctx.close();
-      ctx = null;
-      analyser = null;
-      meterEl.style.width = '0%';
-      $('startBtn').disabled = false;
-      $('stopBtn').disabled = true;
-      $('ampLed').textContent = 'AMP READY';
-      statusEl.textContent = 'متوقف';
-    });
-  </script>
-</body>
-</html>
