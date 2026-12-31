@@ -174,7 +174,7 @@
         <span id="liveDot" class="dot"></span>
         <div>
           <h1>Dodo Amp</h1>
-          <div class="sub-tag">SB0490 Silver Edition • Safari Ready</div>
+          <div class="sub-tag">SB0490 Silver Edition • Damped EAX</div>
         </div>
       </div>
       <nav class="top-nav">
@@ -196,10 +196,10 @@
         <div>
           <div class="hero-badge">SB0490 EAX</div>
           <div class="hero-title">لوحة الكرت الفضي الصوتية</div>
-          <div class="hero-sub">صدى نظيف مع حماية من الصفير وحفظ وزنيات المضخمات</div>
+          <div class="hero-sub">صدى مخمّد داخل الحلقة لتقليل الرنين المعدني والصفير</div>
         </div>
         <div class="pills">
-          <span class="pill">24-BIT SILVER</span>
+          <span class="pill">DAMPED LOOP</span>
           <span class="pill">ANTI-WHISTLE</span>
           <span class="pill">LOCALSTORAGE</span>
         </div>
@@ -219,17 +219,17 @@
           <div class="row-card">
             <div class="row-top"><span>نوع البيئة</span></div>
             <select id="echoType">
-              <option value="cavern" selected>كهف فضي</option>
+              <option value="cavern" selected>كهف فضي (مخمّد)</option>
               <option value="hall">قاعة حفلات</option>
               <option value="cathedral">كاتدرائية</option>
               <option value="room">غرفة فضية</option>
             </select>
           </div>
-          <div class="row-card"><div class="row-top"><span>قوة الصدى</span><span id="wVal" class="val">140%</span></div><input id="echoPower" type="range" min="0" max="260" step="5" value="140" /></div>
-          <div class="row-card"><div class="row-top"><span>زمن الصدى</span><span id="dVal" class="val">340 ms</span></div><input id="delayTime" type="range" min="80" max="900" step="10" value="340" /></div>
-          <div class="row-card"><div class="row-top"><span>تكرار الصدى</span><span id="fVal" class="val">62%</span></div><input id="feedback" type="range" min="0" max="80" step="1" value="62" /></div>
-          <div class="row-card"><div class="row-top"><span>صفاوة الصدى</span><span id="lpVal" class="val">4800 Hz</span></div><input id="echoLp" type="range" min="1800" max="7200" step="100" value="4800" /></div>
-          <div class="row-card"><div class="row-top"><span>توازن الجاف</span><span id="mixVal" class="val">85%</span></div><input id="dryMix" type="range" min="0" max="140" step="5" value="85" /></div>
+          <div class="row-card"><div class="row-top"><span>قوة الصدى</span><span id="wVal" class="val">165%</span></div><input id="echoPower" type="range" min="0" max="280" step="5" value="165" /></div>
+          <div class="row-card"><div class="row-top"><span>زمن الصدى</span><span id="dVal" class="val">360 ms</span></div><input id="delayTime" type="range" min="90" max="950" step="10" value="360" /></div>
+          <div class="row-card"><div class="row-top"><span>تكرار الصدى</span><span id="fVal" class="val">68%</span></div><input id="feedback" type="range" min="0" max="82" step="1" value="68" /></div>
+          <div class="row-card"><div class="row-top"><span>تخميد داخل الحلقة</span><span id="lpVal" class="val">3600 Hz</span></div><input id="echoLp" type="range" min="1600" max="6500" step="100" value="3600" /></div>
+          <div class="row-card"><div class="row-top"><span>توازن الجاف</span><span id="mixVal" class="val">55%</span></div><input id="dryMix" type="range" min="0" max="130" step="5" value="55" /></div>
         </div>
       </div>
     </section>
@@ -278,7 +278,7 @@
   </div>
 
   <script>
-    const KEY = 'dodo_amp_profiles_v2';
+    const KEY = 'dodo_amp_profiles_v3';
     const DEFAULTS = [
       { id: 'silver_card', name: 'كرت فضي SB0490', freq: 3200, gain: 6, lp: 5400, drive: 16, mic: 2600, amp: 6200, edge: 72 },
       { id: 'warm_tube', name: 'دافئ (Warm Tube)', freq: 350, gain: 5, lp: 4000, drive: 12, mic: 2200, amp: 5600, edge: 60 }
@@ -288,7 +288,7 @@
     try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (Array.isArray(s) && s.length) amps = s; } catch (_) {}
     let activeId = amps[0].id;
     let ctx, stream, srcNode, audioFileSrc, micNode, ampNode, crushShaper, ampFilter, ampLowpass;
-    let bus, echoHp, echoLp, dL, dR, fbL, fbR, wetGain, dryGain, limiter, analyser, rafId, audioUrl;
+    let bus, echoHp, echoLp, loopLpL, loopLpR, notchWhistle, dL, dR, tapEarly, fbL, fbR, wetGain, dryGain, limiter, analyser, rafId, audioUrl;
     let crushOn = false;
 
     const $ = id => document.getElementById(id);
@@ -328,7 +328,7 @@
     function syncParams() {
       const a = getAmp();
       const m = +$('micPower').value, g = +$('ampPower').value, edge = +$('silverEdge').value / 100;
-      const w = +$('echoPower').value / 100, d = +$('delayTime').value / 1000, f = Math.min(0.8, +$('feedback').value / 100);
+      const w = +$('echoPower').value / 100, d = +$('delayTime').value / 1000, f = Math.min(0.82, +$('feedback').value / 100);
       const lp = +$('echoLp').value, dry = +$('dryMix').value / 100;
       const cFreq = +$('customFreq').value, cGain = +$('customGain').value, cLp = +$('customLp').value, cDrive = +$('customDrive').value;
       const env = $('echoType').value;
@@ -344,15 +344,25 @@
       if (ampLowpass) ampLowpass.frequency.value = Math.min(7200, cLp);
       if (crushShaper) crushShaper.curve = makeCurve(crushOn ? cDrive : 1.2);
 
-      const mul = { room: 0.7, cavern: 1.15, hall: 1.35, cathedral: 1.6 }[env] || 1;
-      if (dL && dR && fbL && fbR) {
-        dL.delayTime.value = Math.min(1.4, d * mul);
-        dR.delayTime.value = Math.min(1.4, d * mul * 1.27 + 0.03);
-        fbL.gain.value = f * 0.85; fbR.gain.value = f * 0.88;
+      const profile = {
+        room:      { mul: 0.65, spread: 0.025, damp: 0.78, fbScale: 0.74 },
+        cavern:    { mul: 1.15, spread: 0.065, damp: 0.66, fbScale: 0.86 },
+        hall:      { mul: 1.38, spread: 0.085, damp: 0.72, fbScale: 0.89 },
+        cathedral: { mul: 1.65, spread: 0.11,  damp: 0.62, fbScale: 0.91 }
+      }[env] || { mul: 1.15, spread: 0.065, damp: 0.66, fbScale: 0.86 };
+
+      if (tapEarly && dL && dR && fbL && fbR) {
+        tapEarly.delayTime.value = Math.max(0.035, Math.min(0.25, d * 0.35));
+        dL.delayTime.value = Math.min(1.5, Math.max(0.06, d * profile.mul));
+        dR.delayTime.value = Math.min(1.5, Math.max(0.07, d * profile.mul * 1.23 + profile.spread));
+        fbL.gain.value = f * profile.fbScale;
+        fbR.gain.value = f * profile.fbScale;
       }
-      if (echoHp) echoHp.frequency.value = 240;
+      if (echoHp) echoHp.frequency.value = 260;
       if (echoLp) echoLp.frequency.value = lp;
-      if (wetGain) wetGain.gain.value = w * 1.1;
+      if (loopLpL) loopLpL.frequency.value = Math.max(1200, lp * profile.damp);
+      if (loopLpR) loopLpR.frequency.value = Math.max(1100, lp * profile.damp * 0.94);
+      if (wetGain) wetGain.gain.value = w * 1.25;
       if (dryGain) dryGain.gain.value = dry;
       if (a) { a.mic = m; a.amp = g; a.edge = Math.round(edge * 100); a.freq = cFreq; a.gain = cGain; a.lp = cLp; a.drive = cDrive; }
     }
@@ -381,7 +391,7 @@
     $('crushBtn').onclick = () => { crushOn = !crushOn; $('crushBtn').textContent = crushOn ? 'Crush: مفعل' : 'Crush: مطفأ'; $('crushBtn').classList.toggle('on', crushOn); syncParams(); };
     $('resetBtn').onclick = () => {
       amps = clone(DEFAULTS); activeId = amps[0].id;
-      $('echoType').value = 'cavern'; $('echoPower').value = 140; $('delayTime').value = 340; $('feedback').value = 62; $('echoLp').value = 4800; $('dryMix').value = 85;
+      $('echoType').value = 'cavern'; $('echoPower').value = 165; $('delayTime').value = 360; $('feedback').value = 68; $('echoLp').value = 3600; $('dryMix').value = 55;
       crushOn = false; $('crushBtn').textContent = 'Crush: مطفأ'; $('crushBtn').classList.remove('on');
       renderSelects(); loadInputs(); $('status').textContent = 'تمت إعادة الضبط';
     };
@@ -407,15 +417,31 @@
       micNode = ctx.createGain(); ampNode = ctx.createGain(); dryGain = ctx.createGain(); wetGain = ctx.createGain();
       ampFilter = ctx.createBiquadFilter(); ampLowpass = ctx.createBiquadFilter(); ampLowpass.type = 'lowpass';
       crushShaper = ctx.createWaveShaper(); echoHp = ctx.createBiquadFilter(); echoHp.type = 'highpass'; echoLp = ctx.createBiquadFilter(); echoLp.type = 'lowpass';
-      dL = ctx.createDelay(1.6); dR = ctx.createDelay(1.6); fbL = ctx.createGain(); fbR = ctx.createGain();
+      notchWhistle = ctx.createBiquadFilter(); notchWhistle.type = 'notch'; notchWhistle.frequency.value = 3650; notchWhistle.Q.value = 6;
+      tapEarly = ctx.createDelay(0.4); dL = ctx.createDelay(1.6); dR = ctx.createDelay(1.6);
+      loopLpL = ctx.createBiquadFilter(); loopLpL.type = 'lowpass';
+      loopLpR = ctx.createBiquadFilter(); loopLpR.type = 'lowpass';
+      fbL = ctx.createGain(); fbR = ctx.createGain();
       const merger = ctx.createChannelMerger(2);
       limiter = ctx.createDynamicsCompressor(); limiter.threshold.value = -2; limiter.ratio.value = 10;
       analyser = ctx.createAnalyser(); analyser.fftSize = 256;
+
       bus.connect(dryGain); dryGain.connect(limiter);
-      bus.connect(echoHp); echoHp.connect(echoLp); echoLp.connect(dL); echoLp.connect(dR);
-      dL.connect(fbL); fbL.connect(dR); dR.connect(fbR); fbR.connect(dL);
-      dL.connect(merger, 0, 0); dR.connect(merger, 0, 1);
-      merger.connect(wetGain); wetGain.connect(limiter); limiter.connect(analyser); analyser.connect(ctx.destination);
+
+      bus.connect(echoHp); echoHp.connect(echoLp); echoLp.connect(notchWhistle);
+      notchWhistle.connect(tapEarly);
+      notchWhistle.connect(dL);
+      notchWhistle.connect(dR);
+
+      dL.connect(loopLpL); loopLpL.connect(fbL); fbL.connect(dR);
+      dR.connect(loopLpR); loopLpR.connect(fbR); fbR.connect(dL);
+
+      tapEarly.connect(merger, 0, 0);
+      dL.connect(merger, 0, 0);
+      dR.connect(merger, 0, 1);
+
+      merger.connect(wetGain); wetGain.connect(limiter);
+      limiter.connect(analyser); analyser.connect(ctx.destination);
       syncParams();
     }
 
