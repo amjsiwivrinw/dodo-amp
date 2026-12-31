@@ -1,336 +1,52 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dodo Amp — SB0490 ULTRA</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 14px;
-      background: #140507;
-      color: #f8fafc;
-      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-    }
-    .shell {
-      max-width: 940px;
-      margin: 0 auto;
-      background: #0b090c;
-      border: 2px solid #dc2626;
-      border-radius: 20px;
-      padding: 16px;
-    }
-    .top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid #450a0a;
-    }
-    h1 { margin: 0; font-size: 19px; color: #fca5a5; }
-    .top-nav { display: flex; gap: 8px; flex-wrap: wrap; }
-    .nav-btn {
-      padding: 8px 14px;
-      border-radius: 10px;
-      border: 1px solid #ef4444;
-      background: #dc2626;
-      color: #fff;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .nav-btn.silver {
-      background: #18181b;
-      border-color: #d4d4d8;
-      color: #f4f4f5;
-    }
-    .view { display: none; }
-    .view.active { display: block; }
-    .silver-card {
-      background: linear-gradient(125deg, #d4d4d8 0%, #52525b 45%, #7f1d1d 100%);
-      border: 1.5px solid #e4e4e7;
-      border-radius: 16px;
-      padding: 14px 16px;
-      margin-bottom: 14px;
-      color: #fff;
-    }
-    .silver-card .brand {
-      display: inline-block;
-      background: #f4f4f5;
-      color: #09090b;
-      font-weight: 900;
-      padding: 4px 10px;
-      border-radius: 8px;
-      margin-bottom: 6px;
-    }
-    .btns {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    button {
-      padding: 11px 8px;
-      border: 0;
-      border-radius: 11px;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    #startBtn { background: #dc2626; color: #fff; }
-    #stopBtn { background: #18181b; color: #fca5a5; border: 1px solid #7f1d1d; }
-    #crushBtn { background: #991b1b; color: #fff; }
-    #crushBtn.on { outline: 2px solid #fca5a5; }
-    #pingBtn { background: #ef4444; color: #09090b; }
-    #resetBtn { background: #27272a; color: #f4f4f5; border: 1px solid #71717a; }
-    button:disabled { opacity: .45; cursor: not-allowed; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-    @media (max-width: 720px) {
-      .grid { grid-template-columns: 1fr; }
-      .btns { grid-template-columns: repeat(2, 1fr); }
-      #crushBtn { grid-column: span 2; }
-    }
-    .card {
-      background: #120d10;
-      border: 1px solid #71717a;
-      border-top: 4px solid #e4e4e7;
-      border-radius: 15px;
-      padding: 13px;
-    }
-    .card.amp { border-color: #ef4444; border-top-color: #dc2626; }
-    .head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-      padding-bottom: 7px;
-      border-bottom: 1px solid #3f3f46;
-    }
-    .col-title { font-size: 15px; font-weight: 800; margin: 0; color: #fecaca; }
-    .box {
-      background: #181216;
-      border: 1px solid #3f3f46;
-      border-radius: 11px;
-      padding: 10px 12px;
-      margin-bottom: 10px;
-    }
-    .box:last-child { margin-bottom: 0; }
-    .row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13.5px;
-      margin-bottom: 6px;
-    }
-    .row strong {
-      color: #fecaca;
-      background: #3b0a10;
-      padding: 2px 8px;
-      border-radius: 7px;
-      font-size: 12px;
-    }
-    select, input[type="range"], input[type="text"] {
-      width: 100%;
-      background: #090708;
-      color: #fff;
-      border: 1px solid #991b1b;
-      border-radius: 9px;
-      padding: 9px 11px;
-      font-size: 13.5px;
-    }
-    input[type="range"] { padding: 0; height: 26px; accent-color: #ef4444; }
-    .studio-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-    .studio-bar input[type="text"] { flex: 1 1 200px; }
-    .btn-create { background: #dc2626; color: #fff; padding: 10px 14px; }
-    .btn-save { background: #e4e4e7; color: #09090b; padding: 10px 14px; }
-    .btn-delete { background: #27272a; color: #fca5a5; border: 1px solid #991b1b; padding: 10px 14px; }
-    .audio-box {
-      margin-top: 14px;
-      background: #140b0e;
-      border: 1px solid #7f1d1d;
-      border-radius: 15px;
-      padding: 13px;
-    }
-    .audio-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-    .upload-label {
-      display: inline-block;
-      padding: 9px 14px;
-      border-radius: 10px;
-      background: #dc2626;
-      color: #fff;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    #audioInput { display: none; }
-    audio { width: 100%; margin-top: 8px; display: none; }
-    audio.has-audio { display: block; }
-    .meter-wrap {
-      height: 11px;
-      background: #070607;
-      border-radius: 999px;
-      overflow: hidden;
-      border: 1px solid #7f1d1d;
-      margin-top: 12px;
-    }
-    .meter { height: 100%; width: 0%; background: linear-gradient(90deg, #7f1d1d, #dc2626, #fca5a5); }
-    #status {
-      margin-top: 10px;
-      padding: 10px;
-      border-radius: 10px;
-      background: #160b0e;
-      border: 1px solid #450a0a;
-      color: #fca5a5;
-      font-size: 13px;
-      text-align: center;
-    }
-    .rights { margin-top: 12px; text-align: center; font-size: 13px; font-weight: 700; color: #ef4444; }
-  </style>
-</head>
-<body>
-  <div class="shell">
-    <div class="top">
-      <h1>Dodo Amp — SB0490 ULTRA</h1>
-      <div class="top-nav">
-        <button id="tabSilver" class="nav-btn silver" type="button">الكرت الفضي</button>
-        <button id="tabAmps" class="nav-btn" type="button">المضخمات</button>
-      </div>
-    </div>
+// مولّد نبضة صدى (Impulse Response) نظيفة بطابع قاعة/كهف بدون صفير
+function createSilverImpulse(audioCtx, seconds = 2.2, decay = 2.8) {
+  const rate = audioCtx.sampleRate;
+  const length = Math.floor(rate * seconds);
+  const impulse = audioCtx.createBuffer(2, length, rate);
 
-    <div class="btns">
-      <button id="startBtn" type="button">تشغيل</button>
-      <button id="stopBtn" type="button" disabled>إيقاف</button>
-      <button id="crushBtn" class="on" type="button">Crush: مفعل</button>
-      <button id="pingBtn" type="button">نبضة اختبار</button>
-      <button id="resetBtn" type="button">إعادة ضبط</button>
-    </div>
+  for (let ch = 0; ch < 2; ch++) {
+    const data = impulse.getChannelData(ch);
+    let lp = 0;
+    for (let i = 0; i < length; i++) {
+      const t = i / length;
+      // انعكاسات أولية خفيفة ثم ذيل يتلاشى بنعومة
+      const early = i < rate * 0.04 ? (Math.random() * 2 - 1) * 0.45 : 0;
+      const white = Math.random() * 2 - 1;
+      // تخميد تدريجي للترددات العالية حتى لا يظهر صفير
+      const damp = 0.12 + (1 - t) * 0.35;
+      lp += damp * (white - lp);
+      const env = Math.pow(1 - t, decay);
+      data[i] = (lp * 0.85 + early) * env;
+    }
+  }
+  return impulse;
+}
 
-    <section id="viewSilver" class="view active">
-      <div class="silver-card">
-        <div class="brand">SB0490 SILVER CARD</div>
-        <div>صدى الكرت الفضي القوي + عزل الصفير من حلقة التكرار + تحكم كامل بالمضخمات</div>
-      </div>
+// مثال ربط نظيف داخل buildGraph (يفصل الصدى عن التشويه الحاد قدر الإمكان)
+function attachCleanSilverReverb(audioCtx, drySource, wetSource, destination) {
+  const revHp = audioCtx.createBiquadFilter();
+  revHp.type = 'highpass';
+  revHp.frequency.value = 260;
 
-      <div class="grid">
-        <div class="card amp">
-          <div class="head"><h2 class="col-title">المضخم النشط</h2></div>
-          <div class="box">
-            <div class="row"><span>اختيار المضخم</span></div>
-            <select id="activeAmpSelect"></select>
-          </div>
-          <div class="box">
-            <div class="row"><span>قوة المايك</span><strong id="mVal">3600x</strong></div>
-            <input id="micPower" type="range" min="1" max="10000" step="10" value="3600" />
-          </div>
-          <div class="box">
-            <div class="row"><span>قوة المضخم</span><strong id="gVal">8200x</strong></div>
-            <input id="ampPower" type="range" min="1" max="10000" step="10" value="8200" />
-          </div>
-          <div class="box">
-            <div class="row"><span>حدة الكرت الفضي</span><strong id="sVal">80%</strong></div>
-            <input id="silverEdge" type="range" min="0" max="100" step="1" value="80" />
-          </div>
-        </div>
+  const revLp = audioCtx.createBiquadFilter();
+  revLp.type = 'lowpass';
+  revLp.frequency.value = 4800;
 
-        <div class="card">
-          <div class="head"><h2 class="col-title">الصدى الفضي (EAX)</h2></div>
-          <div class="box">
-            <div class="row"><span>نوع الصدى</span></div>
-            <select id="echoType">
-              <option value="sb0490_eax" selected>صدى SB0490 (EAX Hall + Slap)</option>
-              <option value="silver_slap">صدى الكرت الفضي (Slapback)</option>
-              <option value="hall_deep">قاعة عميقة (Deep Hall)</option>
-              <option value="ping_pong">ارتداد متناوب (Stereo Bounce)</option>
-            </select>
-          </div>
-          <div class="box">
-            <div class="row"><span>قوة الصدى</span><strong id="wVal">10000x</strong></div>
-            <input id="echoPower" type="range" min="0" max="10000" step="10" value="10000" />
-          </div>
-          <div class="box">
-            <div class="row"><span>زمن الصدى</span><strong id="dVal">360 ms</strong></div>
-            <input id="delayTime" type="range" min="40" max="1400" step="10" value="360" />
-          </div>
-          <div class="box">
-            <div class="row"><span>تكرار الصدى</span><strong id="fVal">88%</strong></div>
-            <input id="feedback" type="range" min="0" max="94" step="1" value="88" />
-          </div>
-          <div class="box">
-            <div class="row"><span>قصّ البيس للصدى</span><strong id="hpVal">220 Hz</strong></div>
-            <input id="echoHp" type="range" min="80" max="600" step="10" value="220" />
-          </div>
-          <div class="box">
-            <div class="row"><span>حدة الصدى (Tone)</span><strong id="lpVal">4600 Hz</strong></div>
-            <input id="echoLp" type="range" min="1400" max="6800" step="100" value="4600" />
-          </div>
-          <div class="box">
-            <div class="row"><span>توازن الجاف/الصدى</span><strong id="mixVal">25%</strong></div>
-            <input id="dryMix" type="range" min="0" max="100" step="1" value="25" />
-          </div>
-          <div class="box">
-            <div class="row"><span>ارتداد مزدوج (Spread)</span><strong id="spVal">48 ms</strong></div>
-            <input id="spread" type="range" min="0" max="95" step="1" value="48" />
-          </div>
-        </div>
-      </div>
-    </section>
+  const convolver = audioCtx.createConvolver();
+  convolver.buffer = createSilverImpulse(audioCtx, 2.1, 2.6);
 
-    <section id="viewAmps" class="view">
-      <div class="card amp">
-        <div class="head">
-          <h2 class="col-title">استوديو المضخمات</h2>
-          <button id="backToSilverBtn" class="nav-btn silver" type="button">رجوع إلى الكرت الفضي</button>
-        </div>
-        <div class="studio-bar">
-          <select id="studioAmpSelect" style="flex:1 1 180px;"></select>
-          <input id="newAmpName" type="text" placeholder="اسم مضخم جديد" />
-          <button id="createAmpBtn" class="btn-create" type="button">إنشاء</button>
-          <button id="saveAmpBtn" class="btn-save" type="button">حفظ الوزنية</button>
-          <button id="deleteAmpBtn" class="btn-delete" type="button">حذف</button>
-        </div>
-        <div class="grid">
-          <div class="box">
-            <div class="row"><span>تردد الفلتر</span><strong id="cFreqVal">3200 Hz</strong></div>
-            <input id="customFreq" type="range" min="250" max="7500" step="50" value="3200" />
-          </div>
-          <div class="box">
-            <div class="row"><span>كسب الفلتر</span><strong id="cGainVal">10 dB</strong></div>
-            <input id="customGain" type="range" min="-12" max="20" step="1" value="10" />
-          </div>
-          <div class="box">
-            <div class="row"><span>حد الترددات العلوية</span><strong id="cLpVal">5200 Hz</strong></div>
-            <input id="customLp" type="range" min="1800" max="8000" step="100" value="5200" />
-          </div>
-          <div class="box">
-            <div class="row"><span>تشبع المضخم</span><strong id="cDriveVal">55</strong></div>
-            <input id="customDrive" type="range" min="1" max="120" step="1" value="55" />
-          </div>
-        </div>
-      </div>
-    </section>
+  const revGain = audioCtx.createGain();
+  revGain.gain.value = 1.15;
 
-    <div class="meter-wrap"><div id="meter" class="meter"></div></div>
-    <div id="status">جاهز — صدى SB0490 قوي بدون صفير</div>
+  const dryGain = audioCtx.createGain();
+  dryGain.gain.value = 0.85;
 
-    <div class="audio-box">
-      <div class="audio-head">
-        <h2 class="col-title">إرفاق أغنية أو تسجيل صوتي</h2>
-        <div>
-          <label class="upload-label" for="audioInput">إرفاق ملف صوتي</label>
-          <input id="audioInput" type="file" accept="audio/*" />
-          <button id="clearAudioBtn" type="button" style="background:#27272a;color:#
+  drySource.connect(dryGain);
+  dryGain.connect(destination);
+
+  wetSource.connect(revHp);
+  revHp.connect(revLp);
+  revLp.connect(convolver);
+  convolver.connect(revGain);
+  revGain.connect(destination);
+}
