@@ -3,24 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dodo Amp — Silver Console ULTRA</title>
+  <title>Dodo Amp — Silver + Amp Faceplate</title>
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
       padding: 14px;
-      background: radial-gradient(circle at top, #131c31 0%, #060911 70%);
-      color: #f1f5f9;
+      background: radial-gradient(circle at top, #28070b 0%, #050507 72%);
+      color: #f8fafc;
       font-family: -apple-system, BlinkMacSystemFont, sans-serif;
     }
     .shell {
-      max-width: 840px;
+      max-width: 920px;
       margin: 0 auto;
-      background: #0d1322;
-      border: 1px solid #2b3a55;
+      background: #0a090c;
+      border: 2px solid #dc2626;
       border-radius: 20px;
-      padding: 18px;
-      box-shadow: 0 24px 60px rgba(0,0,0,.55);
+      padding: 16px;
+      box-shadow: 0 24px 60px rgba(0,0,0,.75);
     }
     .top {
       display: flex;
@@ -28,80 +28,150 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      margin-bottom: 14px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid #1e293b;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #450a0a;
     }
-    h1 {
-      margin: 0;
-      font-size: 19px;
-      background: linear-gradient(90deg, #f8fafc, #94a3b8);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
+    h1 { margin: 0; font-size: 19px; color: #fca5a5; }
     .pill {
       font-size: 12px;
-      color: #cbd5e1;
-      background: #172238;
-      border: 1px solid #334155;
+      color: #fecaca;
+      background: #22080c;
+      border: 1px solid #991b1b;
       padding: 5px 11px;
       border-radius: 999px;
     }
+
+    /* واجهة الكرت الفضي العلوية */
+    .silver-card {
+      background: linear-gradient(135deg, #27272a 0%, #141418 45%, #2a0a0e 100%);
+      border: 1px solid #a1a1aa;
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .silver-card .title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #f4f4f5;
+      letter-spacing: .4px;
+    }
+    .silver-card .sub {
+      font-size: 12px;
+      color: #fca5a5;
+    }
+    .silver-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #09090b;
+      color: #e4e4e7;
+      border: 1px solid #71717a;
+    }
+
     .btns {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     button {
       padding: 11px 8px;
       border: 0;
-      border-radius: 12px;
+      border-radius: 11px;
       font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
-      transition: transform .12s ease, opacity .12s ease;
     }
-    button:active { transform: scale(.98); }
-    #startBtn { background: #10b981; color: #04130d; }
-    #stopBtn { background: #f43f5e; color: #fff; }
-    #crushBtn { background: #fb923c; color: #1b0a00; }
-    #crushBtn.on { outline: 2px solid #fed7aa; }
-    #pingBtn { background: #38bdf8; color: #051622; }
-    #resetBtn { background: #cbd5e1; color: #0f172a; }
-    button:disabled { opacity: .4; cursor: not-allowed; }
+    #startBtn { background: #dc2626; color: #fff; }
+    #stopBtn { background: #18181b; color: #fca5a5; border: 1px solid #7f1d1d; }
+    #crushBtn { background: #991b1b; color: #fff; }
+    #crushBtn.on { outline: 2px solid #fca5a5; }
+    #pingBtn { background: #ef4444; color: #09090b; }
+    #resetBtn { background: #27272a; color: #f4f4f5; border: 1px solid #71717a; }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
+      gap: 12px;
     }
-    @media (max-width: 700px) {
+    @media (max-width: 720px) {
       .grid { grid-template-columns: 1fr; }
       .btns { grid-template-columns: repeat(2, 1fr); }
       #crushBtn { grid-column: span 2; }
     }
-    .col {
-      background: #0a0f1c;
-      border: 1px solid #22304a;
-      border-radius: 16px;
-      padding: 14px;
+
+    /* واجهة المضخم المستقلة (يسار) */
+    .amp-faceplate {
+      background: linear-gradient(180deg, #1a090c 0%, #090708 100%);
+      border: 1px solid #ef4444;
+      border-top: 4px solid #dc2626;
+      border-radius: 15px;
+      padding: 13px;
     }
-    .col-amp { border-top: 3px solid #94a3b8; }
-    .col-echo { border-top: 3px solid #38bdf8; }
+    .amp-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid #450a0a;
+    }
     .col-title {
       font-size: 15px;
       font-weight: 800;
-      margin: 0 0 12px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid #1a253a;
-      color: #e2e8f0;
+      margin: 0;
+      color: #fecaca;
     }
-    .box {
-      background: #121b2e;
-      border: 1px solid #22324f;
-      border-radius: 12px;
-      padding: 11px 13px;
+    .led {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #3b0a10;
+      color: #fca5a5;
+      border: 1px solid #dc2626;
+    }
+
+    /* واجهة الصدى الفضي (يمين) */
+    .echo-faceplate {
+      background: linear-gradient(180deg, #16161b 0%, #09080b 100%);
+      border: 1px solid #71717a;
+      border-top: 4px solid #a1a1aa;
+      border-radius: 15px;
+      padding: 13px;
+    }
+    .echo-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       margin-bottom: 10px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid #3f3f46;
+    }
+
+    .box {
+      background: #12090c;
+      border: 1px solid #450a0a;
+      border-radius: 11px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    .echo-faceplate .box {
+      background: #111116;
+      border-color: #3f3f46;
     }
     .box:last-child { margin-bottom: 0; }
     .row {
@@ -109,69 +179,80 @@
       justify-content: space-between;
       align-items: center;
       font-size: 13.5px;
-      margin-bottom: 7px;
-      color: #cbd5e1;
+      margin-bottom: 6px;
+      color: #f4f4f5;
     }
     .row strong {
-      color: #f8fafc;
-      background: #1e2d4a;
+      color: #fecaca;
+      background: #3b0a10;
       padding: 2px 8px;
-      border-radius: 8px;
-      font-size: 12.5px;
+      border-radius: 7px;
+      font-size: 12px;
     }
     select, input[type="range"] { width: 100%; }
     select {
-      background: #080d17;
-      color: #f8fafc;
-      border: 1px solid #334155;
-      border-radius: 10px;
-      padding: 9px 11px;
+      background: #090708;
+      color: #fff;
+      border: 1px solid #991b1b;
+      border-radius: 9px;
+      padding: 8px 10px;
       font-size: 13.5px;
     }
-    input[type="range"] {
-      height: 26px;
-      accent-color: #94a3b8;
-    }
-    .col-echo input[type="range"] { accent-color: #38bdf8; }
+    input[type="range"] { height: 26px; accent-color: #ef4444; }
+    .echo-faceplate input[type="range"] { accent-color: #d4d4d8; }
+
     .meter-wrap {
       height: 11px;
-      background: #070b13;
+      background: #070607;
       border-radius: 999px;
       overflow: hidden;
-      border: 1px solid #23324d;
-      margin-top: 14px;
+      border: 1px solid #7f1d1d;
+      margin-top: 12px;
     }
     .meter {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #10b981, #fbbf24, #f43f5e);
+      background: linear-gradient(90deg, #7f1d1d, #dc2626, #fca5a5);
       transition: width 60ms linear;
     }
     #status {
-      margin-top: 11px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: #11192b;
-      border: 1px solid #22324f;
-      color: #7dd3fc;
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 10px;
+      background: #160b0e;
+      border: 1px solid #450a0a;
+      color: #fca5a5;
       font-size: 13px;
       text-align: center;
       word-break: break-word;
     }
     .rights {
-      margin-top: 12px;
+      margin-top: 10px;
       text-align: center;
-      font-size: 12px;
-      color: #64748b;
-      letter-spacing: .3px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #ef4444;
     }
   </style>
 </head>
 <body>
   <div class="shell">
     <div class="top">
-      <h1>Dodo Amp — الكرت الفضي ULTRA</h1>
-      <span class="pill">يسار: المضخم | يمين: الصدى</span>
+      <h1>Dodo Amp — ULTRA</h1>
+      <span class="pill">واجهة الكرت الفضي + واجهة المضخم</span>
+    </div>
+
+    <!-- واجهة الكرت الفضي -->
+    <div class="silver-card">
+      <div>
+        <div class="title">SILVER CARD FACEPLATE</div>
+        <div class="sub">صدى معدني حاد + معالجة توازن</div>
+      </div>
+      <div class="silver-tags">
+        <span class="tag">24-BIT STYLE</span>
+        <span class="tag">SLAP / ECHO</span>
+        <span class="tag">RED &amp; BLACK</span>
+      </div>
     </div>
 
     <div class="btns">
@@ -183,10 +264,12 @@
     </div>
 
     <div class="grid">
-      <!-- اليسار: المضخم وأنواعه وقوته -->
-      <div class="col col-amp">
-        <h2 class="col-title">المضخم (يسار)</h2>
-
+      <!-- واجهة المضخم (يسار) -->
+      <div class="amp-faceplate">
+        <div class="amp-head">
+          <h2 class="col-title">واجهة المضخم (يسار)</h2>
+          <span class="led" id="ampLed">AMP READY</span>
+        </div>
         <div class="box">
           <div class="row"><span>نوع المضخم</span></div>
           <select id="ampType">
@@ -196,62 +279,74 @@
             <option value="raw_boost">تضخيم خام (Raw Boost)</option>
           </select>
         </div>
-
         <div class="box">
-          <div class="row"><span>قوة المايك</span><strong id="mVal">5000x</strong></div>
-          <input id="micPower" type="range" min="1" max="10000" step="10" value="5000" />
+          <div class="row"><span>قوة المايك</span><strong id="mVal">3500x</strong></div>
+          <input id="micPower" type="range" min="1" max="10000" step="10" value="3500" />
         </div>
-
         <div class="box">
-          <div class="row"><span>قوة المضخم</span><strong id="gVal">10000x</strong></div>
-          <input id="ampPower" type="range" min="1" max="10000" step="10" value="10000" />
+          <div class="row"><span>قوة المضخم</span><strong id="gVal">8500x</strong></div>
+          <input id="ampPower" type="range" min="1" max="10000" step="10" value="8500" />
         </div>
-
         <div class="box">
-          <div class="row"><span>حدة الكرت الفضي</span><strong id="sVal">90%</strong></div>
-          <input id="silverEdge" type="range" min="0" max="100" step="1" value="90" />
+          <div class="row"><span>حدة الكرت الفضي</span><strong id="sVal">85%</strong></div>
+          <input id="silverEdge" type="range" min="0" max="100" step="1" value="85" />
         </div>
       </div>
 
-      <!-- اليمين: الصدى وأنواعه وقوته -->
-      <div class="col col-echo">
-        <h2 class="col-title">الصدى (يمين)</h2>
-
+      <!-- واجهة الصدى الفضي (يمين) -->
+      <div class="echo-faceplate">
+        <div class="echo-head">
+          <h2 class="col-title">واجهة الصدى الفضي (يمين)</h2>
+          <span class="led">ECHO BUS</span>
+        </div>
         <div class="box">
           <div class="row"><span>نوع الصدى</span></div>
           <select id="echoType">
-            <option value="silver_slap" selected>صدى الكرت الفضي (قوي ومعدني)</option>
+            <option value="silver_slap" selected>صدى الكرت الفضي (Slapback)</option>
             <option value="hall_deep">قاعة عميقة (Deep Hall)</option>
             <option value="ping_pong">ارتداد متناوب (Stereo Bounce)</option>
             <option value="dub_tail">ذيل طويل (Dub Tail)</option>
           </select>
         </div>
-
         <div class="box">
-          <div class="row"><span>قوة الصدى</span><strong id="wVal">10000x</strong></div>
-          <input id="echoPower" type="range" min="0" max="10000" step="10" value="10000" />
+          <div class="row"><span>قوة الصدى</span><strong id="wVal">9000x</strong></div>
+          <input id="echoPower" type="range" min="0" max="10000" step="10" value="9000" />
         </div>
-
         <div class="box">
-          <div class="row"><span>زمن الصدى</span><strong id="dVal">480 ms</strong></div>
-          <input id="delayTime" type="range" min="60" max="1400" step="10" value="480" />
+          <div class="row"><span>زمن الصدى</span><strong id="dVal">240 ms</strong></div>
+          <input id="delayTime" type="range" min="40" max="1400" step="10" value="240" />
         </div>
-
         <div class="box">
-          <div class="row"><span>تكرار الصدى</span><strong id="fVal">85%</strong></div>
-          <input id="feedback" type="range" min="0" max="92" step="1" value="85" />
+          <div class="row"><span>تكرار الصدى</span><strong id="fVal">76%</strong></div>
+          <input id="feedback" type="range" min="0" max="92" step="1" value="76" />
+        </div>
+        <div class="box">
+          <div class="row"><span>قصّ البيس للصدى</span><strong id="hpVal">260 Hz</strong></div>
+          <input id="echoHp" type="range" min="80" max="600" step="10" value="260" />
+        </div>
+        <div class="box">
+          <div class="row"><span>حدة الصدى (Tone)</span><strong id="lpVal">3800 Hz</strong></div>
+          <input id="echoLp" type="range" min="1400" max="7000" step="100" value="3800" />
+        </div>
+        <div class="box">
+          <div class="row"><span>توازن الجاف/الصدى</span><strong id="mixVal">45%</strong></div>
+          <input id="dryMix" type="range" min="0" max="100" step="1" value="45" />
+        </div>
+        <div class="box">
+          <div class="row"><span>ارتداد مزدوج (Spread)</span><strong id="spVal">28 ms</strong></div>
+          <input id="spread" type="range" min="0" max="90" step="1" value="28" />
         </div>
       </div>
     </div>
 
     <div class="meter-wrap"><div id="meter" class="meter"></div></div>
-    <div id="status">جاهز — طاقة المايك والصدى ULTRA</div>
+    <div id="status">جاهز — واجهة الكرت الفضي والمضخم</div>
     <div class="rights">حقوق rjj</div>
   </div>
 
   <script>
     let ctx, stream, srcNode, micNode, ampNode, crushShaper, ampFilter, ampLowpass, echoBus;
-    let delayL, delayR, fbL, fbR, echoTone, wetGain, dryGain, limiter, analyser, rafId;
+    let delayL, delayR, fbL, fbR, echoHpNode, echoLpNode, wetGain, dryGain, limiter, analyser, rafId;
     let crushOn = true;
 
     const $ = id => document.getElementById(id);
@@ -279,6 +374,10 @@
       const w = Number($('echoPower').value);
       const d = Number($('delayTime').value) / 1000;
       const f = Math.min(0.92, Number($('feedback').value) / 100);
+      const hp = Number($('echoHp').value);
+      const lp = Number($('echoLp').value);
+      const dryRatio = Number($('dryMix').value) / 100;
+      const spreadSec = Number($('spread').value) / 1000;
 
       $('mVal').textContent = m + 'x';
       $('gVal').textContent = g + 'x';
@@ -286,13 +385,13 @@
       $('wVal').textContent = w + 'x';
       $('dVal').textContent = Math.round(d * 1000) + ' ms';
       $('fVal').textContent = Math.round(f * 100) + '%';
+      $('hpVal').textContent = hp + ' Hz';
+      $('lpVal').textContent = lp + ' Hz';
+      $('mixVal').textContent = Math.round(dryRatio * 100) + '%';
+      $('spVal').textContent = Math.round(spreadSec * 1000) + ' ms';
 
-      const mGain = 1 + Math.pow(m / 10000, 0.62) * 75;
-      const gGain = 1 + Math.pow(g / 10000, 0.62) * 48;
-      const wGain = 0.5 + Math.pow(w / 10000, 0.6) * 9.5;
-
-      if (micNode) micNode.gain.value = mGain;
-      if (ampNode) ampNode.gain.value = gGain;
+      if (micNode) micNode.gain.value = 1 + Math.pow(m / 10000, 0.62) * 75;
+      if (ampNode) ampNode.gain.value = 1 + Math.pow(g / 10000, 0.62) * 48;
       if (crushShaper) crushShaper.curve = crushOn ? crushCurve : cleanCurve;
 
       if (ampFilter && ampLowpass) {
@@ -319,34 +418,33 @@
         }
       }
 
-      if (delayL && delayR && fbL && fbR && echoTone && wetGain && dryGain) {
+      if (echoHpNode) echoHpNode.frequency.value = hp;
+      if (echoLpNode) echoLpNode.frequency.value = lp;
+
+      if (delayL && delayR && fbL && fbR && wetGain && dryGain) {
         if (echoType === 'silver_slap') {
-          delayL.delayTime.value = Math.max(0.08, d * 0.65);
-          delayR.delayTime.value = d;
-          echoTone.frequency.value = 4400;
-          fbL.gain.value = f * 0.95;
-          fbR.gain.value = f;
+          delayL.delayTime.value = Math.max(0.04, d);
+          delayR.delayTime.value = Math.min(1.5, d + spreadSec);
+          fbL.gain.value = f * 0.85;
+          fbR.gain.value = f * 0.9;
         } else if (echoType === 'hall_deep') {
-          delayL.delayTime.value = Math.min(1.4, d * 1.15);
-          delayR.delayTime.value = Math.min(1.4, d * 1.35);
-          echoTone.frequency.value = 2600;
+          delayL.delayTime.value = Math.min(1.5, d * 1.2);
+          delayR.delayTime.value = Math.min(1.5, d * 1.35 + spreadSec);
           fbL.gain.value = f;
           fbR.gain.value = f * 0.96;
         } else if (echoType === 'ping_pong') {
-          delayL.delayTime.value = d;
-          delayR.delayTime.value = Math.min(1.4, d * 0.5 + 0.12);
-          echoTone.frequency.value = 3800;
+          delayL.delayTime.value = Math.max(0.05, d);
+          delayR.delayTime.value = Math.min(1.5, d * 0.6 + spreadSec);
           fbL.gain.value = 0;
-          fbR.gain.value = f * 0.9;
+          fbR.gain.value = f * 0.92;
         } else {
-          delayL.delayTime.value = Math.min(1.4, d * 1.25);
-          delayR.delayTime.value = Math.min(1.4, d * 1.45);
-          echoTone.frequency.value = 2200;
+          delayL.delayTime.value = Math.min(1.5, d * 1.3);
+          delayR.delayTime.value = Math.min(1.5, d * 1.5 + spreadSec);
           fbL.gain.value = f * 0.96;
           fbR.gain.value = f * 0.96;
         }
-        wetGain.gain.value = wGain;
-        dryGain.gain.value = crushOn ? 1.1 : 0.75;
+        wetGain.gain.value = 1.2 + Math.pow(w / 10000, 0.45) * 20;
+        dryGain.gain.value = 0.15 + dryRatio * 0.85;
       }
     }
 
@@ -363,7 +461,7 @@
       rafId = requestAnimationFrame(drawMeter);
     }
 
-    ['ampType','echoType','micPower','ampPower','silverEdge','echoPower','delayTime','feedback']
+    ['ampType','echoType','micPower','ampPower','silverEdge','echoPower','delayTime','feedback','echoHp','echoLp','dryMix','spread']
       .forEach(id => $(id).addEventListener('input', syncParams));
 
     $('crushBtn').addEventListener('click', () => {
@@ -371,23 +469,27 @@
       $('crushBtn').textContent = crushOn ? 'Crush: مفعل' : 'Crush: مطفأ';
       $('crushBtn').classList.toggle('on', crushOn);
       syncParams();
-      statusEl.textContent = crushOn ? 'Crush مفعل — تشبع الكرت الفضي' : 'Crush مطفأ';
+      statusEl.textContent = crushOn ? 'Crush مفعل' : 'Crush مطفأ';
     });
 
     $('resetBtn').addEventListener('click', () => {
       $('ampType').value = 'silver_card';
       $('echoType').value = 'silver_slap';
-      $('micPower').value = 5000;
-      $('ampPower').value = 10000;
-      $('silverEdge').value = 90;
-      $('echoPower').value = 10000;
-      $('delayTime').value = 480;
-      $('feedback').value = 85;
+      $('micPower').value = 3500;
+      $('ampPower').value = 8500;
+      $('silverEdge').value = 85;
+      $('echoPower').value = 9000;
+      $('delayTime').value = 240;
+      $('feedback').value = 76;
+      $('echoHp').value = 260;
+      $('echoLp').value = 3800;
+      $('dryMix').value = 45;
+      $('spread').value = 28;
       crushOn = true;
       $('crushBtn').textContent = 'Crush: مفعل';
       $('crushBtn').classList.add('on');
       syncParams();
-      statusEl.textContent = 'تمت إعادة الضبط إلى ULTRA';
+      statusEl.textContent = 'تمت إعادة الضبط';
     });
 
     function buildGraph(mediaStream) {
@@ -405,20 +507,23 @@
       crushShaper.oversample = '4x';
 
       const merger = ctx.createChannelMerger(2);
-      delayL = ctx.createDelay(1.6);
-      delayR = ctx.createDelay(1.6);
+      delayL = ctx.createDelay(1.7);
+      delayR = ctx.createDelay(1.7);
       fbL = ctx.createGain();
       fbR = ctx.createGain();
 
-      echoTone = ctx.createBiquadFilter();
-      echoTone.type = 'lowpass';
+      echoHpNode = ctx.createBiquadFilter();
+      echoHpNode.type = 'highpass';
+
+      echoLpNode = ctx.createBiquadFilter();
+      echoLpNode.type = 'lowpass';
 
       limiter = ctx.createDynamicsCompressor();
-      limiter.threshold.value = -0.5;
+      limiter.threshold.value = -0.2;
       limiter.knee.value = 0;
       limiter.ratio.value = 20;
       limiter.attack.value = 0.001;
-      limiter.release.value = 0.04;
+      limiter.release.value = 0.08;
 
       analyser = ctx.createAnalyser();
       analyser.fftSize = 512;
@@ -428,7 +533,6 @@
       if (mediaStream) {
         mediaStream.getAudioTracks().forEach(t => { t.enabled = true; });
         srcNode = ctx.createMediaStreamSource(mediaStream);
-        // مسار مضخم متسلسل دون تغذية عكسية داخلية على ampNode
         srcNode.connect(micNode);
         micNode.connect(ampFilter);
         ampFilter.connect(ampLowpass);
@@ -440,9 +544,10 @@
       echoBus.connect(dryGain);
       dryGain.connect(limiter);
 
-      echoBus.connect(echoTone);
-      echoTone.connect(delayL);
-      echoTone.connect(delayR);
+      echoBus.connect(echoHpNode);
+      echoHpNode.connect(echoLpNode);
+      echoLpNode.connect(delayL);
+      echoLpNode.connect(delayR);
 
       delayL.connect(fbL);
       fbL.connect(delayR);
@@ -518,6 +623,7 @@
 
         $('startBtn').disabled = true;
         $('stopBtn').disabled = false;
+        $('ampLed').textContent = 'AMP LIVE';
         statusEl.textContent = `يعمل — ULTRA 10000x${label}`;
         drawMeter();
       } catch (e) {
@@ -535,6 +641,7 @@
       meterEl.style.width = '0%';
       $('startBtn').disabled = false;
       $('stopBtn').disabled = true;
+      $('ampLed').textContent = 'AMP READY';
       statusEl.textContent = 'متوقف';
     });
   </script>
