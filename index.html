@@ -6,66 +6,36 @@
   <title>Dodo Amp — SB0490 ULTRA</title>
   <style>
     :root {
-      --bg: #070507;
-      --panel: #120d12;
-      --panel-2: #191218;
-      --line: #3a1820;
-      --red: #e11d48;
-      --silver: #e4e4e7;
-      --muted: #a1a1aa;
-      --text: #fafafa;
+      --bg: #070507; --panel: #120d12; --panel-2: #191218;
+      --line: #3a1820; --red: #e11d48; --silver: #e4e4e7;
+      --muted: #a1a1aa; --text: #fafafa;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
-      margin: 0;
-      padding: 14px;
-      background:
-        radial-gradient(900px 420px at 50% -10%, rgba(225, 29, 72, 0.22), transparent 65%),
-        linear-gradient(180deg, #0b0608 0%, var(--bg) 100%);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
-      min-height: 100vh;
+      margin: 0; padding: 14px;
+      background: radial-gradient(900px 420px at 50% -10%, rgba(225, 29, 72, 0.22), transparent 65%), linear-gradient(180deg, #0b0608 0%, var(--bg) 100%);
+      color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif; min-height: 100vh;
     }
     .shell {
-      max-width: 940px;
-      margin: 0 auto;
-      background: rgba(14, 10, 13, 0.96);
-      border: 1.5px solid rgba(228, 228, 231, 0.35);
-      border-radius: 26px;
-      padding: 18px;
+      max-width: 940px; margin: 0 auto; background: rgba(14, 10, 13, 0.96);
+      border: 1.5px solid rgba(228, 228, 231, 0.35); border-radius: 26px; padding: 18px;
       box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72);
     }
     .top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 16px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 16px;
     }
     .brand-wrap { display: flex; align-items: center; gap: 10px; }
-    .dot {
-      width: 11px; height: 11px; border-radius: 50%;
-      background: #71717a; box-shadow: 0 0 0 4px rgba(113, 113, 122, 0.18);
-    }
-    .dot.live {
-      background: #fb7185; box-shadow: 0 0 14px #e11d48, 0 0 0 4px rgba(225, 29, 72, 0.25);
-    }
+    .dot { width: 11px; height: 11px; border-radius: 50%; background: #71717a; box-shadow: 0 0 0 4px rgba(113, 113, 122, 0.18); }
+    .dot.live { background: #fb7185; box-shadow: 0 0 14px #e11d48, 0 0 0 4px rgba(225, 29, 72, 0.25); }
     h1 { margin: 0; font-size: 20px; }
     .sub-tag { font-size: 11.5px; color: var(--muted); }
     .top-nav { display: flex; gap: 8px; }
     .nav-btn {
-      padding: 9px 15px; border-radius: 12px;
-      border: 1px solid rgba(225, 29, 72, 0.55);
-      background: linear-gradient(180deg, #be123c, #881337);
-      color: #fff; font-size: 13px; font-weight: 800; cursor: pointer;
+      padding: 9px 15px; border-radius: 12px; border: 1px solid rgba(225, 29, 72, 0.55);
+      background: linear-gradient(180deg, #be123c, #881337); color: #fff; font-size: 13px; font-weight: 800; cursor: pointer;
     }
-    .nav-btn.silver {
-      background: linear-gradient(180deg, #f4f4f5, #a1a1aa);
-      border-color: #fff; color: #09090b;
-    }
+    .nav-btn.silver { background: linear-gradient(180deg, #f4f4f5, #a1a1aa); border-color: #fff; color: #09090b; }
     .nav-btn.active { box-shadow: 0 0 0 2px rgba(251, 113, 133, 0.65); }
     .hero-card {
       border-radius: 20px; padding: 16px 18px; margin-bottom: 14px;
@@ -73,24 +43,13 @@
       border: 1px solid rgba(255, 255, 255, 0.35);
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
     }
-    .hero-badge {
-      display: inline-block; background: #09090b; color: #f4f4f5;
-      font-size: 11.5px; font-weight: 900; padding: 4px 10px; border-radius: 8px; margin-bottom: 6px;
-    }
+    .hero-badge { display: inline-block; background: #09090b; color: #f4f4f5; font-size: 11.5px; font-weight: 900; padding: 4px 10px; border-radius: 8px; margin-bottom: 6px; }
     .hero-title { font-size: 15px; font-weight: 800; color: #09090b; }
     .hero-sub { font-size: 12.5px; color: #e4e4e7; font-weight: 600; }
     .pills { display: flex; gap: 6px; flex-wrap: wrap; }
-    .pill {
-      font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px;
-      background: rgba(9, 9, 11, 0.72); color: #fecdd3; border: 1px solid rgba(251, 113, 133, 0.4);
-    }
-    .controls {
-      display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 8px; margin-bottom: 16px;
-    }
-    button {
-      border: 0; border-radius: 13px; padding: 12px 10px;
-      font-size: 13.5px; font-weight: 800; cursor: pointer;
-    }
+    .pill { font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: rgba(9, 9, 11, 0.72); color: #fecdd3; border: 1px solid rgba(251, 113, 133, 0.4); }
+    .controls { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
+    button { border: 0; border-radius: 13px; padding: 12px 10px; font-size: 13.5px; font-weight: 800; cursor: pointer; }
     button:disabled { opacity: 0.42; cursor: not-allowed; }
     #startBtn { background: linear-gradient(180deg, #f43f5e, #be123c); color: #fff; }
     #stopBtn { background: #18181b; color: #fda4af; border: 1px solid #881337; }
@@ -98,69 +57,36 @@
     #crushBtn.on { background: #9f1239; color: #fff; box-shadow: 0 0 0 2px rgba(253, 164, 175, 0.55); }
     #pingBtn { background: #e4e4e7; color: #09090b; }
     #resetBtn { background: #1f1f23; color: #e4e4e7; border: 1px solid #52525b; }
-    @media (max-width: 740px) {
-      .controls { grid-template-columns: repeat(2, 1fr); }
-      #startBtn { grid-column: span 2; }
-    }
-    .view { display: none; }
-    .view.active { display: block; }
+    @media (max-width: 740px) { .controls { grid-template-columns: repeat(2, 1fr); } #startBtn { grid-column: span 2; } }
+    .view { display: none; } .view.active { display: block; }
     .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     @media (max-width: 740px) { .grid { grid-template-columns: 1fr; } }
-    .card {
-      background: linear-gradient(180deg, var(--panel-2), var(--panel));
-      border: 1px solid var(--line); border-radius: 20px; padding: 15px;
-    }
-    .card.amp-card { border-top: 3px solid var(--red); }
-    .card.echo-card { border-top: 3px solid var(--silver); }
-    .card-head {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-    }
+    .card { background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid var(--line); border-radius: 20px; padding: 15px; }
+    .card.amp-card { border-top: 3px solid var(--red); } .card.echo-card { border-top: 3px solid var(--silver); }
+    .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
     .card-title { margin: 0; font-size: 15.5px; font-weight: 800; color: #ffe4e6; }
-    .chip {
-      font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06); color: #e4e4e7;
-    }
-    .row-card {
-      background: rgba(9, 7, 10, 0.72); border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 13px; padding: 10px 12px; margin-bottom: 10px;
-    }
+    .chip { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); color: #e4e4e7; }
+    .row-card { background: rgba(9, 7, 10, 0.72); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 13px; padding: 10px 12px; margin-bottom: 10px; }
     .row-card:last-child { margin-bottom: 0; }
-    .row-top {
-      display: flex; justify-content: space-between; align-items: center; font-size: 13px; margin-bottom: 6px;
-    }
-    .val {
-      font-variant-numeric: tabular-nums; background: rgba(225, 29, 72, 0.18); color: #fda4af;
-      border: 1px solid rgba(251, 113, 133, 0.35); padding: 2px 8px; border-radius: 8px; font-size: 12px; font-weight: 700;
-    }
-    select, input[type="text"] {
-      width: 100%; background: #0b080b; color: #fff; border: 1px solid #52202b;
-      border-radius: 11px; padding: 10px 12px; font-size: 13.5px; outline: none;
-    }
+    .row-top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; margin-bottom: 6px; }
+    .val { font-variant-numeric: tabular-nums; background: rgba(225, 29, 72, 0.18); color: #fda4af; border: 1px solid rgba(251, 113, 133, 0.35); padding: 2px 8px; border-radius: 8px; font-size: 12px; font-weight: 700; }
+    select, input[type="text"] { width: 100%; background: #0b080b; color: #fff; border: 1px solid #52202b; border-radius: 11px; padding: 10px 12px; font-size: 13.5px; outline: none; }
     input[type="range"] { width: 100%; height: 24px; margin: 0; accent-color: #fb7185; }
     .echo-card input[type="range"] { accent-color: #e4e4e7; }
     .studio-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-    .studio-bar select { flex: 1 1 170px; }
-    .studio-bar input[type="text"] { flex: 1 1 190px; }
+    .studio-bar select { flex: 1 1 170px; } .studio-bar input[type="text"] { flex: 1 1 190px; }
     .btn-create { background: #e11d48; color: #fff; padding: 10px 14px; }
     .btn-save { background: #e4e4e7; color: #09090b; padding: 10px 14px; }
     .btn-delete { background: #1f1418; color: #fda4af; border: 1px solid #881337; padding: 10px 14px; }
-    .meter-box {
-      margin-top: 14px; background: #0b080b; border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px;
-    }
+    .meter-box { margin-top: 14px; background: #0b080b; border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; }
     .meter-track { height: 10px; border-radius: 999px; background: #171216; overflow: hidden; }
     .meter-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #881337, #e11d48, #fda4af); }
     #status { margin-top: 8px; font-size: 12.5px; color: #fecdd3; text-align: center; word-break: break-word; }
-    .audio-card {
-      margin-top: 14px; background: linear-gradient(180deg, #161015, #0e0a0d);
-      border: 1px solid var(--line); border-radius: 20px; padding: 14px 16px;
-    }
+    .audio-card { margin-top: 14px; background: linear-gradient(180deg, #161015, #0e0a0d); border: 1px solid var(--line); border-radius: 20px; padding: 14px 16px; }
     .audio-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
-    .upload-btn {
-      display: inline-block; padding: 9px 14px; border-radius: 11px;
-      background: #e11d48; color: #fff; font-size: 13px; font-weight: 800; cursor: pointer;
-    }
-    #audioInput { display: none; }
+    .upload-btn { display: inline-block; padding: 9px 14px; border-radius: 11px; background: #e11d48; color: #fff; font-size: 13px; font-weight: 800; cursor: pointer; }
+    .upload-btn.ir { background: #27272a; border: 1px solid #71717a; color: #f4f4f5; }
+    input[type="file"] { display: none; }
     audio { width: 100%; margin-top: 10px; display: none; border-radius: 10px; }
     audio.has-audio { display: block; }
     .audio-note { font-size: 12px; color: var(--muted); margin-top: 8px; }
@@ -174,7 +100,7 @@
         <span id="liveDot" class="dot"></span>
         <div>
           <h1>Dodo Amp</h1>
-          <div class="sub-tag">SB0490 Silver Edition • Hybrid Damped EAX</div>
+          <div class="sub-tag">SB0490 Silver Edition • Clean Multi-Echo</div>
         </div>
       </div>
       <nav class="top-nav">
@@ -196,11 +122,11 @@
         <div>
           <div class="hero-badge">SB0490 EAX</div>
           <div class="hero-title">لوحة الكرت الفضي الصوتية</div>
-          <div class="hero-sub">صدى هجين ممتد بدون تكرار سريع أو صفير</div>
+          <div class="hero-sub">صدى متكرر صافي + دعم تحميل ملف IR (.wav) خارجي</div>
         </div>
         <div class="pills">
-          <span class="pill">HYBRID EAX</span>
-          <span class="pill">ANTI-TICK</span>
+          <span class="pill">MULTI-ECHO</span>
+          <span class="pill">IR LOADER</span>
           <span class="pill">LOCALSTORAGE</span>
         </div>
       </div>
@@ -215,21 +141,21 @@
         </div>
 
         <div class="card echo-card">
-          <div class="card-head"><h2 class="card-title">الصدى الفضي (EAX)</h2><span class="chip">REVERB</span></div>
+          <div class="card-head"><h2 class="card-title">الصدى الفضي (EAX)</h2><span class="chip">ECHO</span></div>
           <div class="row-card">
             <div class="row-top"><span>نوع البيئة</span></div>
             <select id="echoType">
-              <option value="cavern" selected>كهف فضي (مخمّد)</option>
+              <option value="cavern" selected>كهف فضي (متكرر صافي)</option>
               <option value="hall">قاعة حفلات</option>
               <option value="cathedral">كاتدرائية</option>
               <option value="room">غرفة فضية</option>
             </select>
           </div>
-          <div class="row-card"><div class="row-top"><span>قوة الصدى</span><span id="wVal" class="val">175%</span></div><input id="echoPower" type="range" min="0" max="280" step="5" value="175" /></div>
-          <div class="row-card"><div class="row-top"><span>زمن الصدى</span><span id="dVal" class="val">620 ms</span></div><input id="delayTime" type="range" min="250" max="950" step="10" value="620" /></div>
-          <div class="row-card"><div class="row-top"><span>تكرار الصدى</span><span id="fVal" class="val">46%</span></div><input id="feedback" type="range" min="0" max="82" step="1" value="46" /></div>
-          <div class="row-card"><div class="row-top"><span>تخميد داخل الحلقة</span><span id="lpVal" class="val">3200 Hz</span></div><input id="echoLp" type="range" min="1600" max="6500" step="100" value="3200" /></div>
-          <div class="row-card"><div class="row-top"><span>توازن الجاف</span><span id="mixVal" class="val">55%</span></div><input id="dryMix" type="range" min="0" max="130" step="5" value="55" /></div>
+          <div class="row-card"><div class="row-top"><span>قوة الصدى</span><span id="wVal" class="val">155%</span></div><input id="echoPower" type="range" min="0" max="280" step="5" value="155" /></div>
+          <div class="row-card"><div class="row-top"><span>زمن التكرار</span><span id="dVal" class="val">460 ms</span></div><input id="delayTime" type="range" min="220" max="900" step="10" value="460" /></div>
+          <div class="row-card"><div class="row-top"><span>عدد التكرارات</span><span id="fVal" class="val">58%</span></div><input id="feedback" type="range" min="0" max="80" step="1" value="58" /></div>
+          <div class="row-card"><div class="row-top"><span>صفاوة التكرار</span><span id="lpVal" class="val">4400 Hz</span></div><input id="echoLp" type="range" min="1800" max="7200" step="100" value="4400" /></div>
+          <div class="row-card"><div class="row-top"><span>توازن الجاف</span><span id="mixVal" class="val">65%</span></div><input id="dryMix" type="range" min="0" max="130" step="5" value="65" /></div>
         </div>
       </div>
     </section>
@@ -263,22 +189,24 @@
 
     <div class="audio-card">
       <div class="audio-head">
-        <h2 class="card-title">إرفاق أغنية أو تسجيل صوتي</h2>
+        <h2 class="card-title">ملف صوتي وملف IR خارجي (.wav)</h2>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <label class="upload-btn" for="audioInput">إرفاق ملف صوتي</label>
           <input id="audioInput" type="file" accept="audio/*" />
+          <label class="upload-btn ir" for="irInput">تحميل ملف IR</label>
+          <input id="irInput" type="file" accept=".wav,audio/*" />
           <button id="clearAudioBtn" type="button" style="background:#27272a;color:#e4e4e7;padding:9px 12px;border-radius:11px;">إزالة</button>
         </div>
       </div>
       <audio id="audioPlayer" controls></audio>
-      <div id="audioNote" class="audio-note">لم يتم إرفاق ملف صوتي بعد.</div>
+      <div id="audioNote" class="audio-note">لم يتم إرفاق ملف صوتي بعد. (الصدى يعمل بالمحرك المدمج أو بملف IR مرفوع)</div>
     </div>
 
     <div class="rights">حقوق rjj</div>
   </div>
 
   <script>
-    const KEY = 'dodo_amp_profiles_v4';
+    const KEY = 'dodo_amp_profiles_v5';
     const DEFAULTS = [
       { id: 'silver_card', name: 'كرت فضي SB0490', freq: 3200, gain: 6, lp: 5400, drive: 16, mic: 2600, amp: 6200, edge: 72 },
       { id: 'warm_tube', name: 'دافئ (Warm Tube)', freq: 350, gain: 5, lp: 4000, drive: 12, mic: 2200, amp: 5600, edge: 60 }
@@ -289,10 +217,8 @@
     let activeId = amps[0].id;
 
     let ctx, stream, srcNode, audioFileSrc, micNode, ampNode, crushShaper, ampFilter, ampLowpass;
-    let bus, echoHp, echoLp, loopLpL, loopLpR, notchWhistle;
-    let tapEarly, dL, dR, dMid, fbL, fbR, fbMid;
-    let revNode, revGain, wetGain, dryGain, limiter, analyser, rafId, audioUrl;
-    let crushOn = false;
+    let bus, echoHp, echoLp, echoL, echoR, fbL, fbR, echoGain, irNode, irGain, wetGain, dryGain, limiter, analyser, rafId, audioUrl;
+    let crushOn = false, customIrBuffer = null;
 
     const $ = id => document.getElementById(id);
     const getAmp = () => amps.find(a => a.id === activeId) || amps[0];
@@ -301,12 +227,10 @@
       const isAmps = v === 'amps';
       $('viewSilver').classList.toggle('active', !isAmps);
       $('viewAmps').classList.toggle('active', isAmps);
-      $('tabSilver').classList.toggle('active', !isAmps);
-      $('tabAmps').classList.toggle('active', isAmps);
+      $('tabSilver').classList.toggle('active', !isAmps);$('tabAmps').classList.toggle('active', isAmps);
     }
     $('tabSilver').onclick = () => showView('silver');
-    $('backToSilverBtn').onclick = () => showView('silver');
-    $('tabAmps').onclick = () => { loadInputs(); showView('amps'); };
+    $('backToSilverBtn').onclick = () => showView('silver');$('tabAmps').onclick = () => { loadInputs(); showView('amps'); };
 
     function renderSelects() {
       const h = amps.map(a => `<option value="${a.id}">${a.name}</option>`).join('');
@@ -328,18 +252,18 @@
       return c;
     }
 
-    function makeReverbBuffer(audioCtx, seconds = 2.2, decay = 2.5) {
-      const rate = audioCtx.sampleRate;
-      const len = Math.max(1, Math.floor(rate * seconds));
-      const buf = audioCtx.createBuffer(2, len, rate);
+    function makeCleanIr(audioCtx, env) {
+      const sec = { room: 1.1, cavern: 2.0, hall: 2.4, cathedral: 3.1 }[env] || 2.0;
+      const len = Math.max(1, Math.floor(audioCtx.sampleRate * sec));
+      const buf = audioCtx.createBuffer(2, len, audioCtx.sampleRate);
       for (let ch = 0; ch < 2; ch++) {
-        const data = buf.getChannelData(ch);
+        const d = buf.getChannelData(ch);
         let lp = 0;
         for (let i = 0; i < len; i++) {
           const t = i / len;
-          const n = (Math.random() * 2 - 1) * Math.pow(1 - t, decay);
-          lp += 0.22 * (n - lp);
-          data[i] = lp * 1.4;
+          const n = (Math.random() * 2 - 1) * Math.pow(1 - t, 2.6);
+          lp += 0.28 * (n - lp);
+          d[i] = lp * 1.25;
         }
       }
       return buf;
@@ -348,15 +272,14 @@
     function syncParams() {
       const a = getAmp();
       const m = +$('micPower').value, g = +$('ampPower').value, edge = +$('silverEdge').value / 100;
-      const w = +$('echoPower').value / 100, d = +$('delayTime').value / 1000, f = Math.min(0.82, +$('feedback').value / 100);
+      const w = +$('echoPower').value / 100, d = +$('delayTime').value / 1000, f = Math.min(0.75, +$('feedback').value / 100);
       const lp = +$('echoLp').value, dry = +$('dryMix').value / 100;
       const cFreq = +$('customFreq').value, cGain = +$('customGain').value, cLp = +$('customLp').value, cDrive = +$('customDrive').value;
       const env = $('echoType').value;
 
-      $('mVal').textContent = m + 'x'; $('gVal').textContent = g + 'x'; $('sVal').textContent = Math.round(edge * 100) + '%';
-      $('wVal').textContent = Math.round(w * 100) + '%'; $('dVal').textContent = Math.round(d * 1000) + ' ms'; $('fVal').textContent = Math.round(f * 100) + '%';
-      $('lpVal').textContent = lp + ' Hz'; $('mixVal').textContent = Math.round(dry * 100) + '%';
-      $('cFreqVal').textContent = cFreq + ' Hz'; $('cGainVal').textContent = cGain + ' dB'; $('cLpVal').textContent = cLp + ' Hz'; $('cDriveVal').textContent = cDrive;
+      $('mVal').textContent = m + 'x';$('gVal').textContent = g + 'x'; $('sVal').textContent = Math.round(edge * 100) + '%';$('wVal').textContent = Math.round(w * 100) + '%'; $('dVal').textContent = Math.round(d * 1000) + ' ms';$('fVal').textContent = Math.round(f * 100) + '%';
+      $('lpVal').textContent = lp + ' Hz';$('mixVal').textContent = Math.round(dry * 100) + '%';
+      $('cFreqVal').textContent = cFreq + ' Hz';$('cGainVal').textContent = cGain + ' dB'; $('cLpVal').textContent = cLp + ' Hz';$('cDriveVal').textContent = cDrive;
 
       if (micNode) micNode.gain.value = 0.6 + Math.pow(m / 10000, 0.7) * 14;
       if (ampNode) ampNode.gain.value = 0.7 + Math.pow(g / 10000, 0.7) * 8;
@@ -364,39 +287,25 @@
       if (ampLowpass) ampLowpass.frequency.value = Math.min(7200, cLp);
       if (crushShaper) crushShaper.curve = makeCurve(crushOn ? cDrive : 1.2);
 
-      const profile = {
-        room:      { mul: 0.75, spread: 0.04, damp: 0.76 },
-        cavern:    { mul: 1.05, spread: 0.07, damp: 0.68 },
-        hall:      { mul: 1.22, spread: 0.09, damp: 0.74 },
-        cathedral: { mul: 1.38, spread: 0.11, damp: 0.64 }
-      }[env] || { mul: 1.05, spread: 0.07, damp: 0.68 };
-
-      const baseSec = Math.max(0.45, Math.min(1.15, d * profile.mul));
-      if (tapEarly && dL && dR && fbL && fbR) {
-        tapEarly.delayTime.value = Math.min(0.28, baseSec * 0.35);
-        dL.delayTime.value = Math.min(1.45, baseSec);
-        dR.delayTime.value = Math.min(1.55, baseSec * 1.24 + profile.spread);
-        const safeFb = Math.min(0.54, f * 0.72);
-        fbL.gain.value = safeFb;
-        fbR.gain.value = safeFb * 0.96;
+      const mul = { room: 0.78, cavern: 1.0, hall: 1.18, cathedral: 1.35 }[env] || 1.0;
+      if (echoL && echoR && fbL && fbR) {
+        echoL.delayTime.value = Math.min(1.4, d * mul);
+        echoR.delayTime.value = Math.min(1.5, d * mul * 1.19 + 0.05);
+        fbL.gain.value = Math.min(0.62, f);
+        fbR.gain.value = Math.min(0.62, f * 0.96);
       }
-      if (dMid && fbMid) {
-        dMid.delayTime.value = Math.min(1.5, baseSec * 1.12);
-        fbMid.gain.value = Math.min(0.48, f * 0.65);
-      }
-      if (echoHp) echoHp.frequency.value = 250;
+      if (echoHp) echoHp.frequency.value = 240;
       if (echoLp) echoLp.frequency.value = lp;
-      if (loopLpL) loopLpL.frequency.value = Math.max(1200, lp * profile.damp);
-      if (loopLpR) loopLpR.frequency.value = Math.max(1100, lp * profile.damp * 0.94);
-      if (revGain) revGain.gain.value = Math.min(1.8, w * 0.95);
-      if (wetGain) wetGain.gain.value = w * 1.35;
+      if (echoGain) echoGain.gain.value = customIrBuffer ? 0.65 : 1.0;
+      if (irNode && ctx) irNode.buffer = customIrBuffer || makeCleanIr(ctx, env);
+      if (irGain) irGain.gain.value = customIrBuffer ? 1.15 : 0.45;
+      if (wetGain) wetGain.gain.value = w * 1.2;
       if (dryGain) dryGain.gain.value = dry;
       if (a) { a.mic = m; a.amp = g; a.edge = Math.round(edge * 100); a.freq = cFreq; a.gain = cGain; a.lp = cLp; a.drive = cDrive; }
     }
 
     $('activeAmpSelect').onchange = e => { activeId = e.target.value; loadInputs(); renderSelects(); };
-    $('studioAmpSelect').onchange = e => { activeId = e.target.value; loadInputs(); renderSelects(); };
-    $('createAmpBtn').onclick = () => {
+    $('studioAmpSelect').onchange = e => { activeId = e.target.value; loadInputs(); renderSelects(); };$('createAmpBtn').onclick = () => {
       const name = $('newAmpName').value.trim() || `مضخم ${amps.length + 1}`;
       const b = getAmp();
       const item = { id: 'amp_' + Date.now(), name, freq: +$('customFreq').value, gain: +$('customGain').value, lp: +$('customLp').value, drive: +$('customDrive').value, mic: b.mic, amp: b.amp, edge: b.edge };
@@ -404,7 +313,7 @@
       try { localStorage.setItem(KEY, JSON.stringify(amps)); } catch (_) {}
       renderSelects(); syncParams(); $('status').textContent = 'تم إنشاء: ' + name;
     };
-    $('saveAmpBtn').onclick = () => { syncParams(); try { localStorage.setItem(KEY, JSON.stringify(amps)); } catch (_) {} $('status').textContent = 'تم حفظ الوزنية'; };
+    $('saveAmpBtn').onclick = () => { syncParams(); try { localStorage.setItem(KEY, JSON.stringify(amps)); } catch (_) {}$('status').textContent = 'تم حفظ الوزنية'; };
     $('deleteAmpBtn').onclick = () => {
       if (amps.length <= 1) return;
       amps = amps.filter(a => a.id !== activeId); activeId = amps[0].id;
@@ -415,10 +324,9 @@
     ['micPower','ampPower','silverEdge','echoType','echoPower','delayTime','feedback','echoLp','dryMix','customFreq','customGain','customLp','customDrive']
       .forEach(id => $(id).addEventListener('input', syncParams));
 
-    $('crushBtn').onclick = () => { crushOn = !crushOn; $('crushBtn').textContent = crushOn ? 'Crush: مفعل' : 'Crush: مطفأ'; $('crushBtn').classList.toggle('on', crushOn); syncParams(); };
-    $('resetBtn').onclick = () => {
-      amps = clone(DEFAULTS); activeId = amps[0].id;
-      $('echoType').value = 'cavern'; $('echoPower').value = 175; $('delayTime').value = 620; $('feedback').value = 46; $('echoLp').value = 3200; $('dryMix').value = 55;
+    $('crushBtn').onclick = () => { crushOn = !crushOn; $('crushBtn').textContent = crushOn ? 'Crush: مفعل' : 'Crush: مطفأ'; $('crushBtn').classList.toggle('on', crushOn); syncParams(); };$('resetBtn').onclick = () => {
+      amps = clone(DEFAULTS); activeId = amps[0].id; customIrBuffer = null;
+      $('echoType').value = 'cavern';$('echoPower').value = 155; $('delayTime').value = 460; $('feedback').value = 58; $('echoLp').value = 4400; $('dryMix').value = 65;
       crushOn = false; $('crushBtn').textContent = 'Crush: مطفأ'; $('crushBtn').classList.remove('on');
       renderSelects(); loadInputs(); $('status').textContent = 'تمت إعادة الضبط';
     };
@@ -427,13 +335,29 @@
       const f = e.target.files && e.target.files[0]; if (!f) return;
       if (audioUrl) URL.revokeObjectURL(audioUrl);
       audioUrl = URL.createObjectURL(f);
-      const p = $('audioPlayer'); p.src = audioUrl; p.classList.add('has-audio');
-      $('audioNote').textContent = 'الملف: ' + f.name;
+      const p = $('audioPlayer'); p.src = audioUrl; p.classList.add('has-audio');$('audioNote').textContent = 'الملف الصوتي: ' + f.name;
       if (ctx && bus && !audioFileSrc) { try { audioFileSrc = ctx.createMediaElementSource(p); audioFileSrc.connect(bus); } catch (_) {} }
     };
+
+    $('irInput').onchange = async e => {
+      const f = e.target.files && e.target.files[0]; if (!f) return;
+      try {
+        ensureContext();
+        const arr = await f.arrayBuffer();
+        customIrBuffer = await ctx.decodeAudioData(arr);
+        syncParams();
+        $('audioNote').textContent = 'تم تحميل ملف IR: ' + f.name;
+        $('status').textContent = 'يعمل بملف IR المخصص';
+      } catch (err) {
+        $('status').textContent = 'تعذر قراءة ملف IR: ' + (err.message || err);
+      }
+    };
+
     $('clearAudioBtn').onclick = () => {
       const p = $('audioPlayer'); p.pause(); p.removeAttribute('src'); p.classList.remove('has-audio');
-      $('audioInput').value = ''; if (audioUrl) { URL.revokeObjectURL(audioUrl); audioUrl = null; }
+      $('audioInput').value = '';$('irInput').value = ''; customIrBuffer = null;
+      if (audioUrl) { URL.revokeObjectURL(audioUrl); audioUrl = null; }
+      syncParams();
       $('audioNote').textContent = 'لم يتم إرفاق ملف صوتي بعد.';
     };
 
@@ -443,41 +367,27 @@
       ctx = new AC(); bus = ctx.createGain();
       micNode = ctx.createGain(); ampNode = ctx.createGain(); dryGain = ctx.createGain(); wetGain = ctx.createGain();
       ampFilter = ctx.createBiquadFilter(); ampLowpass = ctx.createBiquadFilter(); ampLowpass.type = 'lowpass';
-      crushShaper = ctx.createWaveShaper(); echoHp = ctx.createBiquadFilter(); echoHp.type = 'highpass'; echoLp = ctx.createBiquadFilter(); echoLp.type = 'lowpass';
-      notchWhistle = ctx.createBiquadFilter(); notchWhistle.type = 'notch'; notchWhistle.frequency.value = 3650; notchWhistle.Q.value = 6;
-      tapEarly = ctx.createDelay(0.4); dL = ctx.createDelay(1.6); dR = ctx.createDelay(1.6); dMid = ctx.createDelay(1.6);
-      loopLpL = ctx.createBiquadFilter(); loopLpL.type = 'lowpass';
-      loopLpR = ctx.createBiquadFilter(); loopLpR.type = 'lowpass';
-      fbL = ctx.createGain(); fbR = ctx.createGain(); fbMid = ctx.createGain();
-      revNode = ctx.createConvolver();
-      revNode.buffer = makeReverbBuffer(ctx, 2.2, 2.5);
-      revGain = ctx.createGain();
+      crushShaper = ctx.createWaveShaper();
+      echoHp = ctx.createBiquadFilter(); echoHp.type = 'highpass';
+      echoLp = ctx.createBiquadFilter(); echoLp.type = 'lowpass';
+      echoL = ctx.createDelay(1.6); echoR = ctx.createDelay(1.6);
+      fbL = ctx.createGain(); fbR = ctx.createGain(); echoGain = ctx.createGain();
+      irNode = ctx.createConvolver(); irGain = ctx.createGain();
       const merger = ctx.createChannelMerger(2);
       limiter = ctx.createDynamicsCompressor(); limiter.threshold.value = -2; limiter.ratio.value = 10;
       analyser = ctx.createAnalyser(); analyser.fftSize = 256;
 
       bus.connect(dryGain); dryGain.connect(limiter);
 
-      bus.connect(echoHp); echoHp.connect(echoLp); echoLp.connect(notchWhistle);
-      notchWhistle.connect(tapEarly);
-      notchWhistle.connect(dL);
-      notchWhistle.connect(dR);
-      notchWhistle.connect(dMid);
+      bus.connect(echoHp); echoHp.connect(echoLp);
+      echoLp.connect(echoL); echoLp.connect(echoR);
+      echoL.connect(fbL); fbL.connect(echoL);
+      echoR.connect(fbR); fbR.connect(echoR);
+      echoL.connect(echoGain); echoR.connect(echoGain);
+      echoGain.connect(merger, 0, 0); echoGain.connect(merger, 0, 1);
 
-      dL.connect(loopLpL); loopLpL.connect(fbL); fbL.connect(dR);
-      dR.connect(loopLpR); loopLpR.connect(fbR); fbR.connect(dL);
-      dMid.connect(fbMid); fbMid.connect(dMid);
-
-      notchWhistle.connect(revNode);
-      revNode.connect(revGain);
-      revGain.connect(merger, 0, 0);
-      revGain.connect(merger, 0, 1);
-
-      tapEarly.connect(merger, 0, 0);
-      dL.connect(merger, 0, 0);
-      dR.connect(merger, 0, 1);
-      dMid.connect(merger, 0, 0);
-      dMid.connect(merger, 0, 1);
+      echoLp.connect(irNode); irNode.connect(irGain);
+      irGain.connect(merger, 0, 0); irGain.connect(merger, 0, 1);
 
       merger.connect(wetGain); wetGain.connect(limiter);
       limiter.connect(analyser); analyser.connect(ctx.destination);
@@ -495,41 +405,4 @@
     $('pingBtn').onclick = async () => {
       try {
         ensureContext(); if (ctx.state === 'suspended') await ctx.resume();
-        const o = ctx.createOscillator(), g = ctx.createGain();
-        o.type = 'triangle'; o.frequency.value = 520;
-        g.gain.setValueAtTime(0.3, ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.14);
-        o.connect(g); g.connect(bus); o.start(); o.stop(ctx.currentTime + 0.15);
-        $('status').textContent = 'نبضة اختبار شغالة';
-      } catch (e) { $('status').textContent = 'خطأ النبضة: ' + (e.message || e); }
-    };
-
-    $('startBtn').onclick = async () => {
-      $('status').textContent = 'جاري طلب الميكروفون...';
-      try {
-        ensureContext(); if (ctx.state === 'suspended') await ctx.resume();
-        if (stream) stream.getTracks().forEach(t => t.stop());
-        if (srcNode) { try { srcNode.disconnect(); } catch (_) {} }
-        stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
-        srcNode = ctx.createMediaStreamSource(stream);
-        srcNode.connect(micNode); micNode.connect(ampFilter); ampFilter.connect(ampLowpass); ampLowpass.connect(crushShaper); crushShaper.connect(ampNode); ampNode.connect(bus);
-        const p = $('audioPlayer');
-        if (p.src && !audioFileSrc) { try { audioFileSrc = ctx.createMediaElementSource(p); audioFileSrc.connect(bus); } catch (_) {} }
-        $('startBtn').disabled = true; $('stopBtn').disabled = false; $('liveDot').classList.add('live');
-        $('status').textContent = 'يعمل — ' + getAmp().name; drawMeter();
-      } catch (e) { $('status').textContent = 'خطأ المايك: ' + (e.name || '') + ' - ' + (e.message || e); }
-    };
-
-    $('stopBtn').onclick = () => {
-      if (rafId) cancelAnimationFrame(rafId);
-      if (srcNode) { try { srcNode.disconnect(); } catch (_) {} srcNode = null; }
-      if (stream) stream.getTracks().forEach(t => t.stop());
-      stream = null; analyser = null; $('meter').style.width = '0%';
-      $('startBtn').disabled = false; $('stopBtn').disabled = true; $('liveDot').classList.remove('live');
-      $('status').textContent = 'متوقف';
-    };
-
-    renderSelects();
-    loadInputs();
-  </script>
-</body>
-</html>
+        const o = ctx.
