@@ -86,7 +86,7 @@
         <span id="liveDot" class="dot"></span>
         <div>
           <h1>Dodo Amp — SB0490 ULTRA</h1>
-          <div class="sub-tag">فضي للجوال والسوني • Loud Silver EAX + Early Reflections</div>
+          <div class="sub-tag">فضي للجوال والسوني • Loud Silver EAX + Safe Mic</div>
         </div>
       </div>
       <nav class="top-nav">
@@ -219,7 +219,7 @@
   </div>
 
   <script>
-    const KEY = 'dodo_amp_video_v6';
+    const KEY = 'dodo_amp_video_v7';
     const DEFAULTS = [
       { id: 'silver', name: 'كرت فضي SB0490', eq125: 1, eq250: 0, eq500: 5, drive: 22 },
       { id: 'kid_cavern', name: 'Kid Cavern', eq125: -2, eq250: -1, eq500: 6, drive: 26 }
@@ -234,6 +234,11 @@
     let lastIrKey = '';
 
     const $ = id => document.getElementById(id);
+    const setStatus = msg => { if ($('status')) $('status').textContent = msg; };
+
+    window.addEventListener('error', e => setStatus('خطأ الصفحة: ' + (e.message || e)));
+    window.addEventListener('unhandledrejection', e => setStatus('خطأ غير متوقع: ' + (e.reason && e.reason.message ? e.reason.message : e.reason)));
+
     const getAmp = () => amps.find(a => a.id === activeAmpId) || amps[0];
 
     $('tabSilver').onclick = () => { $('viewSilver').classList.add('active'); $('viewAmps').classList.remove('active'); $('tabSilver').classList.add('active'); $('tabAmps').classList.remove('active'); };
@@ -269,13 +274,14 @@
       const taps = [0.018, 0.031, 0.047, 0.068, 0.094, 0.125];
       for (let ch = 0; ch < 2; ch++) {
         const d = buf.getChannelData(ch);
-        let lp = 0, hp = 0;
+        let lp = 0, prev = 0;
         for (let i = 0; i < len; i++) {
           const t = i / len;
           const n = (Math.random() * 2 - 1) * Math.pow(1 - t, decay);
           lp += (0.28 + ch * 0.06) * (n - lp);
-          hp = lp - hp * 0.12;
-          d[i] = hp * 1.65;
+          const hpOut = lp - prev * 0.12;
+          prev = lp;
+          d[i] = hpOut * 1.65;
         }
         for (let k = 0; k < taps.length; k++) {
           const idx = Math.floor((taps[k] + ch * 0.007) * audioCtx.sampleRate);
@@ -359,9 +365,9 @@
       const item = { id: 'a_' + Date.now(), name, eq125: +$('eq125').value, eq250: +$('eq250').value, eq500: +$('eq500').value, drive: +$('ampDrive').value };
       amps.push(item); activeAmpId = item.id; $('ampName').value = '';
       try { localStorage.setItem(KEY, JSON.stringify(amps)); } catch (_) {}
-      renderAmps(); sync(); $('status').textContent = 'تم إنشاء: ' + name;
+      renderAmps(); sync(); setStatus('تم إنشاء: ' + name);
     };
-    $('saveAmp').onclick = () => { sync(); try { localStorage.setItem(KEY, JSON.stringify(amps)); } catch (_) {} $('status').textContent = 'تم حفظ الوزنية'; };
+    $('saveAmp').onclick = () => { sync(); try { localStorage.setItem(KEY, JSON.stringify(amps)); } catch (_) {} setStatus('تم حفظ الوزنية'); };
     $('delAmp').onclick = () => {
       if (amps.length <= 1) return;
       amps = amps.filter(x => x.id !== activeAmpId); activeAmpId = amps[0].id;
@@ -375,7 +381,7 @@
       $('reverbDur').value = 14.5; $('boostDb').value = 9; $('slapChk').checked = true; $('wideChk').checked = true;
       envType = 'cavern'; lastIrKey = '';
       document.querySelectorAll('.env-btn').forEach(b => b.classList.toggle('active', b.dataset.env === 'cavern'));
-      sync(); $('status').textContent = 'تمت إعادة الضبط';
+      sync(); setStatus('تمت إعادة الضبط');
     };
 
     $('audioInput').onchange = e => {
@@ -393,6 +399,7 @@
     function ensureContext() {
       if (ctx) return;
       const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) throw new Error('AudioContext غير مدعوم');
       ctx = new AC();
       micGain = ctx.createGain();
       ampGain = ctx.createGain();
@@ -467,41 +474,46 @@
         o.type = 'triangle'; o.frequency.value = 620;
         g.gain.setValueAtTime(0.3, ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.16);
         o.connect(g); g.connect(bus); o.start(); o.stop(ctx.currentTime + 0.17);
-        $('status').textContent = 'نبضة اختبار شغالة';
-      } catch (e) { $('status').textContent = 'خطأ النبضة: ' + (e.message || e); }
+        setStatus('نبضة اختبار شغالة');
+      } catch (e) { setStatus('خطأ النبضة: ' + (e.message || e)); }
     };
 
     $('startBtn').onclick = async () => {
-      $('status').textContent = 'جاري طلب الميكروفون...';
+      setStatus('جاري طلب الميكروفون...');
+      if (!window.isSecureContext && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+        setStatus('تحذير: الميكروفون يحتاج HTTPS (افتح الصفحة عبر رابط آمن أو استضافة HTTPS)');
+      }
       try {
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-          $('status').textContent = 'المتصفح لا يدعم الميكروفون هنا (تأكد من HTTPS)';
+          setStatus('المتصفح لا يدعم getUserMedia في هذا السياق');
           return;
         }
         ensureContext();
         if (ctx.state === 'suspended') await ctx.resume();
         if (stream) stream.getTracks().forEach(t => t.stop());
         if (srcNode) { try { srcNode.disconnect(); } catch (_) {} }
-        stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+        stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }, video: false });
         srcNode = ctx.createMediaStreamSource(stream);
         srcNode.connect(micGain);
         const p = $('audioPlayer');
         if (p.src && !audioSrc) { try { audioSrc = ctx.createMediaElementSource(p); audioSrc.connect(bus); } catch (_) {} }
         $('startBtn').disabled = true; $('stopBtn').disabled = false; $('liveDot').classList.add('live');
-        $('status').textContent = 'يعمل — ' + envType.toUpperCase();
+        setStatus('يعمل — ' + envType.toUpperCase());
+        if (rafId) cancelAnimationFrame(rafId);
         drawMeter();
       } catch (e) {
-        $('status').textContent = 'خطأ المايك: ' + (e && e.name ? e.name + ' - ' : '') + (e && e.message ? e.message : e);
+        $('startBtn').disabled = false;
+        setStatus('خطأ المايك: ' + (e && e.name ? e.name + ' - ' : '') + (e && e.message ? e.message : e));
       }
     };
 
     $('stopBtn').onclick = () => {
-      if (rafId) cancelAnimationFrame(rafId);
+      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
       if (srcNode) { try { srcNode.disconnect(); } catch (_) {} srcNode = null; }
       if (stream) stream.getTracks().forEach(t => t.stop());
       stream = null; $('meter').style.width = '0%';
       $('startBtn').disabled = false; $('stopBtn').disabled = true; $('liveDot').classList.remove('live');
-      $('status').textContent = 'متوقف';
+      setStatus('متوقف');
     };
 
     renderAmps();
