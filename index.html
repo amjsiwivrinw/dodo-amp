@@ -69,7 +69,7 @@
     .meter-box { margin-top: 12px; background: #141417; border: 1px solid #27272a; border-radius: 13px; padding: 10px 12px; }
     .meter-track { height: 9px; border-radius: 999px; background: #27272a; overflow: hidden; }
     .meter-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #b45309, #f59e0b, #fef08a); }
-    #status { margin-top: 7px; font-size: 12.5px; color: #fde68a; text-align: center; }
+    #status { margin-top: 7px; font-size: 12.5px; color: #fde68a; text-align: center; word-break: break-word; }
     .audio-card { margin-top: 12px; background: #141417; border: 1px solid #27272a; border-radius: 18px; padding: 13px 15px; }
     .audio-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
     .upload-btn { display: inline-block; padding: 8px 13px; border-radius: 10px; background: #f59e0b; color: #09090b; font-size: 12.5px; font-weight: 800; cursor: pointer; }
@@ -210,7 +210,7 @@
   </div>
 
   <script>
-    const KEY = 'dodo_amp_video_v1';
+    const KEY = 'dodo_amp_video_v2';
     const DEFAULTS = [
       { id: 'silver', name: 'كرت فضي SB0490', eq125: 0, eq250: 0, eq500: 0, drive: 14 },
       { id: 'kid_cavern', name: 'Kid Cavern', eq125: -4, eq250: -2, eq500: 3, drive: 18 }
@@ -406,18 +406,25 @@
     }
 
     $('pingBtn').onclick = async () => {
-      ensureContext(); if (ctx.state === 'suspended') await ctx.resume();
-      const o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = 'triangle'; o.frequency.value = 620;
-      g.gain.setValueAtTime(0.35, ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.16);
-      o.connect(g); g.connect(bus); o.start(); o.stop(ctx.currentTime + 0.17);
-      $('status').textContent = 'نبضة اختبار شغالة';
+      try {
+        ensureContext(); if (ctx.state === 'suspended') await ctx.resume();
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'triangle'; o.frequency.value = 620;
+        g.gain.setValueAtTime(0.35, ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.16);
+        o.connect(g); g.connect(bus); o.start(); o.stop(ctx.currentTime + 0.17);
+        $('status').textContent = 'نبضة اختبار شغالة';
+      } catch (e) { $('status').textContent = 'خطأ النبضة: ' + (e.message || e); }
     };
 
     $('startBtn').onclick = async () => {
       $('status').textContent = 'جاري طلب الميكروفون...';
       try {
-        ensureContext(); if (ctx.state === 'suspended') await ctx.resume();
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          $('status').textContent = 'المتصفح لا يدعم الميكروفون هنا (تأكد من HTTPS)';
+          return;
+        }
+        ensureContext();
+        if (ctx.state === 'suspended') await ctx.resume();
         if (stream) stream.getTracks().forEach(t => t.stop());
         if (srcNode) { try { srcNode.disconnect(); } catch (_) {} }
         stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
@@ -426,15 +433,18 @@
         const p = $('audioPlayer');
         if (p.src && !audioSrc) { try { audioSrc = ctx.createMediaElementSource(p); audioSrc.connect(bus); } catch (_) {} }
         $('startBtn').disabled = true; $('stopBtn').disabled = false; $('liveDot').classList.add('live');
-        $('status').textContent = 'يعمل — ' + envType.toUpperCase(); drawMeter();
-      } catch (e) { $('status').textContent = 'خطأ المايك: ' + (e.message || e); }
+        $('status').textContent = 'يعمل — ' + envType.toUpperCase();
+        drawMeter();
+      } catch (e) {
+        $('status').textContent = 'خطأ المايك: ' + (e && e.name ? e.name + ' - ' : '') + (e && e.message ? e.message : e);
+      }
     };
 
     $('stopBtn').onclick = () => {
       if (rafId) cancelAnimationFrame(rafId);
       if (srcNode) { try { srcNode.disconnect(); } catch (_) {} srcNode = null; }
       if (stream) stream.getTracks().forEach(t => t.stop());
-      stream = null; analyser = null; $('meter').style.width = '0%';
+      stream = null; $('meter').style.width = '0%';
       $('startBtn').disabled = false; $('stopBtn').disabled = true; $('liveDot').classList.remove('live');
       $('status').textContent = 'متوقف';
     };
