@@ -234,14 +234,15 @@
     let lastIrKey = '';
 
     const $ = id => document.getElementById(id);
-    const setStatus = msg => { if ($('status'))$('status').textContent = msg; };
+    const setStatus = msg => { if ($('status')) $('status').textContent = msg; };
 
     window.addEventListener('error', e => setStatus('خطأ الصفحة: ' + (e.message || e)));
     window.addEventListener('unhandledrejection', e => setStatus('خطأ غير متوقع: ' + (e.reason && e.reason.message ? e.reason.message : e.reason)));
 
     const getAmp = () => amps.find(a => a.id === activeAmpId) || amps[0];
 
-    $('tabSilver').onclick = () => {$('viewSilver').classList.add('active'); $('viewAmps').classList.remove('active');$('tabSilver').classList.add('active'); $('tabAmps').classList.remove('active'); };$('tabAmps').onclick = () => { $('viewAmps').classList.add('active');$('viewSilver').classList.remove('active'); $('tabAmps').classList.add('active');$('tabSilver').classList.remove('active'); };
+    $('tabSilver').onclick = () => { $('viewSilver').classList.add('active'); $('viewAmps').classList.remove('active'); $('tabSilver').classList.add('active'); $('tabAmps').classList.remove('active'); };
+    $('tabAmps').onclick = () => { $('viewAmps').classList.add('active'); $('viewSilver').classList.remove('active'); $('tabAmps').classList.add('active'); $('tabSilver').classList.remove('active'); };
 
     document.querySelectorAll('.env-btn').forEach(btn => {
       btn.onclick = () => {
@@ -302,10 +303,14 @@
       const slap = $('slapChk').checked;
       const wide = $('wideChk').checked;
 
-      $('effVal').textContent = Math.round(eff * 100);$('tefoVal').textContent = tefo;
-      $('ampPowVal').textContent = ampPow + 'x';$('micVal').textContent = Math.round(mic * 100) + '%';
-      $('masterVal').textContent = Math.round(master * 100) + '\%';$('fbVal').textContent = Math.round(fb * 100) + '%';
-      $('delayVal').textContent = Math.round(dMs * 1000) + ' ms';$('durVal').textContent = dur.toFixed(1) + ' ث';
+      $('effVal').textContent = Math.round(eff * 100);
+      $('tefoVal').textContent = tefo;
+      $('ampPowVal').textContent = ampPow + 'x';
+      $('micVal').textContent = Math.round(mic * 100) + '%';
+      $('masterVal').textContent = Math.round(master * 100) + '%';
+      $('fbVal').textContent = Math.round(fb * 100) + '%';
+      $('delayVal').textContent = Math.round(dMs * 1000) + ' ms';
+      $('durVal').textContent = dur.toFixed(1) + ' ث';
       $('boostVal').textContent = boost + ' dB';
 
       const a = getAmp();
@@ -351,7 +356,8 @@
 
     ['effectsAmount','tefoLevel','ampPower','voiceMask','micPower','masterVol','echoFeedback','echoDelay','reverbDur','boostDb','slapChk','wideChk','eq125','eq250','eq500','ampDrive']
       .forEach(id => $(id).addEventListener('input', sync));
-    $('ampSelect').onchange = e => { activeAmpId = e.target.value; renderAmps(); sync(); };$('createAmp').onclick = () => {
+    $('ampSelect').onchange = e => { activeAmpId = e.target.value; renderAmps(); sync(); };
+    $('createAmp').onclick = () => {
       const name = $('ampName').value.trim() || `مضخم ${amps.length + 1}`;
       const item = { id: 'a_' + Date.now(), name, eq125: +$('eq125').value, eq250: +$('eq250').value, eq500: +$('eq500').value, drive: +$('ampDrive').value };
       amps.push(item); activeAmpId = item.id; $('ampName').value = '';
@@ -365,7 +371,8 @@
       try { localStorage.setItem(KEY, JSON.stringify(amps)); } catch (_) {}
       renderAmps(); sync();
     };
-    $('crushBtn').onclick = () => { crushOn = !crushOn; $('crushBtn').textContent = crushOn ? 'Crush: مفعل' : 'Crush: مطفأ'; $('crushBtn').classList.toggle('on', crushOn); sync(); };$('resetBtn').onclick = () => {
+    $('crushBtn').onclick = () => { crushOn = !crushOn; $('crushBtn').textContent = crushOn ? 'Crush: مفعل' : 'Crush: مطفأ'; $('crushBtn').classList.toggle('on', crushOn); sync(); };
+    $('resetBtn').onclick = () => {
       $('effectsAmount').value = 100; $('tefoLevel').value = 5; $('ampPower').value = 5400; $('voiceMask').value = 'kid';
       $('micPower').value = 250; $('masterVol').value = 115; $('echoFeedback').value = 42; $('echoDelay').value = 310;
       $('reverbDur').value = 11.5; $('boostDb').value = 6; $('slapChk').checked = true; $('wideChk').checked = true;
@@ -382,7 +389,8 @@
       if (ctx && bus && !audioSrc) { try { audioSrc = ctx.createMediaElementSource(p); audioSrc.connect(bus); } catch (_) {} }
     };
     $('clearAudio').onclick = () => {
-      const p = $('audioPlayer'); p.pause(); p.removeAttribute('src'); p.classList.remove('has-audio');$('audioInput').value = ''; if (audioUrl) { URL.revokeObjectURL(audioUrl); audioUrl = null; }
+      const p = $('audioPlayer'); p.pause(); p.removeAttribute('src'); p.classList.remove('has-audio');
+      $('audioInput').value = ''; if (audioUrl) { URL.revokeObjectURL(audioUrl); audioUrl = null; }
     };
 
     function ensureContext() {
@@ -400,4 +408,112 @@
       eq250Node = ctx.createBiquadFilter(); eq250Node.type = 'peaking'; eq250Node.frequency.value = 250;
       eq500Node = ctx.createBiquadFilter(); eq500Node.type = 'peaking'; eq500Node.frequency.value = 500;
       shaper = ctx.createWaveShaper();
-      bus
+      bus = ctx.createGain();
+
+      const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 165;
+      echoSend = ctx.createGain();
+      echoDelay = ctx.createDelay(1.2);
+      echoLp = ctx.createBiquadFilter(); echoLp.type = 'lowpass'; echoLp.frequency.value = 5400;
+      echoFb = ctx.createGain();
+
+      slapDelay = ctx.createDelay(0.5); slapDelay.delayTime.value = 0.088; slapGain = ctx.createGain();
+      wideL = ctx.createDelay(0.5); wideL.delayTime.value = 0.026;
+      wideR = ctx.createDelay(0.5); wideR.delayTime.value = 0.052;
+      wideGain = ctx.createGain();
+
+      irNode = ctx.createConvolver(); irGain = ctx.createGain();
+      boostGain = ctx.createGain(); dryGain = ctx.createGain();
+
+      limiter = ctx.createDynamicsCompressor();
+      limiter.threshold.value = -1.0;
+      limiter.knee.value = 30;
+      limiter.ratio.value = 2.0;
+      limiter.attack.value = 0.01;
+      limiter.release.value = 0.28;
+
+      masterGain = ctx.createGain();
+      analyser = ctx.createAnalyser(); analyser.fftSize = 256;
+
+      micGain.connect(ampGain); ampGain.connect(silverBody); silverBody.connect(silverAir);
+      silverAir.connect(tefoFilter); tefoFilter.connect(maskFilter);
+      maskFilter.connect(eq125Node); eq125Node.connect(eq250Node); eq250Node.connect(eq500Node);
+      eq500Node.connect(shaper); shaper.connect(bus);
+
+      bus.connect(dryGain); dryGain.connect(limiter);
+
+      bus.connect(hp);
+      hp.connect(echoSend); echoSend.connect(echoDelay);
+      echoDelay.connect(echoLp); echoLp.connect(echoFb); echoFb.connect(echoDelay);
+      echoLp.connect(boostGain);
+
+      hp.connect(slapDelay); slapDelay.connect(slapGain); slapGain.connect(boostGain);
+      hp.connect(wideL); hp.connect(wideR); wideL.connect(wideGain); wideR.connect(wideGain); wideGain.connect(boostGain);
+      hp.connect(irNode); irNode.connect(irGain); irGain.connect(boostGain);
+
+      boostGain.connect(limiter);
+      limiter.connect(masterGain); masterGain.connect(analyser); analyser.connect(ctx.destination);
+      sync();
+    }
+
+    function drawMeter() {
+      if (!analyser) return;
+      const arr = new Uint8Array(analyser.frequencyBinCount); analyser.getByteTimeDomainData(arr);
+      let peak = 0; for (let i = 0; i < arr.length; i++) { const v = Math.abs(arr[i] - 128) / 128; if (v > peak) peak = v; }
+      $('meter').style.width = Math.min(100, Math.round(peak * 180)) + '%';
+      rafId = requestAnimationFrame(drawMeter);
+    }
+
+    $('pingBtn').onclick = async () => {
+      try {
+        ensureContext(); if (ctx.state === 'suspended') await ctx.resume();
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'triangle'; o.frequency.value = 620;
+        g.gain.setValueAtTime(0.3, ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.16);
+        o.connect(g); g.connect(bus); o.start(); o.stop(ctx.currentTime + 0.17);
+        setStatus('نبضة اختبار شغالة');
+      } catch (e) { setStatus('خطأ النبضة: ' + (e.message || e)); }
+    };
+
+    $('startBtn').onclick = async () => {
+      setStatus('جاري طلب الميكروفون...');
+      if (!window.isSecureContext && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+        setStatus('تحذير: الميكروفون يحتاج HTTPS (افتح الصفحة عبر رابط آمن أو استضافة HTTPS)');
+      }
+      try {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          setStatus('المتصفح لا يدعم getUserMedia في هذا السياق');
+          return;
+        }
+        ensureContext();
+        if (ctx.state === 'suspended') await ctx.resume();
+        if (stream) stream.getTracks().forEach(t => t.stop());
+        if (srcNode) { try { srcNode.disconnect(); } catch (_) {} }
+        stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }, video: false });
+        srcNode = ctx.createMediaStreamSource(stream);
+        srcNode.connect(micGain);
+        const p = $('audioPlayer');
+        if (p.src && !audioSrc) { try { audioSrc = ctx.createMediaElementSource(p); audioSrc.connect(bus); } catch (_) {} }
+        $('startBtn').disabled = true; $('stopBtn').disabled = false; $('liveDot').classList.add('live');
+        setStatus('يعمل — ' + envType.toUpperCase());
+        if (rafId) cancelAnimationFrame(rafId);
+        drawMeter();
+      } catch (e) {
+        $('startBtn').disabled = false;
+        setStatus('خطأ المايك: ' + (e && e.name ? e.name + ' - ' : '') + (e && e.message ? e.message : e));
+      }
+    };
+
+    $('stopBtn').onclick = () => {
+      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+      if (srcNode) { try { srcNode.disconnect(); } catch (_) {} srcNode = null; }
+      if (stream) stream.getTracks().forEach(t => t.stop());
+      stream = null; $('meter').style.width = '0%';
+      $('startBtn').disabled = false; $('stopBtn').disabled = true; $('liveDot').classList.remove('live');
+      setStatus('متوقف');
+    };
+
+    renderAmps();
+    sync();
+  </script>
+</body>
+</html>
