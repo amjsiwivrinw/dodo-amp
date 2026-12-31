@@ -5,154 +5,653 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dodo Amp — SB0490 ULTRA</title>
   <style>
-    * { box-sizing: border-box; }
+    :root {
+      --bg: #070507;
+      --panel: #120d12;
+      --panel-2: #191218;
+      --line: #3a1820;
+      --red: #e11d48;
+      --red-deep: #881337;
+      --silver: #e4e4e7;
+      --muted: #a1a1aa;
+      --text: #fafafa;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
       padding: 14px;
-      background: #140507;
-      color: #f8fafc;
-      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(900px 420px at 50% -10%, rgba(225, 29, 72, 0.22), transparent 65%),
+        linear-gradient(180deg, #0b0608 0%, var(--bg) 100%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+      min-height: 100vh;
     }
     .shell {
       max-width: 940px;
       margin: 0 auto;
-      background: #0b090c;
-      border: 2px solid #dc2626;
-      border-radius: 20px;
-      padding: 16px;
+      background: rgba(14, 10, 13, 0.94);
+      border: 1.5px solid rgba(228, 228, 231, 0.35);
+      border-radius: 26px;
+      padding: 18px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
     .top {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid #450a0a;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 16px;
     }
-    h1 { margin: 0; font-size: 19px; color: #fca5a5; }
-    .top-nav { display: flex; gap: 8px; flex-wrap: wrap; }
+    .brand-wrap { display: flex; align-items: center; gap: 10px; }
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #71717a;
+      box-shadow: 0 0 0 4px rgba(113, 113, 122, 0.18);
+    }
+    .dot.live {
+      background: #fb7185;
+      box-shadow: 0 0 14px #e11d48, 0 0 0 4px rgba(225, 29, 72, 0.25);
+    }
+    h1 { margin: 0; font-size: 20px; letter-spacing: 0.2px; }
+    .sub-tag { font-size: 11.5px; color: var(--muted); }
+    .top-nav { display: flex; gap: 8px; }
     .nav-btn {
-      padding: 8px 14px;
-      border-radius: 10px;
-      border: 1px solid #ef4444;
-      background: #dc2626;
+      padding: 9px 15px;
+      border-radius: 12px;
+      border: 1px solid rgba(225, 29, 72, 0.55);
+      background: linear-gradient(180deg, #be123c, #881337);
       color: #fff;
       font-size: 13px;
       font-weight: 800;
       cursor: pointer;
     }
     .nav-btn.silver {
-      background: #18181b;
-      border-color: #d4d4d8;
-      color: #f4f4f5;
-    }
-    .view { display: none; }
-    .view.active { display: block; }
-    .silver-card {
-      background: linear-gradient(125deg, #d4d4d8 0%, #52525b 45%, #7f1d1d 100%);
-      border: 1.5px solid #e4e4e7;
-      border-radius: 16px;
-      padding: 14px 16px;
-      margin-bottom: 14px;
-      color: #fff;
-    }
-    .silver-card .brand {
-      display: inline-block;
-      background: #f4f4f5;
+      background: linear-gradient(180deg, #f4f4f5, #a1a1aa);
+      border-color: #fff;
       color: #09090b;
+    }
+    .nav-btn.active { box-shadow: 0 0 0 2px rgba(251, 113, 133, 0.65); }
+
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      background:
+        linear-gradient(125deg, rgba(244, 244, 245, 0.94) 0%, rgba(161, 161, 170, 0.45) 34%, rgba(24, 24, 27, 0.95) 68%, rgba(136, 19, 55, 0.85) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: #09090b;
+      color: #f4f4f5;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      font-size: 11.5px;
       font-weight: 900;
       padding: 4px 10px;
       border-radius: 8px;
       margin-bottom: 6px;
     }
-    .btns {
+    .hero-title { font-size: 15px; font-weight: 800; color: #09090b; }
+    .hero-sub { font-size: 12.5px; color: #e4e4e7; font-weight: 600; }
+    .pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(9, 9, 11, 0.72);
+      color: #fecdd3;
+      border: 1px solid rgba(251, 113, 133, 0.4);
+    }
+
+    .controls {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: 1.4fr repeat(4, 1fr);
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
     button {
-      padding: 11px 8px;
       border: 0;
-      border-radius: 11px;
+      border-radius: 13px;
+      padding: 12px 10px;
       font-size: 13.5px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
+      transition: transform 0.08s ease, opacity 0.15s ease;
     }
-    #startBtn { background: #dc2626; color: #fff; }
-    #stopBtn { background: #18181b; color: #fca5a5; border: 1px solid #7f1d1d; }
-    #crushBtn { background: #991b1b; color: #fff; }
-    #crushBtn.on { outline: 2px solid #fca5a5; }
-    #pingBtn { background: #ef4444; color: #09090b; }
-    #resetBtn { background: #27272a; color: #f4f4f5; border: 1px solid #71717a; }
-    button:disabled { opacity: .45; cursor: not-allowed; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+    button:active { transform: scale(0.98); }
+    button:disabled { opacity: 0.42; cursor: not-allowed; }
+    #startBtn { background: linear-gradient(180deg, #f43f5e, #be123c); color: #fff; }
+    #stopBtn { background: #18181b; color: #fda4af; border: 1px solid #881337; }
+    #crushBtn { background: #271018; color: #fecdd3; border: 1px solid #9f1239; }
+    #crushBtn.on { background: #9f1239; color: #fff; box-shadow: 0 0 0 2px rgba(253, 164, 175, 0.55); }
+    #pingBtn { background: #e4e4e7; color: #09090b; }
+    #resetBtn { background: #1f1f23; color: #e4e4e7; border: 1px solid #52525b; }
+    @media (max-width: 740px) {
+      .controls { grid-template-columns: repeat(2, 1fr); }
+      #startBtn { grid-column: span 2; }
     }
-    @media (max-width: 720px) {
-      .grid { grid-template-columns: 1fr; }
-      .btns { grid-template-columns: repeat(2, 1fr); }
-      #crushBtn { grid-column: span 2; }
-    }
+
+    .view { display: none; }
+    .view.active { display: block; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 740px) { .grid { grid-template-columns: 1fr; } }
+
     .card {
-      background: #120d10;
-      border: 1px solid #71717a;
-      border-top: 4px solid #e4e4e7;
-      border-radius: 15px;
-      padding: 13px;
+      background: linear-gradient(180deg, var(--panel-2), var(--panel));
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 15px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
     }
-    .card.amp { border-color: #ef4444; border-top-color: #dc2626; }
-    .head {
+    .card.amp-card { border-top: 3px solid var(--red); }
+    .card.echo-card { border-top: 3px solid var(--silver); }
+    .card-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
-      padding-bottom: 7px;
-      border-bottom: 1px solid #3f3f46;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
     }
-    .col-title { font-size: 15px; font-weight: 800; margin: 0; color: #fecaca; }
-    .box {
-      background: #181216;
-      border: 1px solid #3f3f46;
-      border-radius: 11px;
+    .card-title { margin: 0; font-size: 15.5px; font-weight: 800; color: #ffe4e6; }
+    .chip {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #e4e4e7;
+    }
+    .row-card {
+      background: rgba(9, 7, 10, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 13px;
       padding: 10px 12px;
       margin-bottom: 10px;
     }
-    .box:last-child { margin-bottom: 0; }
-    .row {
+    .row-card:last-child { margin-bottom: 0; }
+    .row-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 13.5px;
+      font-size: 13px;
       margin-bottom: 6px;
     }
-    .row strong {
-      color: #fecaca;
-      background: #3b0a10;
+    .val {
+      font-variant-numeric: tabular-nums;
+      background: rgba(225, 29, 72, 0.18);
+      color: #fda4af;
+      border: 1px solid rgba(251, 113, 133, 0.35);
       padding: 2px 8px;
-      border-radius: 7px;
+      border-radius: 8px;
       font-size: 12px;
+      font-weight: 700;
     }
-    select, input[type="range"], input[type="text"] {
+    select, input[type="text"] {
       width: 100%;
-      background: #090708;
+      background: #0b080b;
       color: #fff;
-      border: 1px solid #991b1b;
-      border-radius: 9px;
-      padding: 9px 11px;
+      border: 1px solid #52202b;
+      border-radius: 11px;
+      padding: 10px 12px;
       font-size: 13.5px;
+      outline: none;
     }
-    input[type="range"] { padding: 0; height: 26px; accent-color: #ef4444; }
+    input[type="range"] {
+      width: 100%;
+      height: 24px;
+      margin: 0;
+      accent-color: #fb7185;
+    }
+    .echo-card input[type="range"] { accent-color: #e4e4e7; }
+
     .studio-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-    .studio-bar input[type="text"] { flex: 1 1 200px; }
-    .btn-create { background: #dc2626; color: #fff; padding: 10px 14px; }
+    .studio-bar select { flex: 1 1 170px; }
+    .studio-bar input[type="text"] { flex: 1 1 190px; }
+    .btn-create { background: #e11d48; color: #fff; padding: 10px 14px; }
     .btn-save { background: #e4e4e7; color: #09090b; padding: 10px 14px; }
-    .btn-delete { background: #27272a; color: #fca5a5; border: 1px solid #991b1b; padding: 10px 14px; }
-    .audio-box {
+    .btn-delete { background: #1f1418; color: #fda4af; border: 1px solid #881337; padding: 10px 14px; }
+
+    .meter-box {
       margin-top: 14px;
-      background: #140b0e;
-      border: 1px solid #7f1d1d;
+      background: #0b080b;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+    .meter-track {
+      height: 10px;
+      border-radius: 999px;
+      background: #171216;
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #881337, #e11d48, #fda4af);
+      transition: width 60ms linear;
+    }
+    #status {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: #fecdd3;
+      text-align: center;
+      word-break: break-word;
+    }
+
+    .audio-card {
+      margin-top: 14px;
+      background: linear-gradient(180deg, #161015, #0e0a0d);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 14px 16px;
+    }
+    .audio-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .upload-btn {
+      display: inline-block;
+      padding: 9px 14px;
+      border-radius: 11px;
+      background: #e11d48;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    #audioInput { display: none; }
+    audio { width: 100%; margin-top: 10px; display: none; border-radius: 10px; }
+    audio.has-audio { display: block; }
+    .audio-note { font-size: 12px; color: var(--muted); margin-top: 8px; }
+    .rights {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #fb7185;
+      letter-spacing: 0.4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="top">
+      <div class="brand-wrap">
+        <span id="liveDot" class="dot"></span>
+        <div>
+          <h1>Dodo Amp</h1>
+          <div class="sub-tag">SB0490 Silver Edition • Safari Ready</div>
+        </div>
+      </div>
+      <nav class="top-nav">
+        <button id="tabSilver" class="nav-btn silver active" type="button">الكرت الفضي</button>
+        <button id="tabAmps" class="nav-btn" type="button">المضخمات</button>
+      </nav>
+    </header>
+
+    <div class="controls">
+      <button id="startBtn" type="button">تشغيل</button>
+      <button id="stopBtn" type="button" disabled>إيقاف</button>
+      <button id="crushBtn" type="button">Crush: مطفأ</button>
+      <button id="pingBtn" type="button">نبضة اختبار</button>
+      <button id="resetBtn" type="button">إعادة ضبط</button>
+    </div>
+
+    <section id="viewSilver" class="view active">
+      <div class="hero-card">
+        <div>
+          <div class="hero-badge">SB0490 EAX</div>
+          <div class="hero-title">لوحة الكرت الفضي الصوتية</div>
+          <div class="hero-sub">صدى نظيف مع حماية من الصفير وحفظ وزنيات المضخمات</div>
+        </div>
+        <div class="pills">
+          <span class="pill">24-BIT SILVER</span>
+          <span class="pill">ANTI-WHISTLE</span>
+          <span class="pill">LOCALSTORAGE</span>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card amp-card">
+          <div class="card-head">
+            <h2 class="card-title">المضخم النشط</h2>
+            <span class="chip">AMP BUS</span>
+          </div>
+          <div class="row-card">
+            <div class="row-top"><span>اختيار المضخم</span></div>
+            <select id="activeAmpSelect"></select>
+          </div>
+          <div class="row-card">
+            <div class="row-top"><span>قوة المايك</span><span id="mVal" class="val">2600x</span></div>
+            <input id="micPower" type="range" min="1" max="10000" step="10" value="2600" />
+          </div>
+          <div class="row-card">
+            <div class="row-top"><span>قوة المضخم</span><span id="gVal" class="val">6200x</span></div>
+            <input id="ampPower" type="range" min="1" max="10000" step="10" value="6200" />
+          </div>
+          <div class="row-card">
+            <div class="row-top"><span>حدة الكرت الفضي</span><span id="sVal" class="val">72%</span></div>
+            <input id="silverEdge" type="range" min="0" max="100" step="1" value="72" />
+          </div>
+        </div>
+
+        <div class="card echo-card">
+          <div class="card-head">
+            <h2 class="card-title">الصدى الفضي (EAX)</h2>
+            <span class="chip">REVERB</span>
+          </div>
+          <div class="row-card">
+            <div class="row-top"><span>نوع البيئة</span></div>
+            <select id="echoType">
+              <option value="cavern" selected>كهف فضي</option>
+              <option value="hall">قاعة حفلات</option>
+              <option value="cathedral">كاتدرائية</option>
+              <option value="room">غرفة فضية</option>
+            </select>
+          </div>
+          <div class="row-card">
+            <div class="row-top"><span>قوة الصدى</span><span id="wVal" class="val">140%</span></div>
+            <input id="echoPower" type="range" min="0" max="260" step="5" value="140" />
+          </div>
+          <div class="row-card">
+            <div class="row-top"><span>زمن الصدى</span><span id="dVal" class="val">340 ms</span></div>
+            <input id="delayTime" type="range" min="80" max="900" step="10" value="340" />
+          </div>
+          <div class="row-card">
+            <div class="row-top"><span>تكرار الصدى</span><span id="fVal" class="val">62%</span></div>
+            <input id="feedback" type="range" min="0" max="80" step="1" value="62" />
+          </div>
+          <div class="row-card">
+            <div class="row-top"><span>صفاوة الصدى</span><span id="lpVal" class="val">4800 Hz</span></div>
+            <input id="echoLp" type="range" min="1800" max="7200" step="100" value="4800" />
+          </div>
+          <div class="row-card">
+            <div class="row-top"><span>توازن الجاف</span><span id="mixVal" class="val">85%</span></div>
+            <input id="dryMix" type="range" min="0" max="140" step="5" value="85" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="viewAmps" class="view">
+      <div class="card amp-card">
+        <div class="card-head">
+          <h2 class="card-title">استوديو المضخمات</h2>
+          <button id="backToSilverBtn" class="nav-btn silver" type="button">رجوع إلى الكرت الفضي</button>
+        </div>
+        <div class="studio-bar">
+          <select id="studioAmpSelect"></select>
+          <input id="newAmpName" type="text" placeholder="اسم مضخم جديد..." />
+          <button id="createAmpBtn" class="btn-create" type="button">إنشاء</button>
+          <button id="saveAmpBtn" class="btn-save" type="button">حفظ</button>
+          <button id="deleteAmpBtn" class="btn-delete" type="button">حذف</button>
+        </div>
+        <div class="grid">
+          <div class="row-card">
+            <div class="row-top"><span>تردد الفلتر</span><span id="cFreqVal" class="val">3200 Hz</span></div>
+            <input id="customFreq" type="range" min="250" max="7500" step="50" value="3200" />
+          </div>
+          <div class="row-card">
+            <div class="row-top"><span>كسب الفلتر</span><span id="cGainVal" class="val">6 dB</span></div>
+            <input id="customGain" type="range" min="-12" max="18" step="1" value="6" />
+          </div>
+          <div class="row-card">
+            <div class="row-top"><span>حد الترددات العلوية</span><span id="cLpVal" class="val">5400 Hz</span></div>
+            <input id="customLp" type="range" min="1800" max="8000" step="100" value="5400" />
+          </div>
+          <div class="row-card">
+            <div class="row-top"><span>تشبع المضخم</span><span id="cDriveVal" class="val">16</span></div>
+            <input id="customDrive" type="range" min="1" max="60" step="1" value="16" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="meter-box">
+      <div class="meter-track"><div id="meter" class="meter-fill"></div></div>
+      <div id="status">جاهز — اضغط نبضة اختبار أو تشغيل</div>
+    </div>
+
+    <div class="audio-card">
+      <div class="audio-head">
+        <h2 class="card-title">إرفاق أغنية أو تسجيل صوتي</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <label class="upload-btn" for="audioInput">إرفاق ملف صوتي</label>
+          <input id="audioInput" type="file" accept="audio/*" />
+          <button id="clearAudioBtn" type="button" style="background:#27272a;color:#e4e4e7;padding:9px 12px;border-radius:11px;">إزالة</button>
+        </div>
+      </div>
+      <audio id="audioPlayer" controls></audio>
+      <div id="audioNote" class="audio-note">لم يتم إرفاق ملف صوتي بعد.</div>
+    </div>
+
+    <div class="rights">حقوق rjj</div>
+  </div>
+
+  <script>
+    const KEY = 'dodo_amp_profiles_v2';
+    const DEFAULTS = [
+      { id: 'silver_card', name: 'كرت فضي SB0490', freq: 3200, gain: 6, lp: 5400, drive: 16, mic: 2600, amp: 6200, edge: 72 },
+      { id: 'warm_tube', name: 'دافئ (Warm Tube)', freq: 350, gain: 5, lp: 4000, drive: 12, mic: 2200, amp: 5600, edge: 60 }
+    ];
+    const clone = arr => arr.map(x => ({ ...x }));
+
+    let amps = clone(DEFAULTS);
+    try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (Array.isArray(s) && s.length) amps = s; } catch (_) {}
+    let activeId = amps[0].id;
+
+    let ctx, stream, srcNode, audioFileSrc, micNode, ampNode, crushShaper, ampFilter, ampLowpass;
+    let bus, echoHp, echoLp, dL, dR, fbL, fbR, wetGain, dryGain, limiter, analyser, rafId, audioUrl;
+    let crushOn = false;
+
+    const $ = id => document.getElementById(id);
+    const getAmp = () => amps.find(a => a.id === activeId) || amps[0];
+
+    function showView(v) {
+      const isAmps = v === 'amps';
+      $('viewSilver').classList.toggle('active', !isAmps);
+      $('viewAmps').classList.toggle('active', isAmps);
+      $('tabSilver').classList.toggle('active', !isAmps);
+      $('tabAmps').classList.toggle('active', isAmps);
+    }
+    $('tabSilver').onclick = () => showView('silver');
+    $('backToSilverBtn').onclick = () => showView('silver');
+    $('tabAmps').onclick = () => { loadInputs(); showView('amps'); };
+
+    function renderSelects() {
+      const h = amps.map(a => `<option value="${a.id}">${a.name}</option>`).join('');
+      $('activeAmpSelect').innerHTML = h;
+      $('studioAmpSelect').innerHTML = h;
+      $('activeAmpSelect').value = activeId;
+      $('studioAmpSelect').value = activeId;
+      $('deleteAmpBtn').disabled = amps.length <= 1;
+    }
+
+    function loadInputs() {
+      const a = getAmp();
+      $('micPower').value = a.mic; $('ampPower').value = a.amp; $('silverEdge').value = a.edge;
+      $('customFreq').value = a.freq; $('customGain').value = a.gain; $('customLp').value = a.lp; $('customDrive').value = a.drive;
+      syncParams();
+    }
+
+    function makeCurve(drive) {
+      const n = 1024, c = new Float32Array(n), k = Math.max(1, drive * 0.25);
+      for (let i = 0; i < n; i++) { const x = (i * 2) / n - 1; c[i] = Math.tanh(x * k); }
+      return c;
+    }
+
+    function syncParams() {
+      const a = getAmp();
+      const m = +$('micPower').value, g = +$('ampPower').value, edge = +$('silverEdge').value / 100;
+      const w = +$('echoPower').value / 100, d = +$('delayTime').value / 1000, f = Math.min(0.8, +$('feedback').value / 100);
+      const lp = +$('echoLp').value, dry = +$('dryMix').value / 100;
+      const cFreq = +$('customFreq').value, cGain = +$('customGain').value, cLp = +$('customLp').value, cDrive = +$('customDrive').value;
+      const env = $('echoType').value;
+
+      $('mVal').textContent = m + 'x'; $('gVal').textContent = g + 'x'; $('sVal').textContent = Math.round(edge * 100) + '%';
+      $('wVal').textContent = Math.round(w * 100) + '%'; $('dVal').textContent = Math.round(d * 1000) + ' ms'; $('fVal').textContent = Math.round(f * 100) + '%';
+      $('lpVal').textContent = lp + ' Hz'; $('mixVal').textContent = Math.round(dry * 100) + '%';
+      $('cFreqVal').textContent = cFreq + ' Hz'; $('cGainVal').textContent = cGain + ' dB'; $('cLpVal').textContent = cLp + ' Hz'; $('cDriveVal').textContent = cDrive;
+
+      if (micNode) micNode.gain.value = 0.6 + Math.pow(m / 10000, 0.7) * 14;
+      if (ampNode) ampNode.gain.value = 0.7 + Math.pow(g / 10000, 0.7) * 8;
+      if (ampFilter) { ampFilter.type = 'peaking'; ampFilter.frequency.value = cFreq; ampFilter.gain.value = cGain + (edge - 0.5) * 4; }
+      if (ampLowpass) ampLowpass.frequency.value = Math.min(7200, cLp);
+      if (crushShaper) crushShaper.curve = makeCurve(crushOn ? cDrive : 1.2);
+
+      const mul = { room: 0.7, cavern: 1.15, hall: 1.35, cathedral: 1.6 }[env] || 1;
+      if (dL && dR && fbL && fbR) {
+        dL.delayTime.value = Math.min(1.4, d * mul);
+        dR.delayTime.value = Math.min(1.4, d * mul * 1.27 + 0.03);
+        fbL.gain.value = f * 0.85;
+        fbR.gain.value = f * 0.88;
+      }
+      if (echoHp) echoHp.frequency.value = 240;
+      if (echoLp) echoLp.frequency.value = lp;
+      if (wetGain) wetGain.gain.value = w * 1.1;
+      if (dryGain) dryGain.gain.value = dry;
+
+      if (a) { a.mic = m; a.amp = g; a.edge = Math.round(edge * 100); a.freq = cFreq; a.gain = cGain; a.lp = cLp; a.drive = cDrive; }
+    }
+
+    $('activeAmpSelect').onchange = e => { activeId = e.target.value; loadInputs(); renderSelects(); };
+    $('studioAmpSelect').onchange = e => { activeId = e.target.value; loadInputs(); renderSelects(); };
+
+    $('createAmpBtn').onclick = () => {
+      const name = $('newAmpName').value.trim() || `مضخم ${amps.length + 1}`;
+      const b = getAmp();
+      const item = { id: 'amp_' + Date.now(), name, freq: +$('customFreq').value, gain: +$('customGain').value, lp: +$('customLp').value, drive: +$('customDrive').value, mic: b.mic, amp: b.amp, edge: b.edge };
+      amps.push(item); activeId = item.id; $('newAmpName').value = '';
+      try { localStorage.setItem(KEY, JSON.stringify(amps)); } catch (_) {}
+      renderSelects(); syncParams(); $('status').textContent = 'تم إنشاء: ' + name;
+    };
+    $('saveAmpBtn').onclick = () => { syncParams(); try { localStorage.setItem(KEY, JSON.stringify(amps)); } catch (_) {} $('status').textContent = 'تم حفظ الوزنية'; };
+    $('deleteAmpBtn').onclick = () => {
+      if (amps.length <= 1) return;
+      amps = amps.filter(a => a.id !== activeId); activeId = amps[0].id;
+      try { localStorage.setItem(KEY, JSON.stringify(amps)); } catch (_) {}
+      renderSelects(); loadInputs(); $('status').textContent = 'تم حذف المضخم';
+    };
+
+    ['micPower','ampPower','silverEdge','echoType','echoPower','delayTime','feedback','echoLp','dryMix','customFreq','customGain','customLp','customDrive']
+      .forEach(id => $(id).addEventListener('input', syncParams));
+
+    $('crushBtn').onclick = () => { crushOn = !crushOn; $('crushBtn').textContent = crushOn ? 'Crush: مفعل' : 'Crush: مطفأ'; $('crushBtn').classList.toggle('on', crushOn); syncParams(); };
+    $('resetBtn').onclick = () => {
+      amps = clone(DEFAULTS); activeId = amps[0].id;
+      $('echoType').value = 'cavern'; $('echoPower').value = 140; $('delayTime').value = 340; $('feedback').value = 62; $('echoLp').value = 4800; $('dryMix').value = 85;
+      crushOn = false; $('crushBtn').textContent = 'Crush: مطفأ'; $('crushBtn').classList.remove('on');
+      renderSelects(); loadInputs(); $('status').textContent = 'تمت إعادة الضبط';
+    };
+
+    $('audioInput').onchange = e => {
+      const f = e.target.files && e.target.files[0]; if (!f) return;
+      if (audioUrl) URL.revokeObjectURL(audioUrl);
+      audioUrl = URL.createObjectURL(f);
+      const p = $('audioPlayer'); p.src = audioUrl; p.classList.add('has-audio');
+      $('audioNote').textContent = 'الملف: ' + f.name;
+      if (ctx && bus && !audioFileSrc) { try { audioFileSrc = ctx.createMediaElementSource(p); audioFileSrc.connect(bus); } catch (_) {} }
+    };
+    $('clearAudioBtn').onclick = () => {
+      const p = $('audioPlayer'); p.pause(); p.removeAttribute('src'); p.classList.remove('has-audio');
+      $('audioInput').value = ''; if (audioUrl) { URL.revokeObjectURL(audioUrl); audioUrl = null; }
+      $('audioNote').textContent = 'لم يتم إرفاق ملف صوتي بعد.';
+    };
+
+    function ensureContext() {
+      if (ctx) return;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      ctx = new AC();
+      bus = ctx.createGain();
+      micNode = ctx.createGain(); ampNode = ctx.createGain(); dryGain = ctx.createGain(); wetGain = ctx.createGain();
+      ampFilter = ctx.createBiquadFilter(); ampLowpass = ctx.createBiquadFilter(); ampLowpass.type = 'lowpass';
+      crushShaper = ctx.createWaveShaper();
+      echoHp = ctx.createBiquadFilter(); echoHp.type = 'highpass';
+      echoLp = ctx.createBiquadFilter(); echoLp.type = 'lowpass';
+      dL = ctx.createDelay(1.6); dR = ctx.createDelay(1.6); fbL = ctx.createGain(); fbR = ctx.createGain();
+      const merger = ctx.createChannelMerger(2);
+      limiter = ctx.createDynamicsCompressor(); limiter.threshold.value = -2; limiter.ratio.value = 10;
+      analyser = ctx.createAnalyser(); analyser.fftSize = 256;
+
+      bus.connect(dryGain); dryGain.connect(limiter);
+      bus.connect(echoHp); echoHp.connect(echoLp);
+      echoLp.connect(dL); echoLp.connect(dR);
+      dL.connect(fbL); fbL.connect(dR); dR.connect(fbR); fbR.connect(dL);
+      dL.connect(merger, 0, 0); dR.connect(merger, 0, 1);
+      merger.connect(wetGain); wetGain.connect(limiter);
+      limiter.connect(analyser); analyser.connect(ctx.destination);
+      syncParams();
+    }
+
+    function drawMeter() {
+      if (!analyser) return;
+      const arr = new Uint8Array(analyser.frequencyBinCount); analyser.getByteTimeDomainData(arr);
+      let peak = 0; for (let i = 0; i < arr.length; i++) { const v = Math.abs(arr[i] - 128) / 128; if (v > peak) peak = v; }
+      $('meter').style.width = Math.min(100, Math.round(peak * 180)) + '%';
+      rafId = requestAnimationFrame(drawMeter);
+    }
+
+    $('pingBtn').onclick = async () => {
+      try {
+        ensureContext();
+        if (ctx.state === 'suspended') await ctx.resume();
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'triangle'; o.frequency.value = 520;
+        g.gain.setValueAtTime(0.3, ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.14);
+        o.connect(g); g.connect(bus); o.start(); o.stop(ctx.currentTime + 0.15);
+        $('status').textContent = 'نبضة اختبار شغالة';
+      } catch (e) { $('status').textContent = 'خطأ النبضة: ' + (e.message || e); }
+    };
+
+    $('startBtn').onclick = async () => {
+      $('status').textContent = 'جاري طلب الميكروفون...';
+      try {
+        ensureContext();
+        if (ctx.state === 'suspended') await ctx.resume();
+        if (stream) stream.getTracks().forEach(t => t.stop());
+        if (srcNode) { try { srcNode.disconnect(); } catch (_) {} }
+        stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+        srcNode = ctx.createMediaStreamSource(stream);
+        srcNode.connect(micNode); micNode.connect(ampFilter); ampFilter.connect(ampLowpass); ampLowpass.connect(crushShaper); crushShaper.connect(ampNode); ampNode.connect(bus);
+        const p = $('audioPlayer');
+        if (p.src && !audioFileSrc) { try { audioFileSrc = ctx.createMediaElementSource(p); audioFileSrc.connect(bus); } catch (_) {} }
+        $('startBtn').disabled = true; $('stopBtn').disabled = false;
+        $('liveDot').classList.add('live');
+        $('status').textContent = 'يعمل — ' + getAmp().name;
+        drawMeter();
+      } catch (e) { $('status').textContent = 'خطأ المايك: ' + (e.name || '') + ' - ' + (e.message || e); }
+    };
+
+    $('stopBtn').onclick = () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      if (srcNode) { try { srcNode.disconnect(); } catch (_) {} srcNode = null; }
+      if (stream) stream.getTracks().forEach(t => t.stop());
+      stream = null; analyser = null; $('meter').style.width = '0%';
+      $('startBtn').disabled = false; $('stopBtn').disabled = true;
+      $('liveDot').classList.remove('live');
+      $('status').textContent = 'متوقف';
+    };
+
+    renderSelects();
+    loadInputs();
+  </script>
+</body>
+</html>
