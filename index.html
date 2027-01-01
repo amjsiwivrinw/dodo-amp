@@ -25,16 +25,18 @@
     .top-nav { display: flex; flex-wrap: wrap; gap: 8px; }
     .nav-btn { padding: 8px 13px; border-radius: 11px; border: 1px solid #3f3f46; background: #18181b; color: #f4f4f5; font-size: 12.5px; font-weight: 800; cursor: pointer; }
     .nav-btn.active { background: var(--amber); color: #09090b; border-color: #fbbf24; }
-    .controls { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
-    button { border: 0; border-radius: 12px; padding: 11px 10px; font-size: 13px; font-weight: 800; cursor: pointer; }
+    .controls { display: grid; grid-template-columns: 1.3fr repeat(5, 1fr); gap: 8px; margin-bottom: 14px; }
+    button { border: 0; border-radius: 12px; padding: 11px 9px; font-size: 12.5px; font-weight: 800; cursor: pointer; }
     button:disabled { opacity: 0.42; cursor: not-allowed; }
     #startBtn { background: var(--amber); color: #09090b; }
     #stopBtn { background: #18181b; color: #fde68a; border: 1px solid #52525b; }
+    #dryOnlyBtn { background: #18181b; color: #fef3c7; border: 1px solid #3f3f46; }
+    #dryOnlyBtn.on { background: #15803d; color: #fff; }
     #crushBtn { background: #18181b; color: #e4e4e7; border: 1px solid #3f3f46; }
     #crushBtn.on { background: #b45309; color: #fff; }
     #pingBtn { background: #e4e4e7; color: #09090b; }
     #resetBtn { background: #27272a; color: #e4e4e7; }
-    @media (max-width: 740px) { .controls { grid-template-columns: repeat(2, 1fr); } #startBtn { grid-column: span 2; } }
+    @media (max-width: 780px) { .controls { grid-template-columns: repeat(2, 1fr); } #startBtn { grid-column: span 2; } }
     .view { display: none; } .view.active { display: block; }
     .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     @media (max-width: 740px) { .grid { grid-template-columns: 1fr; } }
@@ -79,7 +81,7 @@
         <span id="liveDot" class="dot"></span>
         <div>
           <h1>Dodo Amp — SB0490 ULTRA</h1>
-          <div class="sub-tag">فضي للجوال والسوني • Fixed Quality EQ + Silver Presets</div>
+          <div class="sub-tag">فضي للجوال والسوني • Unmuted Air EQ + Silver Presets</div>
         </div>
       </div>
       <nav class="top-nav">
@@ -93,6 +95,7 @@
     <div class="controls">
       <button id="startBtn" type="button">تشغيل</button>
       <button id="stopBtn" type="button" disabled>إيقاف</button>
+      <button id="dryOnlyBtn" type="button">صافي: مطفأ</button>
       <button id="crushBtn" type="button">Crush: مطفأ</button>
       <button id="pingBtn" type="button">نبضة اختبار</button>
       <button id="resetBtn" type="button">إعادة ضبط</button>
@@ -111,16 +114,16 @@
             <button class="env-btn" data-env="cathedral" type="button">Cathedral</button>
           </div>
           <div class="row-card">
-            <div class="row-top"><span>Effects Amount</span><span id="effVal" class="val">75</span></div>
-            <input id="effectsAmount" type="range" min="0" max="100" step="1" value="75" />
+            <div class="row-top"><span>Effects Amount</span><span id="effVal" class="val">65</span></div>
+            <input id="effectsAmount" type="range" min="0" max="100" step="1" value="65" />
           </div>
           <div class="row-card">
-            <div class="row-top"><span>وضوح الكرت الفضي</span><span id="tefoVal" class="val">6</span></div>
-            <input id="tefoLevel" type="range" min="0" max="10" step="1" value="6" />
+            <div class="row-top"><span>وضوح الكرت الفضي</span><span id="tefoVal" class="val">8</span></div>
+            <input id="tefoLevel" type="range" min="0" max="10" step="1" value="8" />
           </div>
           <div class="row-card">
-            <div class="row-top"><span>قوة المضخم</span><span id="ampPowVal" class="val">3600x</span></div>
-            <input id="ampPower" type="range" min="100" max="10000" step="100" value="3600" />
+            <div class="row-top"><span>قوة المضخم</span><span id="ampPowVal" class="val">4500x</span></div>
+            <input id="ampPower" type="range" min="100" max="10000" step="100" value="4500" />
           </div>
           <div class="row-card">
             <div class="row-top"><span>قناع الصوت</span></div>
@@ -137,24 +140,24 @@
         <div class="card">
           <h2 class="card-title">إعدادات متقدمة</h2>
           <div class="row-card">
-            <div class="row-top"><span>صوت المايك</span><span id="micVal" class="val">170%</span></div>
-            <input id="micPower" type="range" min="50" max="600" step="10" value="170" />
+            <div class="row-top"><span>صوت المايك</span><span id="micVal" class="val">240%</span></div>
+            <input id="micPower" type="range" min="50" max="600" step="10" value="240" />
           </div>
           <div class="row-card">
-            <div class="row-top"><span>الصوت الكلي</span><span id="masterVal" class="val">100%</span></div>
-            <input id="masterVol" type="range" min="0" max="150" step="5" value="100" />
+            <div class="row-top"><span>الصوت الكلي</span><span id="masterVal" class="val">135%</span></div>
+            <input id="masterVol" type="range" min="0" max="180" step="5" value="135" />
           </div>
           <div class="row-card">
-            <div class="row-top"><span>كثافة الصدى (Room Size)</span><span id="sizeVal" class="val">70%</span></div>
-            <input id="roomSize" type="range" min="10" max="100" step="1" value="70" />
+            <div class="row-top"><span>كثافة الصدى (Room Size)</span><span id="sizeVal" class="val">60%</span></div>
+            <input id="roomSize" type="range" min="10" max="100" step="1" value="60" />
           </div>
           <div class="row-card">
-            <div class="row-top"><span>مدة الصدى الحقيقي</span><span id="durVal" class="val">6.0 ث</span></div>
-            <input id="reverbDur" type="range" min="1.5" max="12" step="0.5" value="6.0" />
+            <div class="row-top"><span>مدة الصدى الحقيقي</span><span id="durVal" class="val">5.0 ث</span></div>
+            <input id="reverbDur" type="range" min="1.5" max="12" step="0.5" value="5.0" />
           </div>
           <div class="row-card">
-            <div class="row-top"><span>قوة الصوت</span><span id="boostVal" class="val">3 dB</span></div>
-            <input id="boostDb" type="range" min="0" max="12" step="1" value="3" />
+            <div class="row-top"><span>قوة الصوت</span><span id="boostVal" class="val">5 dB</span></div>
+            <input id="boostDb" type="range" min="0" max="12" step="1" value="5" />
           </div>
           <div class="row-card">
             <div class="checks">
@@ -234,19 +237,19 @@
   </div>
 
   <script>
-    const AMP_KEY = 'dodo_amp_fixed_v1';
-    const PRESET_KEY = 'dodo_silver_presets_fixed_v1';
+    const AMP_KEY = 'dodo_amp_clear_v1';
+    const PRESET_KEY = 'dodo_silver_presets_clear_v1';
     const EQ_FREQS = [80, 180, 400, 1000, 2500, 5500, 10000];
     const EQ_PROFILES = {
-      clarity: [0, 1, 2, 3, 4, 2, 1],
-      warm:    [2, 3, 2, 1, 0, 0, -1],
+      clarity: [0, 1, 2, 4, 5, 4, 3],
+      warm:    [2, 3, 2, 2, 2, 1, 0],
       flat:    [0, 0, 0, 0, 0, 0, 0]
     };
     const BUILTIN_PRESETS = [
-      { id: 'silver_cavern', name: 'Silver Cavern Ultra', desc: 'Cavern • 6.0 ث • وضوح 6 • Boost 3 dB', env: 'cavern', eff: 75, tefo: 6, ampPow: 3600, mask: 'normal', mic: 170, master: 100, size: 70, dur: 6.0, boost: 3, slap: false, wide: true, eq: [0, 1, 2, 3, 4, 2, 1], q: 1.2 },
-      { id: 'clear_silver', name: 'Clear SB0490', desc: 'Hall • 4.5 ث • وضوح 7 • Boost 2 dB', env: 'hall', eff: 65, tefo: 7, ampPow: 3000, mask: 'normal', mic: 160, master: 100, size: 55, dur: 4.5, boost: 2, slap: false, wide: true, eq: [0, 1, 2, 3, 3, 2, 1], q: 1.3 },
-      { id: 'cathedral_silver', name: 'Cathedral Silver', desc: 'Cathedral • 6.5 ث • Room 80%', env: 'cathedral', eff: 80, tefo: 5, ampPow: 4000, mask: 'kid', mic: 180, master: 100, size: 80, dur: 6.5, boost: 4, slap: false, wide: true, eq: [1, 2, 1, 2, 3, 1, 0], q: 1.1 },
-      { id: 'garage_punch', name: 'Garage Punch', desc: 'Garage • 3.5 ث • صاخب متوازن', env: 'garage', eff: 70, tefo: 6, ampPow: 4500, mask: 'normal', mic: 190, master: 105, size: 65, dur: 3.5, boost: 4, slap: true, wide: false, eq: [2, 2, 2, 2, 3, 1, 0], q: 1.2 }
+      { id: 'silver_cavern', name: 'Silver Cavern Ultra', desc: 'Cavern • 5.0 ث • وضوح 8 • Boost 5 dB', env: 'cavern', eff: 65, tefo: 8, ampPow: 4500, mask: 'normal', mic: 240, master: 135, size: 60, dur: 5.0, boost: 5, slap: false, wide: true, eq: [0, 1, 2, 4, 5, 4, 3], q: 1.2 },
+      { id: 'clear_silver', name: 'Clear SB0490', desc: 'Hall • 4.0 ث • وضوح 9 • Boost 4 dB', env: 'hall', eff: 55, tefo: 9, ampPow: 4000, mask: 'normal', mic: 230, master: 135, size: 50, dur: 4.0, boost: 4, slap: false, wide: true, eq: [0, 1, 2, 4, 5, 4, 3], q: 1.3 },
+      { id: 'cathedral_silver', name: 'Cathedral Silver', desc: 'Cathedral • 6.0 ث • Room 70%', env: 'cathedral', eff: 70, tefo: 7, ampPow: 5000, mask: 'kid', mic: 250, master: 140, size: 70, dur: 6.0, boost: 5, slap: false, wide: true, eq: [1, 2, 2, 3, 4, 3, 2], q: 1.1 },
+      { id: 'garage_punch', name: 'Garage Punch', desc: 'Garage • 3.5 ث • صاخب واضح', env: 'garage', eff: 60, tefo: 8, ampPow: 5600, mask: 'normal', mic: 260, master: 145, size: 58, dur: 3.5, boost: 6, slap: true, wide: false, eq: [2, 2, 2, 3, 4, 3, 2], q: 1.2 }
     ];
     const DEFAULTS = [
       { id: 'silver', name: 'كرت فضي SB0490', eq125: 0, eq250: 0, eq500: 2, drive: 6 },
@@ -258,7 +261,7 @@
     let presets = BUILTIN_PRESETS.map(x => ({ ...x }));
     try { const p = JSON.parse(localStorage.getItem(PRESET_KEY) || 'null'); if (Array.isArray(p) && p.length) presets = p; } catch (_) {}
 
-    let activeAmpId = amps[0].id, envType = 'cavern', crushOn = false;
+    let activeAmpId = amps[0].id, envType = 'cavern', crushOn = false, dryOnly = false;
     let eqValues = [...EQ_PROFILES.clarity];
 
     let ctx, stream, srcNode, audioSrc, micGain, ampGain, airFilter, maskFilter;
@@ -270,7 +273,7 @@
     const setStatus = msg => { if ($('status')) $('status').textContent = msg; };
     const setParam = (param, val) => {
       if (!param || !ctx) return;
-      try { param.setTargetAtTime(val, ctx.currentTime, 0.025); } catch (_) { param.value = val; }
+      try { param.setTargetAtTime(val, ctx.currentTime, 0.02); } catch (_) { param.value = val; }
     };
 
     const views = {
@@ -324,9 +327,9 @@
       if (!p) return;
       envType = p.env || 'cavern';
       document.querySelectorAll('.env-btn[data-env]').forEach(b => b.classList.toggle('active', b.dataset.env === envType));
-      $('effectsAmount').value = p.eff ?? 75; $('tefoLevel').value = p.tefo ?? 6; $('ampPower').value = p.ampPow ?? 3600;
-      $('voiceMask').value = p.mask || 'normal'; $('micPower').value = p.mic ?? 170; $('masterVol').value = p.master ?? 100;
-      $('roomSize').value = p.size ?? 70; $('reverbDur').value = p.dur ?? 6.0; $('boostDb').value = p.boost ?? 3;
+      $('effectsAmount').value = p.eff ?? 65; $('tefoLevel').value = p.tefo ?? 8; $('ampPower').value = p.ampPow ?? 4500;
+      $('voiceMask').value = p.mask || 'normal'; $('micPower').value = p.mic ?? 240; $('masterVol').value = p.master ?? 135;
+      $('roomSize').value = p.size ?? 60; $('reverbDur').value = p.dur ?? 5.0; $('boostDb').value = p.boost ?? 5;
       $('slapChk').checked = !!p.slap; $('wideChk').checked = p.wide !== false; $('eqQ').value = p.q ?? 1.2;
       eqValues = Array.isArray(p.eq) ? [...p.eq] : [...EQ_PROFILES.clarity];
       eqValues.forEach((v, i) => { const el = $(`eqBand_${i}`); if (el) el.value = v; });
@@ -390,14 +393,14 @@
       const len = Math.max(1, Math.floor(audioCtx.sampleRate * Math.min(dur, 6.0)));
       const buf = audioCtx.createBuffer(2, len, audioCtx.sampleRate);
       const decay = { bathroom: 2.5, garage: 2.2, hall: 1.9, cavern: 1.75, room: 2.4, cathedral: 1.65 }[env] || 2.0;
-      const dFactor = 0.38 + (density / 100) * 0.55;
+      const dFactor = 0.35 + (density / 100) * 0.45;
       for (let ch = 0; ch < 2; ch++) {
         const d = buf.getChannelData(ch);
         let lp = 0;
         for (let i = 0; i < len; i++) {
           const t = i / len;
           const n = (Math.random() * 2 - 1) * Math.pow(1 - t, decay);
-          lp += 0.45 * (n - lp);
+          lp += 0.78 * (n - lp);
           d[i] = lp * dFactor;
         }
       }
@@ -417,7 +420,7 @@
     }
 
     function sync() {
-      const eff = +$('effectsAmount').value / 100;
+      const eff = dryOnly ? 0 : (+$('effectsAmount').value / 100);
       const tefo = +$('tefoLevel').value;
       const ampPow = +$('ampPower').value;
       const mask = $('voiceMask').value;
@@ -426,11 +429,11 @@
       const size = +$('roomSize').value;
       const dur = +$('reverbDur').value;
       const boost = +$('boostDb').value;
-      const slap = $('slapChk').checked;
-      const wide = $('wideChk').checked;
+      const slap = $('slapChk').checked && !dryOnly;
+      const wide = $('wideChk').checked && !dryOnly;
       const qVal = +$('eqQ').value;
 
-      $('effVal').textContent = Math.round(eff * 100);
+      $('effVal').textContent = Math.round((+$('effectsAmount').value));
       $('tefoVal').textContent = tefo;
       $('ampPowVal').textContent = ampPow + 'x';
       $('micVal').textContent = Math.round(mic * 100) + '%';
@@ -451,30 +454,30 @@
         if (eqNodes[i]) { setParam(eqNodes[i].gain, Math.max(-12, Math.min(12, v))); eqNodes[i].Q.value = qVal; }
       });
 
-      setParam(micGain && micGain.gain, mic * 0.85);
-      setParam(ampGain && ampGain.gain, 0.75 + Math.pow(ampPow / 10000, 0.5) * 1.25);
-      if (airFilter) { airFilter.type = 'highshelf'; airFilter.frequency.value = 3800; setParam(airFilter.gain, 0.6 + tefo * 0.18); }
+      setParam(micGain && micGain.gain, mic * 1.45);
+      setParam(ampGain && ampGain.gain, 1.0 + Math.pow(ampPow / 10000, 0.5) * 1.8);
+      if (airFilter) { airFilter.type = 'highshelf'; airFilter.frequency.value = 4200; setParam(airFilter.gain, 2.5 + tefo * 0.35); }
       if (maskFilter) {
         const cfg = {
-          normal: { type: 'peaking', f: 1400, g: 0 },
-          kid:    { type: 'highshelf', f: 1850, g: 2.5 },
-          demon:  { type: 'lowshelf', f: 300, g: 3.5 },
-          robot:  { type: 'bandpass', f: 1250, g: 1.5 },
-          deep:   { type: 'lowshelf', f: 220, g: 4.5 }
-        }[mask] || { type: 'peaking', f: 1400, g: 0 };
+          normal: { type: 'peaking', f: 1600, g: 1.5 },
+          kid:    { type: 'highshelf', f: 1950, g: 3.5 },
+          demon:  { type: 'lowshelf', f: 300, g: 3.0 },
+          robot:  { type: 'bandpass', f: 1450, g: 2.0 },
+          deep:   { type: 'lowshelf', f: 220, g: 4.0 }
+        }[mask] || { type: 'peaking', f: 1600, g: 1.5 };
         maskFilter.type = cfg.type; maskFilter.frequency.value = cfg.f; setParam(maskFilter.gain, cfg.g);
       }
-      if (shaper) shaper.curve = makeCurve(crushOn ? Math.max(3, drv * 0.28) : 1.05);
+      if (shaper) shaper.curve = makeCurve(crushOn ? Math.max(3.5, drv * 0.32) : 1.08);
 
-      setParam(slapGain && slapGain.gain, slap ? 0.09 * eff : 0);
+      setParam(slapGain && slapGain.gain, slap ? 0.1 * eff : 0);
       setParam(wideGain && wideGain.gain, wide ? 0.14 * eff : 0);
-      setParam(boostGain && boostGain.gain, Math.pow(10, Math.min(9, boost) / 20));
-      setParam(dryGain && dryGain.gain, 1.0);
-      setParam(masterGain && masterGain.gain, master * 0.9);
+      setParam(boostGain && boostGain.gain, Math.pow(10, boost / 20));
+      setParam(dryGain && dryGain.gain, 1.45);
+      setParam(masterGain && masterGain.gain, master * 1.35);
 
       if (ctx && irNode && irGain) {
         scheduleIrUpdate(dur, size);
-        setParam(irGain.gain, (0.28 + (size / 100) * 0.28) * eff);
+        setParam(irGain.gain, dryOnly ? 0 : (0.24 + (size / 100) * 0.24) * eff);
       }
     }
 
@@ -495,8 +498,9 @@
       try { localStorage.setItem(AMP_KEY, JSON.stringify(amps)); } catch (_) {}
       renderAmps(); sync();
     };
+    $('dryOnlyBtn').onclick = () => { dryOnly = !dryOnly; $('dryOnlyBtn').textContent = dryOnly ? 'صافي: مفعل' : 'صافي: مطفأ'; $('dryOnlyBtn').classList.toggle('on', dryOnly); sync(); };
     $('crushBtn').onclick = () => { crushOn = !crushOn; $('crushBtn').textContent = crushOn ? 'Crush: مفعل' : 'Crush: مطفأ'; $('crushBtn').classList.toggle('on', crushOn); sync(); };
-    $('resetBtn').onclick = () => { applySilverPreset('silver_cavern', false); };
+    $('resetBtn').onclick = () => { dryOnly = false; $('dryOnlyBtn').textContent = 'صافي: مطفأ'; $('dryOnlyBtn').classList.remove('on'); applySilverPreset('silver_cavern', false); };
 
     $('audioInput').onchange = e => {
       const f = e.target.files && e.target.files[0]; if (!f) return;
@@ -521,7 +525,7 @@
       eqNodes = EQ_FREQS.map(f => { const n = ctx.createBiquadFilter(); n.type = 'peaking'; n.frequency.value = f; return n; });
       shaper = ctx.createWaveShaper(); bus = ctx.createGain();
 
-      const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 130;
+      const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 110;
       slapDelay = ctx.createDelay(0.12); slapDelay.delayTime.value = 0.04; slapGain = ctx.createGain();
       wideL = ctx.createDelay(0.12); wideL.delayTime.value = 0.015; wideR = ctx.createDelay(0.12); wideR.delayTime.value = 0.026;
       wideGain = ctx.createGain();
@@ -530,8 +534,8 @@
       boostGain = ctx.createGain(); dryGain = ctx.createGain();
 
       limiter = ctx.createDynamicsCompressor();
-      limiter.threshold.value = -1.5; limiter.knee.value = 30; limiter.ratio.value = 1.5;
-      limiter.attack.value = 0.02; limiter.release.value = 0.35;
+      limiter.threshold.value = -0.2; limiter.knee.value = 24; limiter.ratio.value = 1.3;
+      limiter.attack.value = 0.015; limiter.release.value = 0.25;
 
       masterGain = ctx.createGain(); analyser = ctx.createAnalyser(); analyser.fftSize = 128;
 
@@ -565,7 +569,7 @@
         ensureContext(); if (ctx.state === 'suspended') await ctx.resume();
         const o = ctx.createOscillator(), g = ctx.createGain();
         o.type = 'triangle'; o.frequency.value = 620;
-        g.gain.setValueAtTime(0.25, ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.16);
+        g.gain.setValueAtTime(0.3, ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.16);
         o.connect(g); g.connect(bus); o.start(); o.stop(ctx.currentTime + 0.17);
         setStatus('نبضة اختبار شغالة');
       } catch (e) { setStatus('خطأ النبضة: ' + (e.message || e)); }
